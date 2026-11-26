@@ -20,12 +20,21 @@ stopifnot(nrow(quality) == 4, nrow(reference) == 1, !anyDuplicated(quality$file)
 sc1982 <- filter(quality, file == "Pseudoperonospora_cubensis_SC1982")
 stopifnot(nrow(sc1982) == 1, sc1982[["# contigs (>= 0 bp)"]] == 473,
           sc1982[["Total length (>= 0 bp)"]] == 102862537)
+busco_file <- here("data", "qc_final_assemblies", "busco_compleasm_summary.tsv")
+busco_genome <- read_tsv(busco_file, show_col_types = FALSE) |>
+  filter(tool == "BUSCO_5.8.2", mode == "genome") |>
+  select(file = sample, busco_C = complete_pct, busco_S = single_pct, busco_D = duplicated_pct)
+
 table1 <- bind_rows(quality, reference) |>
-  transmute(Assembly = file, `Size (Mb)` = `Total length` / 1e6,
+  left_join(busco_genome, by = "file") |>
+  transmute(
+    Assembly = file, `Size (Mb)` = `Total length` / 1e6,
     Contigs = `# contigs`, `N50 (Mb)` = N50 / 1e6, L50,
     `N90 (Mb)` = N90 / 1e6, L90, `GC (%)`,
-    `Complete BUSCO (%)` = parse_number(S) + parse_number(D),
-    `Single BUSCO (%)` = parse_number(S), `Duplicated BUSCO (%)` = parse_number(D))
+    `Compleasm C (%)` = parse_number(S) + parse_number(D),
+    `Compleasm S (%)` = parse_number(S), `Compleasm D (%)` = parse_number(D),
+    `BUSCO C (%)` = busco_C, `BUSCO S (%)` = busco_S, `BUSCO D (%)` = busco_D
+  )
 write_tsv(table1, here("data", "qc_final_assemblies", "table1.tsv"))
 ```
 

@@ -1,0 +1,56 @@
+Assembly	UA202013.targetasm.nuclear
+# contigs (>= 0 bp)	97
+# contigs (>= 1000 bp)	97
+# contigs (>= 5000 bp)	97
+# contigs (>= 10000 bp)	92
+# contigs (>= 25000 bp)	52
+# contigs (>= 50000 bp)	41
+Total length (>= 0 bp)	66563099
+Total length (>= 1000 bp)	66563099
+Total length (>= 5000 bp)	66563099
+Total length (>= 10000 bp)	66525432
+Total length (>= 25000 bp)	65856276
+Total length (>= 50000 bp)	65509665
+# contigs	97
+Largest contig	7564051
+Total length	66563099
+Reference length	58578433
+GC (%)	48.79
+Reference GC (%)	48.58
+N50	3019910
+NG50	3562717
+N90	1047485
+NG90	2190837
+auN	3652451.1
+auNG	4150306.7
+L50	7
+LG50	6
+L90	19
+LG90	15
+# misassemblies	183
+# misassembled contigs	35
+Misassembled contigs length	49382552
+# local misassemblies	509
+# scaffold gap ext. mis.	0
+# scaffold gap loc. mis.	0
+# possible TEs	16
+# unaligned mis. contigs	8
+# unaligned contigs	8 + 45 part
+Unaligned length	5495451
+Genome fraction (%)	98.111
+Duplication ratio	1.061
+# N's per 100 kbp	0.00
+# mismatches per 100 kbp	139.85
+# indels per 100 kbp	12.70
+Largest alignment	4095581
+Total aligned length	61004830
+NA50	2170342
+NGA50	2572498
+NA90	14161
+NGA90	383080
+auNA	1880066.3
+auNGA	2136333.0
+LA50	12
+LGA50	10
+LA90	143
+LGA90	31

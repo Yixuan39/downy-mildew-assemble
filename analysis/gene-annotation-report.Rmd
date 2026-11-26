@@ -1,5 +1,5 @@
 ---
-title: "Gene Annotation and RNA-seq Support"
+title: "Gene Annotation, RNA-seq Support, and Effector Repertoires"
 output:
   html_document:
     toc: true
@@ -16,44 +16,65 @@ knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
 
 project_root <- path.expand(Sys.getenv("PROJECT_DATA", "~/project_data/downy"))
 hardmask_dir <- file.path(project_root, "results/repeatmask-gene-prediction/focal/hardmasked")
-rnaseq_dir <- file.path(project_root, "results/rnaseq-support")
+rnaseq_dir   <- file.path(project_root, "results/rnaseq-support")
 
 isolates <- tribble(
-  ~assembly,                            ~rnaseq,        ~label,                  ~plot_label,
-  "Pseudoperonospora_cubensis_MSU1",   "Pcub_MSU1",    "*P. cubensis* MSU1",    "P. cubensis MSU1",
-  "Pseudoperonospora_cubensis_SC1982", "Pcub_SC1982",  "*P. cubensis* SC1982",  "P. cubensis SC1982",
-  "Pseudoperonospora_humuli_OR502AA",  "Phum_OR502AA", "*P. humuli* OR502AA",   "P. humuli OR502AA"
+  ~assembly,                            ~rnaseq,        ~label,                   ~plot_label,
+  "Pseudoperonospora_cubensis_MSU1",   "Pcub_MSU1",    "*P. cubensis* MSU-1",    "P. cubensis MSU-1",
+  "Pseudoperonospora_cubensis_SC1982", "Pcub_SC1982",  "*P. cubensis* SC1982",   "P. cubensis SC1982",
+  "Pseudoperonospora_humuli_OR502AA",  "Phum_OR502AA", "*P. humuli* OR502AA",    "P. humuli OR502AA"
 )
 rna_support_threshold <- 2
 
-read_repeatmasker_tbl <- function(assembly) {
-  lines <- readLines(file.path(hardmask_dir, paste0(assembly, "_masked"), paste0(assembly, ".fasta.tbl")))
-  bp_pct <- function(pattern) {
-    line <- str_subset(lines, pattern)[1]
-    pct <- str_match(line, "\\(\\s*([0-9.]+) %\\)|\\s([0-9.]+) %$")
-    c(bp = as.numeric(str_match(line, "([0-9]+) bp")[, 2]), pct = as.numeric(coalesce(pct[, 2], pct[, 3])))
+if (dir.exists(hardmask_dir)) {
+  read_repeatmasker_tbl <- function(assembly) {
+    lines <- readLines(file.path(hardmask_dir, paste0(assembly, "_masked"), paste0(assembly, ".fasta.tbl")))
+    bp_pct <- function(pattern) {
+      line <- str_subset(lines, pattern)[1]
+      pct <- str_match(line, "\\(\\s*([0-9.]+) %\\)|\\s([0-9.]+) %$")
+      c(bp = as.numeric(str_match(line, "([0-9]+) bp")[, 2]), pct = as.numeric(coalesce(pct[, 2], pct[, 3])))
+    }
+    total <- as.numeric(str_match(str_subset(lines, "^total length:")[1], "([0-9]+) bp")[, 2])
+    masked <- bp_pct("^bases masked:")
+    tibble(
+      assembly = assembly,
+      `Assembly length (Mb)`     = total / 1e6,
+      `Masked bases (Mb)`        = masked[["bp"]] / 1e6,
+      `Masked (%)`               = masked[["pct"]],
+      `LTR elements (%)`         = bp_pct("^   LTR elements:")[["pct"]],
+      `Unclassified repeats (%)` = bp_pct("^Unclassified:")[["pct"]]
+    )
   }
-  total <- as.numeric(str_match(str_subset(lines, "^total length:")[1], "([0-9]+) bp")[, 2])
-  masked <- bp_pct("^bases masked:")
-  tibble(
-    assembly = assembly,
-    `Assembly length (Mb)` = total / 1e6,
-    `Masked bases (Mb)` = masked[["bp"]] / 1e6,
-    `Masked (%)` = masked[["pct"]],
-    `LTR elements (%)` = bp_pct("^   LTR elements:")[["pct"]],
-    `Unclassified repeats (%)` = bp_pct("^Unclassified:")[["pct"]]
-  )
+  repeat_summary <- map_dfr(isolates$assembly, read_repeatmasker_tbl)
+} else {
+  repeat_summary <- read_tsv(here("data", "repeatmasker_summary.tsv"), show_col_types = FALSE) |>
+    filter(assembly %in% isolates$assembly) |>
+    transmute(
+      assembly,
+      `Assembly length (Mb)`     = total_bp / 1e6,
+      `Masked bases (Mb)`        = masked_bp / 1e6,
+      `Masked (%)`               = masked_pct,
+      `LTR elements (%)`         = ltr_pct,
+      `Unclassified repeats (%)` = unclassified_pct
+    )
 }
+repeat_summary <- repeat_summary |>
+  left_join(isolates, by = "assembly") |>
+  select(label, `Assembly length (Mb)`:`Unclassified repeats (%)`)
 
-# STAR mapping rate (unique + multi-mapped) of each RNA-seq library to its pathogen assembly.
-read_star_mapping <- function(rnaseq) {
-  logs <- list.files(file.path(rnaseq_dir, rnaseq, "star_salmon", "log"), pattern = "\\.Log\\.final\\.out$", full.names = TRUE)
-  stopifnot(length(logs) > 0)
-  map_dbl(logs, \(f) {
-    x <- readLines(f)
-    pct <- \(key) parse_number(str_subset(x, fixed(key))[1])
-    pct("Uniquely mapped reads %") + pct("% of reads mapped to multiple loci")
-  })
+if (dir.exists(rnaseq_dir)) {
+  read_star_mapping <- function(rnaseq) {
+    logs <- list.files(file.path(rnaseq_dir, rnaseq, "star_salmon", "log"), pattern = "\\.Log\\.final\\.out$", full.names = TRUE)
+    map_dbl(logs, \(f) {
+      x <- readLines(f)
+      pct <- \(key) parse_number(str_subset(x, fixed(key))[1])
+      pct("Uniquely mapped reads %") + pct("% of reads mapped to multiple loci")
+    })
+  }
+  mapping_range <- range(unlist(map(isolates$rnaseq, read_star_mapping)))
+} else {
+  rnaseq_rates <- read_tsv(here("data", "rnaseq_mapping_rates.tsv"), show_col_types = FALSE)
+  mapping_range <- range(rnaseq_rates$total_mapped_pct)
 }
 
 annotations <- read_tsv(here("data", "annotation_support.tsv"), show_col_types = FALSE) |>
@@ -64,40 +85,42 @@ annotations <- read_tsv(here("data", "annotation_support.tsv"), show_col_types =
 gene_level <- annotations |>
   group_by(assembly, label, plot_label, gene_id) |>
   summarise(
-    has_function = any(source != "unannotated"),
-    max_tpm = first(max_tpm),
+    has_function  = any(source != "unannotated"),
+    max_tpm       = first(max_tpm),
     rna_supported = first(rna_supported_tpm_ge_2),
-    .groups = "drop"
+    .groups       = "drop"
   )
-# Every current gene model must have an RNA-seq TPM estimate.
-stopifnot(nrow(gene_level) > 0, !anyNA(gene_level$max_tpm), all(is.finite(gene_level$max_tpm)),
-          all(gene_level$rna_supported == (gene_level$max_tpm >= rna_support_threshold)))
+stopifnot(
+  nrow(gene_level) > 0,
+  !anyNA(gene_level$max_tpm),
+  all(gene_level$rna_supported == (gene_level$max_tpm >= rna_support_threshold))
+)
 
-mapping_range <- range(unlist(map(isolates$rnaseq, read_star_mapping)))
-
-repeat_summary <- map_dfr(isolates$assembly, read_repeatmasker_tbl) |>
-  left_join(isolates, by = "assembly") |>
-  select(label, `Assembly length (Mb)`:`Unclassified repeats (%)`)
+busco_prot <- read_tsv(here("data", "qc_final_assemblies", "busco_compleasm_summary.tsv"), show_col_types = FALSE) |>
+  filter(tool == "BUSCO_5.8.2", mode == "protein", sample %in% isolates$assembly) |>
+  left_join(select(isolates, sample = assembly, label), by = "sample") |>
+  transmute(label, `Proteome BUSCO (%)` = sprintf("%.1f (S: %.1f, D: %.1f)", complete_pct, single_pct, duplicated_pct))
 
 gene_summary <- gene_level |>
   group_by(label) |>
   summarise(
-    `Predicted genes` = n(),
-    `Functionally annotated` = sum(has_function),
-    `Annotated (%)` = 100 * mean(has_function),
-    `RNA-seq supported` = sum(rna_supported),
-    `RNA-seq supported (%)` = 100 * mean(rna_supported),
-    `Functional + RNA-seq support` = sum(has_function & rna_supported),
+    `Predicted genes`                    = n(),
+    `Functionally annotated`             = sum(has_function),
+    `Annotated (%)`                      = 100 * mean(has_function),
+    `RNA-seq supported`                  = sum(rna_supported),
+    `RNA-seq supported (%)`              = 100 * mean(rna_supported),
+    `Functional + RNA-seq support`       = sum(has_function & rna_supported),
     `Hypothetical without RNA-seq support` = sum(!has_function & !rna_supported),
     .groups = "drop"
-  )
+  ) |>
+  left_join(busco_prot, by = "label")
 
 support_summary <- gene_level |>
   mutate(support_class = factor(case_when(
     has_function & rna_supported ~ "Both",
-    has_function ~ "Functional only",
-    rna_supported ~ "RNA-seq only",
-    TRUE ~ "Neither"
+    has_function                 ~ "Functional only",
+    rna_supported                ~ "RNA-seq only",
+    TRUE                         ~ "Neither"
   ), levels = c("Both", "Functional only", "RNA-seq only", "Neither"))) |>
   count(plot_label, support_class, name = "genes") |>
   group_by(plot_label) |>
@@ -107,15 +130,7 @@ support_summary <- gene_level |>
 
 # Overview
 
-Protein-coding genes were predicted with Helixer on the hard-masked assemblies of the three focal
-isolates. Functional descriptions follow `workflow/functional-annotation/summarize-functions.R`:
-an informative eggNOG-mapper description first, then the best InterProScan hit, then the best
-DIAMOND BLASTP hit; proteins without any of these are kept as hypothetical proteins.
-RNA-seq support is the maximum Salmon TPM across the infection time points and is treated as
-transcript support for a gene model, not protein validation. Only
-`r sprintf("%.1f-%.1f%%", mapping_range[1], mapping_range[2])` of RNA-seq reads mapped to the
-pathogen assembly, so a gene is counted as supported at TPM >= `r rna_support_threshold` in at
-least one time point to retain low-abundance transcript evidence.
+Protein-coding genes were predicted with Helixer on the hard-masked nuclear assemblies of the three focal *Pseudoperonospora* isolates (`MSU-1`, `SC1982`, and `OR502AA`). Functional annotations prioritize an informative eggNOG-mapper description, followed by InterProScan and DIAMOND BLASTP (`workflow/functional-annotation/summarize-functions.R`). Because host leaf transcripts dominate *in planta* RNA-seq libraries (`r sprintf("%.1f-%.1f%%", mapping_range[1], mapping_range[2])` pathogen alignment rate across time points), genes reaching Salmon TPM >= `r rna_support_threshold` in at least one infection time point are scored as transcriptionally supported.
 
 # Repeat Masking
 
@@ -127,20 +142,45 @@ repeat_summary |>
   fmt_number(columns = -label, decimals = 1)
 ```
 
-# Gene Models, Functional Annotation and RNA-seq Support
+# Gene Models, Functional Annotation, and RNA-seq Support
 
 ```{r gene-summary}
 gene_summary |>
   gt() |>
   fmt_markdown(columns = label) |>
   cols_label(label = "Isolate") |>
-  fmt_integer(columns = c(`Predicted genes`, `Functionally annotated`, `RNA-seq supported`,
-                          `Functional + RNA-seq support`, `Hypothetical without RNA-seq support`)) |>
+  fmt_integer(columns = c(
+    `Predicted genes`, `Functionally annotated`, `RNA-seq supported`,
+    `Functional + RNA-seq support`, `Hypothetical without RNA-seq support`
+  )) |>
   fmt_number(columns = c(`Annotated (%)`, `RNA-seq supported (%)`), decimals = 1)
 ```
 
+```{r contig-size-stratification}
+contig_lengths <- read_tsv(here("data", "nuclear_contig_lengths.tsv"), show_col_types = FALSE)
+gene_contig_strat <- gene_level |>
+  mutate(contig = str_replace(gene_id, "_\\d+$", "")) |>
+  left_join(contig_lengths, by = c("assembly", "contig")) |>
+  mutate(size_bin = if_else(length_bp < 100000, "< 100 kb contigs", ">= 100 kb contigs")) |>
+  group_by(label, size_bin) |>
+  summarise(
+    Contigs = n_distinct(contig),
+    `Predicted genes` = n(),
+    `Unsupported hypothetical` = sum(!has_function & !rna_supported),
+    `Unsupported (%)` = 100 * mean(!has_function & !rna_supported),
+    .groups = "drop"
+  )
+
+gene_contig_strat |>
+  gt(groupname_col = "label") |>
+  fmt_markdown(columns = everything()) |>
+  fmt_integer(columns = c(Contigs, `Predicted genes`, `Unsupported hypothetical`)) |>
+  fmt_number(columns = `Unsupported (%)`, decimals = 1) |>
+  cols_label(size_bin = "Contig class")
+```
+
 ```{r support-plot, fig.width=7, fig.height=3.8}
-support_plot <- support_summary |>
+support_summary |>
   mutate(plot_label = factor(plot_label, levels = rev(isolates$plot_label))) |>
   ggplot(aes(x = plot_label, y = percent, fill = support_class)) +
   geom_col(width = 0.75, position = position_stack(reverse = TRUE)) +
@@ -151,31 +191,71 @@ support_plot <- support_summary |>
     limits = c(0, 102),
     expand = expansion(mult = c(0, 0))
   ) +
-  labs(
-    x = NULL,
-    y = "Predicted genes (%)",
-    fill = NULL
-  ) +
-  scale_fill_manual(
-    values = c(
-      "Both" = "#0072B2",
-      "Functional only" = "#56B4E9",
-      "RNA-seq only" = "#E69F00",
-      "Neither" = "#999999"
-    )
-  ) +
+  labs(x = NULL, y = "Predicted genes (%)", fill = NULL) +
+  scale_fill_manual(values = c(
+    "Both"            = "#0072B2",
+    "Functional only" = "#56B4E9",
+    "RNA-seq only"    = "#E69F00",
+    "Neither"         = "#999999"
+  )) +
   guides(fill = guide_legend(ncol = 1, byrow = TRUE)) +
   theme_bw(base_size = 8) +
   theme(
     legend.position = "right",
     legend.key.size = unit(3.5, "mm"),
-    legend.text = element_text(size = 8),
-    axis.title = element_text(size = 9),
-    axis.text = element_text(size = 8),
     panel.grid.major.y = element_blank(),
-    panel.grid.minor = element_blank(),
-    plot.margin = margin(3, 8, 3, 3)
+    panel.grid.minor = element_blank()
+  )
+```
+
+# Secretome and Canonical Oomycete Effector Classes
+
+```{r secretome-effectors}
+sec_counts <- read_tsv(here("data", "secretome_counts.tsv"), show_col_types = FALSE)
+motifs <- read_tsv(here("data", "secretome_motif_classes.tsv"), show_col_types = FALSE)
+
+eff_labels <- c(
+  "Pseudoperonospora_cubensis_MSU1"   = "*P. cubensis* MSU-1",
+  "Pseudoperonospora_cubensis_SC1982" = "*P. cubensis* SC1982",
+  "Pseudoperonospora_humuli_OR502AA"  = "*P. humuli* OR502AA",
+  "Peronospora_effusa_UA202013_star"  = "*P. effusa* UA202013*"
+)
+
+motif_summary <- motifs |>
+  group_by(isolate) |>
+  summarise(
+    `RXLR (EffectorP)`      = sum(is_effectorp & rxlr),
+    `RXLR-dEER (EffectorP)` = sum(is_effectorp & rxlr_eer),
+    `QXLR (EffectorP)`      = sum(is_effectorp & qxlr & !rxlr),
+    .groups = "drop"
   )
 
-support_plot
+family_summary <- read_tsv(here("data", "annotation_support.tsv"), show_col_types = FALSE) |>
+  group_by(isolate) |>
+  summarise(
+    `CRN family`      = sum(str_detect(Description, regex("crinkler|\\bCRN\\b", ignore_case = TRUE)), na.rm = TRUE),
+    `NLP family`      = sum(str_detect(Description, regex("necrosis.inducing|\\bNLP\\b|\\bNPP1\\b|nep1", ignore_case = TRUE)), na.rm = TRUE),
+    `Elicitin family` = sum(str_detect(Description, regex("elicitin", ignore_case = TRUE)), na.rm = TRUE),
+    .groups = "drop"
+  )
+
+sec_counts |>
+  left_join(motif_summary, by = "isolate") |>
+  left_join(family_summary, by = "isolate") |>
+  mutate(Isolate = recode(isolate, !!!eff_labels)) |>
+  select(
+    Isolate,
+    Proteins = proteins,
+    `Soluble secretome` = soluble_secretome,
+    `EffectorP 3.0` = effectorp3_effectors,
+    `RXLR (EffectorP)`,
+    `RXLR-dEER (EffectorP)`,
+    `QXLR (EffectorP)`,
+    `CRN family`,
+    `NLP family`,
+    `Elicitin family`
+  ) |>
+  gt() |>
+  fmt_markdown(columns = Isolate) |>
+  fmt_integer(columns = -Isolate)
 ```

@@ -119,26 +119,49 @@ GBDRAW_WIDTH="${GBDRAW_WIDTH:-2600}" GBDRAW_LABEL_STROKE=2.2 python "$HERE/gbdra
 python - <<'PY2'
 import re
 
-STUDY = (
+STUDY = {
     "Pseudoperonospora_humuli_OR502AA",
     "Pseudoperonospora_cubensis_SC1982",
     "Pseudoperonospora_cubensis_MSU1",
-)
+}
+
+LABELS = [
+    "Pythium_insidiosum_NC_027966",
+    "Plasmopara_halstedii_NC_063805",
+    "Plasmopara_viticola_NC_045922",
+    "Bremia_lactucae_NC_040179",
+    "Peronosclerospora_sorghi_NC_070108",
+    "Pseudoperonospora_humuli_OR502AA",
+    "Pseudoperonospora_humuli_NC_042478",
+    "Pseudoperonospora_cubensis_SC1982",
+    "Pseudoperonospora_cubensis_MSU1",
+    "Pseudoperonospora_cubensis_NC_027859",
+    "Peronospora_belbahrii_NC_063790",
+    "Peronospora_tabacina_KT893455",
+    "Phytophthora_ramorum_NC_009384",
+    "Phytophthora_infestans_AY898627",
+]
 
 svg = open("mt_linkage.svg").read()
 
 svg, n = re.subn(r'font-family="[^"]*"', 'font-family="Arial, Helvetica, Liberation Sans, sans-serif"', svg)
 assert n, "no font-family attributes found"
 
-for name in STUDY:
+for name in LABELS:
+    parts = name.split("_", 2)
+    binomial = f"{parts[0]} {parts[1]}"
+    acc = "MSU-1" if parts[2] == "MSU1" else parts[2]
+    weight = "bold" if name in STUDY else "normal"
+    formatted = f'<tspan font-style="italic">{binomial}</tspan> {acc}'
     svg, n = re.subn(
-        r'(<text[^>]*)font-weight="normal"([^>]*>%s</text>)' % re.escape(name),
-        r'\1font-weight="bold"\2',
+        r'(<text[^>]*)font-weight="[^"]*"([^>]*>)%s(</text>)' % re.escape(name),
+        rf'\1font-weight="{weight}"\2{formatted}\3',
         svg,
     )
     assert n == 1, f"expected 1 label for {name}, patched {n}"
 
-# Highlight the rps10 labels and legend entry, the locus singled out in the manuscript.
+# Format legend item "repeat_region" -> "repeat region" and highlight rps10
+svg = svg.replace(">repeat_region</text>", ">repeat region</text>")
 svg, n = re.subn(
     r'(<text[^>]*)font-weight="normal"([^>]*>rps10(?: \(barcode locus\))?</text>)',
     r'\1font-weight="bold"\2',
@@ -148,8 +171,12 @@ assert n == 16, f"expected 14 rps10 labels and 2 legend labels, patched {n}"
 open("mt_linkage.svg", "w").write(svg)
 PY2
 
-# gbdraw's own PNG is transparent; render both outputs from the patched SVG
-python -c "import cairosvg; cairosvg.svg2png(url='mt_linkage.svg', write_to='mt_linkage.png', background_color='white', scale=1.2); cairosvg.svg2pdf(url='mt_linkage.svg', write_to='mt_linkage.pdf')"
+if command -v rsvg-convert >/dev/null 2>&1; then
+    rsvg-convert -f png -d 300 -p 300 -b white -o mt_linkage.png mt_linkage.svg
+    rsvg-convert -f pdf -b white -o mt_linkage.pdf mt_linkage.svg
+else
+    python -c "import cairosvg; cairosvg.svg2png(url='mt_linkage.svg', write_to='mt_linkage.png', background_color='white', scale=1.2); cairosvg.svg2pdf(url='mt_linkage.svg', write_to='mt_linkage.pdf')"
+fi
 
 echo "-> $OUT/mt_linkage.svg (+ .png)"
 

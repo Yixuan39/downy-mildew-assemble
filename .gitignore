@@ -72,6 +72,7 @@ rsconnect/
 *log
 .positai
 *manuscript/*
+manuscript-backups/
 *sources/*
 
 # large regenerable intermediates (raw alignments / whole-genome copies used only

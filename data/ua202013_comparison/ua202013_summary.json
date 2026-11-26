@@ -1,0 +1,22 @@
+{
+  "identity_mode": "paired",
+  "identity_min": 0.95,
+  "alignment_length_min": 1000,
+  "primary_only": false,
+  "reference_bp": 58578433,
+  "query_bp": 66563099,
+  "reference_aligned_bp": 57262837,
+  "query_aligned_bp": 60356654,
+  "reference_recovered_pct": 97.75412906657985,
+  "query_explained_pct": 90.67584728890101,
+  "query_unaligned_bp": 6206445,
+  "reference_unaligned_bp": 1315596,
+  "query_contigs": 97,
+  "reference_contigs": 17,
+  "query_length_minus_reference_bp": 7984666,
+  "unaligned_repeat_bp": 5394896,
+  "unaligned_n_bp": 0,
+  "alignment_records": 974,
+  "identity_definition": "matches / CIGAR M=X columns",
+  "caveat": "Unaligned does not establish novelty or contamination; net length difference is not the unaligned amount. Repeat-class overlaps can overlap each other."
+}

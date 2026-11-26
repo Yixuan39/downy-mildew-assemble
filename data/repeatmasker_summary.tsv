@@ -1,0 +1,5 @@
+assembly	total_bp	masked_bp	masked_pct	ltr_bp	ltr_pct	unclassified_bp	unclassified_pct
+Peronospora_effusa_UA202013_star	66563099	39572766	59.45	26788933	40.25	4173989	6.27
+Pseudoperonospora_cubensis_MSU1	89615549	51788125	57.79	13762724	15.36	23141019	25.82
+Pseudoperonospora_cubensis_SC1982	102862537	52737648	51.27	12949636	12.59	23854267	23.19
+Pseudoperonospora_humuli_OR502AA	74286644	37258968	50.16	10918270	14.7	13750867	18.51

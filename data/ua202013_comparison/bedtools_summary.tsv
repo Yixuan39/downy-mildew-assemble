@@ -1,0 +1,7 @@
+metric	bp
+ref_total_bp	58578433
+ref_aligned_bp	49775101
+query_total_bp	66563099
+query_aligned_bp	50971072
+query_unaligned_bp	15592027
+query_unaligned_repeat_bp	11296096
