@@ -1,0 +1,9 @@
+isolate	method_id	qc_id	runtime_hours	timing_status	isolate_label	single	duplicated	complete	contigs	total_length	n50	method_compare
+MSU1	targetasm_no_downsample	MSU1_targetasm_no_downsample_Quesada_SQIIe_MSU1	24.953055555555554	original_same_node	P. cubensis (MSU1)	94.69	5.31	100	557	110300165	3149851	targetasm
+MSU1	hifiasm	MSU1_hifiasm_MSU1	5.929444444444444	original_same_node	P. cubensis (MSU1)	51.790000000000006	48.21	100	3667	424768690	1082078	hifiasm
+MSU1	hifiasm_blastn	MSU1_hifiasm_blastn_MSU1	30.528055555555557	original_same_node	P. cubensis (MSU1)	81.35	16.5	97.85	872	124772095	1715626	hifiasm + BLASTN
+MSU1	hifiasm_fcsgx	MSU1_hifiasm_fcsgx_MSU1	6.0777777777777775	provisional_mixed_clusters	P. cubensis (MSU1)	52.8	47.06	99.86	2178	176697429	786635	hifiasm + FCS-GX
+UA202013	targetasm_no_downsample	UA202013_targetasm_no_downsample_UA202013	1.4277777777777778	original_same_node	P. effusa (UA202013)	97.27	2.73	100	106	66789068	3019910	targetasm
+UA202013	hifiasm	UA202013_hifiasm_UA202013	0.28555555555555556	original_same_node	P. effusa (UA202013)	96.7	3.3	100	1085	130383957	1448117	hifiasm
+UA202013	hifiasm_blastn	UA202013_hifiasm_blastn_UA202013	12.88111111111111	original_same_node	P. effusa (UA202013)	97.27	2.73	100	114	67021489	3019910	hifiasm + BLASTN
+UA202013	hifiasm_fcsgx	UA202013_hifiasm_fcsgx_UA202013	2.3466666666666667	provisional_mixed_clusters	P. effusa (UA202013)	97.27	2.73	100	115	67053102	3019910	hifiasm + FCS-GX

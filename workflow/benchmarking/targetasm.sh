@@ -1,103 +1,77 @@
 #!/bin/bash
 #SBATCH --job-name=benchmark_targetasm
-#SBATCH -c 32
+#SBATCH --partition=compute_partners
+#SBATCH --qos=p_brc
+#SBATCH --account=callahanlabbio_cpu
+#SBATCH --constraint=turin&epyc9655
+#SBATCH --cpus-per-task=64
 #SBATCH --mem=512G
-#SBATCH --output=benchmark_targetasm_%j.out
-
+#SBATCH --tmp=500G
+#SBATCH --time=10-00:00:00
+#SBATCH --array=0-4
+#SBATCH --output=benchmark_targetasm_%A_%a.out
+# targetasm 0.1.0 under Nextflow 25.10.2, with the local executor inside this allocation.
+# Submit after fetch-inputs.sh.
 set -euo pipefail
-export PROJECT_DATA="${PROJECT_DATA:-$HOME/project_data/downy}"
-export DB_ROOT="${DB_ROOT:-$HOME/db}"
-export TARGET_ASM_DIR="${TARGET_ASM_DIR:-$HOME/software/targetasm}"
-export CONTAINER_RUNTIME="${CONTAINER_RUNTIME:-$(command -v apptainer >/dev/null 2>&1 && echo apptainer || echo singularity)}"
-
-SAMPLE="${SAMPLE:-UA202013}"
+PROJECT_DATA="${PROJECT_DATA:-/share/callahanlabbio/yyang55/downy-benchmark}"
+GX_DB="${GX_DB:-/share/callahanlabbio/yyang55/downy-review-20261114/db/fcs-gx/all}"  # 2023-01-24, verified 2026-11-14
+LOCAL_DB="${LOCAL_DB:-/scratch/${USER}_${SLURM_JOB_ID}}"  # node-local copy of GX_DB
+NXF_ENV=/share/callahanlabbio/yyang55/envs/nextflow25  # env/nextflow25.yml
+export PATH="$NXF_ENV/bin:$PATH" JAVA_HOME="$NXF_ENV/lib/jvm" NXF_OFFLINE=true
+export NXF_APPTAINER_CACHEDIR="$PROJECT_DATA/images" APPTAINER_BIND=/share/callahanlabbio
 THREADS="$SLURM_CPUS_PER_TASK"
-TARGET_ASM_MAIN="${TARGET_ASM_MAIN:-$TARGET_ASM_DIR/main.nf}"
-NEXTFLOW_PROFILE="${BENCHMARK_PROFILE:-$CONTAINER_RUNTIME}"
-GX_DB="${GX_DB:-${DB_ROOT}/fcs-gx/all}"
-RASUSA_SEED="${RASUSA_SEED:-2025}"
-MSU1_TARGET_BASES="${MSU1_TARGET_BASES:-5400000000}"
+READ_DIR="$PROJECT_DATA/results/read-filtering-screening/reads"
 
-case "${SAMPLE}" in
-    UA202013)
-        READS="${PROJECT_DATA}/results/read-filtering-screening/reads/UA202013/UA202013.fastq.gz"
-        FINAL_NAME="UA202013.fasta.gz"
-        ;;
-    MSU1|Quesada_SQIIe_MSU1)
-        SAMPLE="MSU1"
-        READS="${PROJECT_DATA}/results/read-filtering-screening/reads/focal/Quesada_SQIIe_MSU1.fastq.gz"
-        FINAL_NAME="Quesada_SQIIe_MSU1.fasta.gz"
-        ;;
-    *)
-        echo "Unknown SAMPLE=${SAMPLE}. Use SAMPLE=UA202013 or SAMPLE=MSU1." >&2
-        exit 1
-        ;;
+case "$SLURM_ARRAY_TASK_ID" in
+    0) SAMPLE=UA202013 METHOD=targetasm_no_downsample READS="$READ_DIR/UA202013/UA202013.fastq.gz" TARGET_BASES= ;;
+    1) SAMPLE=MSU1 METHOD=targetasm_no_downsample READS="$READ_DIR/focal/Quesada_SQIIe_MSU1.fastq.gz" TARGET_BASES= ;;
+    2) SAMPLE=MSU1 METHOD=targetasm_downsample READS="$READ_DIR/focal/Quesada_SQIIe_MSU1.fastq.gz" TARGET_BASES=5400000000 ;;
+    3) SAMPLE=SC1982 METHOD=targetasm_no_downsample READS="$READ_DIR/focal/Quesada_SQIIe_SC1982.fastq.gz" TARGET_BASES= ;;
+    4) SAMPLE=OR502AA METHOD=targetasm_no_downsample READS="$READ_DIR/focal/Quesada_SQIIe_Phumuli.fastq.gz" TARGET_BASES= ;;
 esac
-
-METHOD="${METHOD:-targetasm_no_downsample}"
-case "${METHOD}" in
-    targetasm_no_downsample)
-        TARGET_BASES=""
-        ;;
-    targetasm_downsample)
-        if [[ "${SAMPLE}" != "MSU1" ]]; then
-            echo "METHOD=targetasm_downsample is only for MSU1." >&2
-            exit 1
-        fi
-        TARGET_BASES="${TARGET_BASES:-${MSU1_TARGET_BASES}}"
-        ;;
-    *)
-        echo "Unknown METHOD=${METHOD}. Use targetasm_no_downsample or targetasm_downsample." >&2
-        exit 1
-        ;;
-esac
+FINAL_NAME="$(basename "${READS}" .fastq.gz).fasta.gz"  # targetasm names its output after the reads
 
 OUTDIR="${PROJECT_DATA}/results/benchmarking/${SAMPLE}/${METHOD}"
 TIMING="${OUTDIR}/timing.tsv"
-
 mkdir -p "${OUTDIR}"
+cd "${OUTDIR}"  # each run gets its own Nextflow launch and work directory
 printf "step\tseconds\n" > "${TIMING}"
 
-start=$(date +%s)
-
-echo "Sample: ${SAMPLE}"
-echo "Method: ${METHOD}"
-echo "Reads: ${READS}"
-echo "Output: ${OUTDIR}"
-echo "Threads: ${THREADS}"
-echo "Nextflow profile: ${NEXTFLOW_PROFILE}"
-echo "Target bases: ${TARGET_BASES:-none}"
+run_step() {
+    local step="$1" start
+    shift
+    echo "[$(date '+%F %T')] ${step}"
+    start=$(date +%s)
+    "$@"
+    printf "%s\t%s\n" "${step}" "$(( $(date +%s) - start ))" >> "${TIMING}"
+}
 
 target_asm_args=(
-    nextflow run "${TARGET_ASM_MAIN}"
-    -profile "${NEXTFLOW_PROFILE}"
+    nextflow run Yixuan39/targetasm -r 0.1.0
+    -profile apptainer
     --reads "${READS}"
     --outdir "${OUTDIR}"
-    --gx_db "${GX_DB}"
+    --gx_db "${LOCAL_DB}"  # a directory: a bare prefix stages as a dangling link; run_gx.py finds all.gxi in it
     --tax_id 4762
     --hifiasm_option "-l 2"
     --threads "${THREADS}"
-    --rasusa_seed "${RASUSA_SEED}"
+    --rasusa_seed 2025
 )
-
 if [[ -n "${TARGET_BASES}" ]]; then
     target_asm_args+=(--target_bases "${TARGET_BASES}")
 fi
 
-"${target_asm_args[@]}"
+# FCS-GX reads its 470 GB database at random, so screening from /share ran at the speed of whatever
+# the node had cached (95 s to 5 h for one assembly). Every FCS-GX arm screens a node-local copy and
+# counts the copy in its runtime.
+trap 'rm -rf "${LOCAL_DB}"' EXIT
+run_step "copy_gx_db" bash -c 'mkdir -p "$2" && cp "$1".* "$2"/' _ "${GX_DB}" "${LOCAL_DB}"
+run_step "targetasm" "${target_asm_args[@]}"
 
-FINAL_FASTA="${OUTDIR}/${FINAL_NAME}"
-if [[ ! -s "${FINAL_FASTA}" ]]; then
-    echo "Expected final targetasm assembly was not created: ${FINAL_FASTA}" >&2
+if [[ ! -s "${FINAL_NAME}" ]]; then
+    echo "Expected final targetasm assembly was not created: ${OUTDIR}/${FINAL_NAME}" >&2
     exit 1
 fi
-
-seconds=$(( $(date +%s) - start ))
-printf "targetasm\t%s\n" "${seconds}" >> "${TIMING}"
-printf "Total\t%s\n" "${seconds}" >> "${TIMING}"
-
-if [[ "${FINAL_NAME}" != "${SAMPLE}.fasta.gz" ]]; then
-    ln -sfn "${FINAL_FASTA}" "${OUTDIR}/${SAMPLE}.fasta.gz"
-fi
-
+awk -F'\t' 'NR > 1 {total += $2} END {print "Total\t" total}' "${TIMING}" >> "${TIMING}"
+[[ "${FINAL_NAME}" == "${SAMPLE}.fasta.gz" ]] || ln -sfn "${FINAL_NAME}" "${SAMPLE}.fasta.gz"
 echo "Done: ${OUTDIR}/${SAMPLE}.fasta.gz"

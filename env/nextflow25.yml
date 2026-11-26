@@ -1,0 +1,6 @@
+name: nextflow25
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - nextflow=25.10.2

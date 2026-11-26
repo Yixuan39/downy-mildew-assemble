@@ -1,29 +1,31 @@
 #!/bin/bash
-
+#SBATCH --job-name=benchmark_qc
+#SBATCH --partition=compute_partners
+#SBATCH --qos=scavenger
+#SBATCH --requeue  # scavenger can preempt; -resume below picks up finished tasks
+#SBATCH --account=callahanlabbio_cpu
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=48G
+#SBATCH --time=2-00:00:00
+#SBATCH --output=benchmark_qc_%j.out
+# Writes data/benchmark_qc/quality_all_benchmarking.tsv (compleasm 0.2.7, Stramenopiles odb12,
+# QUAST 5.3.0) and runtime.tsv for the 21 benchmark assemblies. Submit after every arm has finished.
 set -euo pipefail
-SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(cd -- "$SCRIPT_DIR/../.." && pwd)"
-export PROJECT_DATA="${PROJECT_DATA:-$HOME/project_data/downy}"
-export DB_ROOT="${DB_ROOT:-$HOME/db}"
-export TARGET_ASM_DIR="${TARGET_ASM_DIR:-$HOME/software/targetasm}"
-export CONTAINER_RUNTIME="${CONTAINER_RUNTIME:-$(command -v apptainer >/dev/null 2>&1 && echo apptainer || echo singularity)}"
+PROJECT_DATA="${PROJECT_DATA:-/share/callahanlabbio/yyang55/downy-benchmark}"
+REPO_ROOT="${REPO_ROOT:-$PROJECT_DATA/downy-mildew-assemble}"
+NXF_ENV=/share/callahanlabbio/yyang55/envs/nextflow25  # env/nextflow25.yml
+export PATH="$NXF_ENV/bin:$PATH" JAVA_HOME="$NXF_ENV/lib/jvm" NXF_OFFLINE=true
+export NXF_APPTAINER_CACHEDIR="$PROJECT_DATA/images" APPTAINER_BIND=/share/callahanlabbio
 
 BENCHMARK_ROOT="${PROJECT_DATA}/results/benchmarking"
-
 QC_DIR="${REPO_ROOT}/data/benchmark_qc"
 INPUT_DIR="${QC_DIR}/fasta_inputs_all"
-OUTPUT_TABLE="${QC_DIR}/quality_all_benchmarking.tsv"
-QUALITY_LIBRARY="${DB_ROOT}/compleasm"
-QUALITY_LINEAGE="stramenopiles"
-NEXTFLOW_PROFILE="${NEXTFLOW_PROFILE:-slurm,$CONTAINER_RUNTIME}"
-THREADS="${THREADS:-4}"
-MEMORY="${MEMORY:-32 GB}"
-MAX_FORKS="${MAX_FORKS:-1}"
 
 mkdir -p "${INPUT_DIR}"
 find "${INPUT_DIR}" -type l -name '*.fasta.gz' -delete
 
-find "${BENCHMARK_ROOT}" -type f -name '*.fasta.gz' ! -path '*/metaMDBG/*' | sort |
+# One final FASTA per <isolate>/<method>; deeper files are Nextflow work and intermediates.
+find "${BENCHMARK_ROOT}" -mindepth 3 -maxdepth 3 -type f -name '*.fasta.gz' | sort |
 while IFS= read -r fasta; do
     rel="${fasta#${BENCHMARK_ROOT}/}"
     sample="${rel%.fasta.gz}"
@@ -33,18 +35,21 @@ done
 
 count=$(find "${INPUT_DIR}" -type l -name '*.fasta.gz' | wc -l | tr -d ' ')
 echo "FASTA inputs: ${count}"
-[[ "${count}" -eq 7 ]] || { echo "Expected 7 FASTA files." >&2; exit 1; }
+[[ "${count}" -eq 21 ]] || { echo "Expected 21 FASTA files." >&2; exit 1; }
 
-export NXF_SYNTAX_PARSER="${NXF_SYNTAX_PARSER:-v1}"
+awk -F'\t' -v OFS='\t' 'BEGIN {print "isolate", "method_id", "seconds"}
+    $1 == "Total" {n = split(FILENAME, path, "/"); print path[n - 2], path[n - 1], $2}' \
+    "${BENCHMARK_ROOT}"/*/*/timing.tsv > "${QC_DIR}/runtime.tsv"
+[[ "$(wc -l < "${QC_DIR}/runtime.tsv")" -eq 22 ]] || { echo "Expected 21 finished runtimes." >&2; exit 1; }
 
-nextflow run "${TARGET_ASM_DIR}/run_fasta_quality_table.nf" \
-    -c "${TARGET_ASM_DIR}/nextflow.config" \
-    -profile "${NEXTFLOW_PROFILE}" \
+mkdir -p "${PROJECT_DATA}/qc"
+cd "${PROJECT_DATA}/qc"
+nextflow run Yixuan39/targetasm -r 0.1.0 -main-script run_fasta_quality_table.nf \
+    -profile apptainer \
     -resume \
-    -process.maxForks "${MAX_FORKS}" \
     --fasta "${INPUT_DIR}/*.fasta.gz" \
-    --output "${OUTPUT_TABLE}" \
-    --quality_library "${QUALITY_LIBRARY}" \
-    --quality_lineage "${QUALITY_LINEAGE}" \
-    --threads "${THREADS}" \
-    --memory "${MEMORY}"
+    --output "${QC_DIR}/quality_all_benchmarking.tsv" \
+    --quality_library /share/callahanlabbio/yyang55/downy-review-20261114/db/compleasm \
+    --quality_lineage stramenopiles \
+    --threads "${SLURM_CPUS_PER_TASK}" \
+    --memory "32 GB"

@@ -1,83 +1,54 @@
 #!/bin/bash
 #SBATCH --job-name=benchmark_hifiasm_blastn
-#SBATCH -c 32
-#SBATCH --mem=512G
-#SBATCH --output=benchmark_hifiasm_blastn_%j.out
-
+#SBATCH --partition=compute_partners
+#SBATCH --qos=p_brc
+#SBATCH --account=callahanlabbio_cpu
+#SBATCH --constraint=turin&epyc9655
+#SBATCH --cpus-per-task=64
+#SBATCH --mem=500G
+#SBATCH --time=10-00:00:00
+#SBATCH --array=0-3
+#SBATCH --output=benchmark_hifiasm_blastn_%A_%a.out
+# Keeps the hifiasm assembly's contigs with an oomycete BLASTN hit in the July 2023 NCBI nt (BLAST+
+# 2.14.1, as on BRC). Runtime is the hifiasm Total plus the steps below. Submit after hifiasm.sh finishes.
 set -euo pipefail
-SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(cd -- "$SCRIPT_DIR/../.." && pwd)"
-export PROJECT_DATA="${PROJECT_DATA:-$HOME/project_data/downy}"
-
-SAMPLE="${SAMPLE:-UA202013}"
+PROJECT_DATA="${PROJECT_DATA:-/share/callahanlabbio/yyang55/downy-benchmark}"
+REPO_ROOT="${REPO_ROOT:-$PROJECT_DATA/downy-mildew-assemble}"
+NT_DB="${NT_DB:-/rsstu/users/b/bcallah/MIRA2/yyang55/blastDB/nt_July2023/nt}"
+IMAGES="$PROJECT_DATA/images"
+export APPTAINER_BIND="/share/callahanlabbio,$(dirname "$NT_DB")"
 THREADS="$SLURM_CPUS_PER_TASK"
-TAXIDS_FILE="${TAXIDS_FILE:-$REPO_ROOT/data/oomycete_taxids.txt}"
-
-case "${SAMPLE}" in
-    UA202013)
-        READS="${PROJECT_DATA}/results/read-filtering-screening/reads/UA202013/UA202013.fastq.gz"
-        ;;
-    MSU1|Quesada_SQIIe_MSU1)
-        SAMPLE="MSU1"
-        READS="${PROJECT_DATA}/results/read-filtering-screening/reads/focal/Quesada_SQIIe_MSU1.fastq.gz"
-        ;;
-    *)
-        echo "Unknown SAMPLE=${SAMPLE}. Use SAMPLE=UA202013 or SAMPLE=MSU1." >&2
-        exit 1
-        ;;
-esac
-
+SAMPLES=(UA202013 MSU1 SC1982 OR502AA)
+SAMPLE="${SAMPLES[$SLURM_ARRAY_TASK_ID]}"
+TAXIDS_FILE="${REPO_ROOT}/data/oomycete_taxids.txt"
+HIFIASM_DIR="${PROJECT_DATA}/results/benchmarking/${SAMPLE}/hifiasm"
 OUTDIR="${PROJECT_DATA}/results/benchmarking/${SAMPLE}/hifiasm_blastn"
 TIMING="${OUTDIR}/timing.tsv"
 
-
-if [[ ! -s "${TAXIDS_FILE}" ]]; then
-    echo "Missing oomycete taxid file: ${TAXIDS_FILE}" >&2
-    exit 1
-fi
-
+hifiasm_seconds="$(awk -F'\t' '$1 == "Total" {print $2}' "${HIFIASM_DIR}/timing.tsv")"
+[[ -n "${hifiasm_seconds}" ]] || { echo "hifiasm has not finished: ${HIFIASM_DIR}" >&2; exit 1; }
 mkdir -p "${OUTDIR}"
-printf "step\tseconds\n" > "${TIMING}"
+printf "step\tseconds\nhifiasm\t%s\n" "${hifiasm_seconds}" > "${TIMING}"
 
 run_step() {
-    local step="$1"
+    local step="$1" start
     shift
-    local start end seconds
-
     echo "[$(date '+%F %T')] ${step}"
     start=$(date +%s)
     "$@"
-    end=$(date +%s)
-    seconds=$((end - start))
-    printf "%s\t%s\n" "${step}" "${seconds}" >> "${TIMING}"
+    printf "%s\t%s\n" "${step}" "$(( $(date +%s) - start ))" >> "${TIMING}"
 }
 
-total_start=$(date +%s)
-
-echo "Sample: ${SAMPLE}"
-echo "Reads: ${READS}"
-echo "Taxids: ${TAXIDS_FILE}"
-echo "Output: ${OUTDIR}"
-echo "Threads: ${THREADS}"
-
-run_step "assembly" \
-    hifiasm \
-        -t "${THREADS}" \
-        -l 2 \
-        --primary \
-        -o "${OUTDIR}/${SAMPLE}" \
-        "${READS}"
-
-run_step "gfa_to_fasta" \
-    bash -o pipefail -c 'gfatools gfa2fa "$1" > "$2"' \
-        _ \
-        "${OUTDIR}/${SAMPLE}.p_ctg.gfa" \
+run_step "decompress" \
+    bash -o pipefail -c 'gzip -dc "$1" > "$2"' _ \
+        "${HIFIASM_DIR}/${SAMPLE}.fasta.gz" \
         "${OUTDIR}/${SAMPLE}_contigs.fasta"
 
 run_step "blastn_contigs" \
+    apptainer exec "${IMAGES}/quay.io-biocontainers-blast-2.14.1--pl5321h6f7f691_0.img" \
     blastn \
         -query "${OUTDIR}/${SAMPLE}_contigs.fasta" \
-        -db "${NT_DB:-/home1/ncbi/July2023/nt/nt}" \
+        -db "${NT_DB}" \
         -outfmt "6 qseqid sseqid pident length qlen slen evalue staxids" \
         -max_target_seqs 1 \
         -max_hsps 1 \
@@ -113,12 +84,10 @@ run_step "filter_oomycete_contigs" \
 echo "Oomycete contigs: $(wc -l < "${OUTDIR}/oomycete_contigs.txt")"
 
 run_step "write_filtered_fasta" \
-    bash -o pipefail -c 'seqkit grep -f "$1" "$2" --threads "$3" | gzip > "$4"' \
-        _ \
+    bash -o pipefail -c 'awk '\''NR == FNR {keep[$1]; next} /^>/ {p = (substr($1, 2) in keep)} p'\'' "$1" "$2" | gzip > "$3"' _ \
         "${OUTDIR}/oomycete_contigs.txt" \
         "${OUTDIR}/${SAMPLE}_contigs.fasta" \
-        "${THREADS}" \
         "${OUTDIR}/${SAMPLE}.fasta.gz"
 
-printf "Total\t%s\n" "$(( $(date +%s) - total_start ))" >> "${TIMING}"
+awk -F'\t' 'NR > 1 {total += $2} END {print "Total\t" total}' "${TIMING}" >> "${TIMING}"
 echo "Done: ${OUTDIR}/${SAMPLE}.fasta.gz"

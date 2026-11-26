@@ -14,3 +14,5 @@ Only figures cited in the manuscript are exported to [figures/](../figures/READM
 | Synteny and orthology | [Rmd](synteny-analysis.Rmd) | [HTML](https://yixuan39.github.io/downy-mildew-assemble/analysis/synteny-analysis.html) |
 
 `test-read-kreport.R` checks the Kraken2 report parser used by `read-distribution.Rmd`.
+
+The benchmark report reads `data/benchmark_qc/quality_all_benchmarking.tsv` and `runtime.tsv`, both written by [fasta-quality-table.sh](../workflow/benchmarking/fasta-quality-table.sh) at the end of the Hazel benchmark run. To export only Figure 4 while rendering the full report, use `Rscript -e 'rmarkdown::render("analysis/benchmark.Rmd", params=list(export_figures="4"))'` from the repository root.
