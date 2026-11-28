@@ -6,17 +6,19 @@
 #SBATCH --constraint=turin&epyc9655
 #SBATCH --cpus-per-task=64
 #SBATCH --mem=500G
+#SBATCH --tmp=500G
 #SBATCH --time=10-00:00:00
 #SBATCH --array=0-3
 #SBATCH --output=benchmark_hifiasm_blastn_%A_%a.out
 # Keeps the hifiasm assembly's contigs with an oomycete BLASTN hit in the July 2023 NCBI nt (BLAST+
-# 2.14.1, as on BRC). Runtime is the hifiasm Total plus the steps below. Submit after hifiasm.sh finishes.
+# 2.14.1, staged to node-local /scratch just like FCS-GX). Runtime is the hifiasm Total plus the steps below.
 set -euo pipefail
 PROJECT_DATA="${PROJECT_DATA:-/share/callahanlabbio/yyang55/downy-benchmark}"
 REPO_ROOT="${REPO_ROOT:-$PROJECT_DATA/downy-mildew-assemble}"
 NT_DB="${NT_DB:-/rsstu/users/b/bcallah/MIRA2/yyang55/blastDB/nt_July2023/nt}"
+LOCAL_NT="${LOCAL_NT:-/scratch/${USER}_${SLURM_JOB_ID:-0}_${SLURM_ARRAY_TASK_ID:-0}_nt}"
 IMAGES="$PROJECT_DATA/images"
-export APPTAINER_BIND="/share/callahanlabbio,$(dirname "$NT_DB")"
+export APPTAINER_BIND="/share/callahanlabbio,${LOCAL_NT}"
 THREADS="$SLURM_CPUS_PER_TASK"
 SAMPLES=(UA202013 MSU1 SC1982 OR502AA)
 SAMPLE="${SAMPLES[$SLURM_ARRAY_TASK_ID]}"
@@ -39,6 +41,9 @@ run_step() {
     printf "%s\t%s\n" "${step}" "$(( $(date +%s) - start ))" >> "${TIMING}"
 }
 
+trap 'rm -rf "${LOCAL_NT}" "${OUTDIR}/${SAMPLE}_contigs.fasta"' EXIT
+run_step "copy_nt_db" bash -c 'mkdir -p "$2" && cp -a "$1/." "$2/"' _ "$(dirname "${NT_DB}")" "${LOCAL_NT}"
+
 run_step "decompress" \
     bash -o pipefail -c 'gzip -dc "$1" > "$2"' _ \
         "${HIFIASM_DIR}/${SAMPLE}.fasta.gz" \
@@ -48,7 +53,7 @@ run_step "blastn_contigs" \
     apptainer exec "${IMAGES}/quay.io-biocontainers-blast-2.14.1--pl5321h6f7f691_0.img" \
     blastn \
         -query "${OUTDIR}/${SAMPLE}_contigs.fasta" \
-        -db "${NT_DB}" \
+        -db "${LOCAL_NT}/$(basename "${NT_DB}")" \
         -outfmt "6 qseqid sseqid pident length qlen slen evalue staxids" \
         -max_target_seqs 1 \
         -max_hsps 1 \

@@ -1,15 +1,14 @@
 #!/bin/bash
 #SBATCH --job-name=benchmark_qc
 #SBATCH --partition=compute_partners
-#SBATCH --qos=scavenger
-#SBATCH --requeue  # scavenger can preempt; -resume below picks up finished tasks
+#SBATCH --qos=p_brc
 #SBATCH --account=callahanlabbio_cpu
-#SBATCH --cpus-per-task=8
-#SBATCH --mem=48G
+#SBATCH --cpus-per-task=32
+#SBATCH --mem=64G
 #SBATCH --time=2-00:00:00
 #SBATCH --output=benchmark_qc_%j.out
 # Writes data/benchmark_qc/quality_all_benchmarking.tsv (compleasm 0.2.7, Stramenopiles odb12,
-# QUAST 5.3.0) and runtime.tsv for the 21 benchmark assemblies. Submit after every arm has finished.
+# QUAST 5.3.0) and runtime.tsv for the 23 benchmark assemblies. Submit after every arm has finished.
 set -euo pipefail
 PROJECT_DATA="${PROJECT_DATA:-/share/callahanlabbio/yyang55/downy-benchmark}"
 REPO_ROOT="${REPO_ROOT:-$PROJECT_DATA/downy-mildew-assemble}"
@@ -35,21 +34,21 @@ done
 
 count=$(find "${INPUT_DIR}" -type l -name '*.fasta.gz' | wc -l | tr -d ' ')
 echo "FASTA inputs: ${count}"
-[[ "${count}" -eq 21 ]] || { echo "Expected 21 FASTA files." >&2; exit 1; }
+[[ "${count}" -eq 23 ]] || { echo "Expected 23 FASTA files." >&2; exit 1; }
 
 awk -F'\t' -v OFS='\t' 'BEGIN {print "isolate", "method_id", "seconds"}
     $1 == "Total" {n = split(FILENAME, path, "/"); print path[n - 2], path[n - 1], $2}' \
     "${BENCHMARK_ROOT}"/*/*/timing.tsv > "${QC_DIR}/runtime.tsv"
-[[ "$(wc -l < "${QC_DIR}/runtime.tsv")" -eq 22 ]] || { echo "Expected 21 finished runtimes." >&2; exit 1; }
+[[ "$(wc -l < "${QC_DIR}/runtime.tsv")" -eq 24 ]] || { echo "Expected 23 finished runtimes." >&2; exit 1; }
 
+rm -rf "${PROJECT_DATA}/qc/work"
 mkdir -p "${PROJECT_DATA}/qc"
 cd "${PROJECT_DATA}/qc"
 nextflow run Yixuan39/targetasm -r 0.1.0 -main-script run_fasta_quality_table.nf \
     -profile apptainer \
-    -resume \
     --fasta "${INPUT_DIR}/*.fasta.gz" \
     --output "${QC_DIR}/quality_all_benchmarking.tsv" \
     --quality_library /share/callahanlabbio/yyang55/downy-review-20261114/db/compleasm \
     --quality_lineage stramenopiles \
     --threads "${SLURM_CPUS_PER_TASK}" \
-    --memory "32 GB"
+    --memory "48 GB"

@@ -49,7 +49,7 @@ awk -F'\t' 'NR == 2 && !($1 == "hifiasm" && $2 == 100) {exit 1} NR > 1 && $1 != 
 # The tables take one final FASTA per arm and skip Nextflow work files and the targetasm alias link.
 for iso in UA202013 MSU1 SC1982 OR502AA; do
     for method in hifiasm hifiasm_blastn hifiasm_fcsgx metamdbg_fcsgx targetasm_no_downsample targetasm_downsample; do
-        [[ "$iso" == MSU1 || "$method" != targetasm_downsample ]] || continue
+        [[ "$iso" != UA202013 || "$method" != targetasm_downsample ]] || continue
         dir="$PROJECT_DATA/results/benchmarking/$iso/$method"
         [[ ! -e "$dir/timing.tsv" ]] || continue
         mkdir -p "$dir/work/a"

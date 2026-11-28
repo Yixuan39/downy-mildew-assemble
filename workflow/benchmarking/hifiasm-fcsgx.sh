@@ -15,7 +15,7 @@
 set -euo pipefail
 PROJECT_DATA="${PROJECT_DATA:-/share/callahanlabbio/yyang55/downy-benchmark}"
 GX_DB="${GX_DB:-/share/callahanlabbio/yyang55/downy-review-20261114/db/fcs-gx/all}"  # 2023-01-24, verified 2026-11-14
-LOCAL_DB="${LOCAL_DB:-/scratch/${USER}_${SLURM_JOB_ID}}"  # node-local copy of GX_DB
+LOCAL_DB="${LOCAL_DB:-/scratch/${USER}_${SLURM_JOB_ID:-0}_${SLURM_ARRAY_TASK_ID:-0}_gx}"  # node-local copy of GX_DB
 FCSGX="$PROJECT_DATA/images/quay.io-biocontainers-ncbi-fcs-gx-0.5.5--h9948957_0.img"
 export APPTAINER_BIND="/share/callahanlabbio,${LOCAL_DB}" GX_NUM_CORES="$SLURM_CPUS_PER_TASK"
 SAMPLES=(UA202013 MSU1 SC1982 OR502AA)

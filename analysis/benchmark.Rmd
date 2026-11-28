@@ -14,11 +14,10 @@ library(patchwork)
 library(gt)
 library(here)
 
-theme_set(theme_bw(base_size = 8, base_family = "Helvetica"))
+theme_set(theme_bw(base_size = 7.5, base_family = "Helvetica"))
 
 qc_table     <- here("data", "benchmark_qc", "quality_all_benchmarking.tsv")
 timing_table <- here("data", "benchmark_qc", "runtime.tsv")
-pb3a_table   <- here("data", "benchmark_qc", "pb3a_benchmark_summary.tsv")
 
 isolate_labels <- c(
   "UA202013" = "P. effusa (UA202013)",
@@ -31,28 +30,28 @@ isolate_strip_expr <- c(
   "P. effusa (UA202013)" = 'italic("P. effusa")~"(UA202013)"',
   "P. cubensis (MSU-1)"  = 'italic("P. cubensis")~"(MSU-1)"',
   "P. cubensis (SC1982)" = 'italic("P. cubensis")~"(SC1982)"',
-  "P. humuli (OR502AA)"  = 'italic("P. humuli")~"(OR502AA)"',
-  "P. brassicae (Pb3A)"  = 'italic("P. brassicae")~"(Pb3A)"'
+  "P. humuli (OR502AA)"  = 'italic("P. humuli")~"(OR502AA)"'
 )
 
-method_labels <- c(
-  "hifiasm"                 = "hifiasm",
-  "hifiasm_blastn"          = "hifiasm + BLASTN",
-  "hifiasm_fcsgx"           = "hifiasm + FCS-GX",
-  "metamdbg_fcsgx"          = "metaMDBG + FCS-GX",
-  "targetasm_no_downsample" = "targetasm"
-)
-
-assemblies <- tibble(
+isolate_reads <- tibble(
   isolate = names(isolate_labels),
   reads   = c("UA202013", "Quesada_SQIIe_MSU1", "Quesada_SQIIe_SC1982", "Quesada_SQIIe_Phumuli")
-) |>
-  crossing(method_id = names(method_labels)) |>
-  bind_rows(tibble(isolate = "MSU1", reads = "Quesada_SQIIe_MSU1", method_id = "targetasm_downsample")) |>
+)
+
+base_methods <- c("hifiasm", "hifiasm_blastn", "hifiasm_fcsgx", "metamdbg_fcsgx", "targetasm_no_downsample")
+downsample_candidates <- tibble(
+  isolate   = c("MSU1", "SC1982", "OR502AA"),
+  reads     = c("Quesada_SQIIe_MSU1", "Quesada_SQIIe_SC1982", "Quesada_SQIIe_Phumuli"),
+  method_id = "targetasm_downsample"
+)
+
+assemblies_all <- isolate_reads |>
+  crossing(method_id = base_methods) |>
+  bind_rows(downsample_candidates) |>
   mutate(qc_id = paste(isolate, method_id, if_else(str_starts(method_id, "targetasm"), reads, isolate), sep = "_"))
 ```
 
-This report compares five assembly and decontamination strategies across contaminated obligate-biotroph PacBio HiFi read sets: `hifiasm`, `hifiasm + BLASTN`, `hifiasm + FCS-GX`, `metaMDBG + FCS-GX` (`targetasm`'s first stage alone), and `targetasm`. All runs executed with 64 CPUs on AMD EPYC 9655 nodes on the NCSU Hazel cluster; quality metrics and wall-clock runtimes are stored under `data/benchmark_qc/` for standalone reproduction.
+This report compares five assembly and decontamination strategies across four downy mildew PacBio HiFi read sets (`P. effusa` UA202013, `P. cubensis` MSU-1, `P. cubensis` SC1982, and `P. humuli` OR502AA): `hifiasm`, `hifiasm + BLASTN`, `hifiasm + FCS-GX`, `metaMDBG + FCS-GX` (`targetasm`'s first stage alone), and `targetasm` (using standard ~60x read downsampling on the three deeply sequenced focal libraries and all recruited reads on UA202013), followed by an ablation comparing downsampled versus all recruited reads inside `targetasm`. All runs executed with 64 CPUs on AMD EPYC 9655 nodes on the NCSU Hazel cluster with reference databases (`nt` and `FCS-GX`) staged to node-local NVMe scratch.
 
 ```{r read-data, echo=FALSE, message=FALSE, warning=FALSE}
 timings <- read_tsv(timing_table, show_col_types = FALSE) |>
@@ -66,66 +65,63 @@ quality <- read_tsv(qc_table, show_col_types = FALSE) |>
     complete     = single + duplicated,
     contigs      = as.integer(`# contigs`),
     total_length = as.numeric(`Total length`),
-    n50          = as.numeric(N50)
+    n50          = as.numeric(N50),
+    n50_mb       = as.numeric(N50) / 1e6
   )
 
-benchmark <- assemblies |>
+benchmark <- assemblies_all |>
+  semi_join(quality, by = "qc_id") |>
   left_join(select(timings, isolate, method_id, runtime_hours), by = c("isolate", "method_id")) |>
   left_join(quality, by = "qc_id") |>
   mutate(isolate_label = recode(isolate, !!!isolate_labels))
 
-if (file.exists(pb3a_table)) {
-  isolate_labels <- c(isolate_labels, "Pb3A" = "P. brassicae (Pb3A)")
-  pb3a_rows <- read_tsv(pb3a_table, show_col_types = FALSE) |>
-    filter(method_id != "T2T_reference") |>
-    transmute(
-      isolate       = "Pb3A",
-      reads         = "Pb3A",
-      method_id     = method_id,
-      qc_id         = paste0("Pb3A_", method_id),
-      runtime_hours = seconds / 3600,
-      single        = S,
-      duplicated    = D,
-      complete      = S + D,
-      contigs       = as.integer(contigs),
-      total_length  = as.numeric(total_length),
-      n50           = as.numeric(n50),
-      isolate_label = "P. brassicae (Pb3A)"
-    )
-  benchmark <- bind_rows(benchmark, pb3a_rows)
-}
-
 stopifnot(!anyNA(benchmark$contigs), !anyNA(benchmark$single), !anyNA(benchmark$runtime_hours))
 
+# For Figure 4, use standard targetasm (~60x downsampling on deeply sequenced focal isolates when present,
+# and all recruited reads on UA202013).
+has_ds <- benchmark |>
+  filter(method_id == "targetasm_downsample") |>
+  pull(isolate)
+
 method_benchmark <- benchmark |>
-  filter(method_id != "targetasm_downsample") |>
+  filter(
+    !str_starts(method_id, "targetasm") |
+      (isolate %in% has_ds & method_id == "targetasm_downsample") |
+      (!(isolate %in% has_ds) & method_id == "targetasm_no_downsample")
+  ) |>
   mutate(
-    isolate_label  = factor(isolate_label, levels = unname(isolate_labels)),
-    method_compare = factor(method_id, levels = names(method_labels), labels = unname(method_labels))
+    method_key = if_else(str_starts(method_id, "targetasm"), "targetasm", method_id),
+    isolate_label = factor(isolate_label, levels = unname(isolate_labels)),
+    method_compare = factor(
+      method_key,
+      levels = c("hifiasm", "hifiasm_blastn", "hifiasm_fcsgx", "metamdbg_fcsgx", "targetasm"),
+      labels = c("hifiasm", "hifiasm + BLASTN", "hifiasm + FCS-GX", "metaMDBG + FCS-GX", "targetasm")
+    )
   )
 
+# For Figure 5, compare Downsampled (60x) vs All recruited reads across all focal isolates that have both arms.
 targetasm_sensitivity <- benchmark |>
-  filter(isolate %in% c("MSU1", "Pb3A"), str_starts(method_id, "targetasm")) |>
+  filter(isolate %in% has_ds, str_starts(method_id, "targetasm")) |>
   mutate(
-    isolate_label  = factor(isolate_label, levels = intersect(c("P. cubensis (MSU-1)", "P. brassicae (Pb3A)"), unique(isolate_label))),
+    isolate_label = factor(isolate_label, levels = unname(isolate_labels[names(isolate_labels) %in% has_ds])),
     method_compare = factor(
       method_id,
       levels = c("targetasm_downsample", "targetasm_no_downsample"),
-      labels = c("Downsampled (60x)", "All recruited reads")
+      labels = c("Downsampled\n(60x)", "All recruited\nreads")
     )
   )
 
-plot_benchmark_panels <- function(df, facet_by_isolate = TRUE, x_angle = 28, show_runtime_text = TRUE) {
+plot_benchmark_panels <- function(df, facet_by_isolate = TRUE, x_angle = 30) {
   busco_long <- df |>
     select(isolate_label, method_compare, `Single-copy` = single, Duplicated = duplicated) |>
     pivot_longer(c(`Single-copy`, Duplicated), names_to = "status", values_to = "pct") |>
     mutate(status = factor(status, levels = c("Duplicated", "Single-copy")))
 
   busco_labels <- df |>
-    mutate(label = sprintf("S: %.1f%%\nD: %.1f%%", single, duplicated))
+    mutate(label = sprintf("S:%.1f%%\nD:%.1f%%", single, duplicated))
 
   x_theme <- theme(
-    axis.text.x = element_text(angle = x_angle, hjust = if (x_angle == 0) 0.5 else 1, size = 7),
+    axis.text.x = element_text(angle = x_angle, hjust = if (x_angle == 0) 0.5 else 1, size = 6.5),
     panel.grid.minor = element_blank()
   )
 
@@ -134,10 +130,10 @@ plot_benchmark_panels <- function(df, facet_by_isolate = TRUE, x_angle = 28, sho
     geom_text(
       data = busco_labels,
       aes(x = method_compare, y = 108, label = label),
-      inherit.aes = FALSE, size = 2.0, lineheight = 0.88
+      inherit.aes = FALSE, size = 1.85, lineheight = 0.86
     ) +
     scale_y_continuous(
-      limits = c(0, 118),
+      limits = c(0, 119),
       breaks = seq(0, 100, 25),
       labels = scales::label_percent(scale = 1),
       expand = expansion(mult = c(0, 0.02))
@@ -146,50 +142,57 @@ plot_benchmark_panels <- function(df, facet_by_isolate = TRUE, x_angle = 28, sho
       values = c("Single-copy" = "#0072B2", "Duplicated" = "#E69F00"),
       breaks = c("Single-copy", "Duplicated")
     ) +
-    labs(x = NULL, y = NULL, title = "Completeness", fill = "Compleasm (odb12)") +
+    labs(x = NULL, y = NULL, title = "Completeness", fill = "Compleasm (stramenopiles_odb12)") +
     x_theme +
-    theme(plot.title = element_text(size = 8.5, hjust = 0.5, face = "bold"))
+    theme(plot.title = element_text(size = 8, hjust = 0.5, face = "bold"))
+
+  p_n50 <- ggplot(df, aes(x = method_compare, y = n50_mb)) +
+    geom_col(width = 0.68, fill = "#009E73") +
+    geom_text(aes(label = sprintf("%.2f", n50_mb)), size = 2.0, vjust = -0.35, color = "grey20") +
+    scale_y_continuous(
+      labels = scales::label_number(suffix = " Mb"),
+      expand = expansion(mult = c(0, 0.18))
+    ) +
+    labs(x = NULL, y = NULL, title = "Contig N50") +
+    x_theme +
+    theme(plot.title = element_text(size = 8, hjust = 0.5, face = "bold"))
 
   p_contigs <- ggplot(df, aes(x = method_compare, y = contigs)) +
     geom_col(width = 0.68, fill = "#56B4E9") +
+    geom_text(aes(label = scales::comma(contigs)), size = 1.95, vjust = -0.35, color = "grey20") +
     scale_y_continuous(
       labels = scales::label_comma(),
-      expand = expansion(mult = c(0, 0.10))
+      expand = expansion(mult = c(0, 0.18))
     ) +
     labs(x = NULL, y = NULL, title = "Number of contigs") +
     x_theme +
-    theme(plot.title = element_text(size = 8.5, hjust = 0.5, face = "bold"))
+    theme(plot.title = element_text(size = 8, hjust = 0.5, face = "bold"))
 
   p_runtime <- ggplot(df, aes(x = method_compare, y = runtime_hours)) +
     geom_col(width = 0.68, fill = "#56B4E9") +
-    (if (show_runtime_text) {
-      geom_text(aes(label = sprintf("%.2f", runtime_hours)), size = 2.2, vjust = -0.35, color = "grey20")
-    } else {
-      NULL
-    }) +
+    geom_text(aes(label = sprintf("%.2f", runtime_hours)), size = 2.0, vjust = -0.35, color = "grey20") +
     scale_y_continuous(
       labels = scales::label_number(suffix = " h"),
-      expand = expansion(mult = c(0, 0.16))
+      expand = expansion(mult = c(0, 0.18))
     ) +
     labs(x = NULL, y = NULL, title = "Runtime") +
     x_theme +
-    theme(plot.title = element_text(size = 8.5, hjust = 0.5, face = "bold"))
+    theme(plot.title = element_text(size = 8, hjust = 0.5, face = "bold"))
 
   if (facet_by_isolate) {
-    df_strip <- labeller(isolate_label = as_labeller(isolate_strip_expr, label_parsed))
+    df_strip  <- labeller(isolate_label = as_labeller(isolate_strip_expr, label_parsed))
     p_busco   <- p_busco   + facet_grid(rows = vars(isolate_label), labeller = df_strip) + theme(strip.text.y = element_blank())
-    p_contigs <- p_contigs + facet_grid(rows = vars(isolate_label), scales = "free_y", labeller = df_strip) +
-      theme(strip.text.y = element_blank())
-    p_runtime <- p_runtime + facet_grid(rows = vars(isolate_label), scales = "free_y", labeller = df_strip) +
-      theme(strip.text.y = element_text(size = 7.5))
+    p_n50     <- p_n50     + facet_grid(rows = vars(isolate_label), scales = "free_y", labeller = df_strip) + theme(strip.text.y = element_blank())
+    p_contigs <- p_contigs + facet_grid(rows = vars(isolate_label), scales = "free_y", labeller = df_strip) + theme(strip.text.y = element_blank())
+    p_runtime <- p_runtime + facet_grid(rows = vars(isolate_label), scales = "free_y", labeller = df_strip) + theme(strip.text.y = element_text(size = 7.2))
   }
 
-  (p_busco | p_contigs | p_runtime) +
-    plot_layout(guides = "collect") &
+  (p_busco | p_n50 | p_contigs | p_runtime) +
+    plot_layout(widths = c(1.18, 0.92, 0.95, 0.92), guides = "collect") &
     theme(
       legend.position = "top",
-      legend.title = element_text(size = 8),
-      legend.text = element_text(size = 8),
+      legend.title = element_text(size = 7.8),
+      legend.text = element_text(size = 7.8),
       legend.key.size = grid::unit(3.5, "mm")
     )
 }
@@ -201,64 +204,60 @@ plot_benchmark_panels <- function(df, facet_by_isolate = TRUE, x_angle = 28, sho
 method_benchmark |>
   select(
     isolate = isolate_label, method = method_compare,
-    single, duplicated, complete, contigs, total_length, n50, runtime_hours
+    single, duplicated, complete, n50_mb, contigs, total_length, runtime_hours
   ) |>
   arrange(isolate, method) |>
   gt(groupname_col = "isolate") |>
-  fmt_number(columns = c(single, duplicated, complete), decimals = 2) |>
-  fmt_number(columns = c(contigs, total_length, n50), decimals = 0) |>
-  fmt_number(columns = runtime_hours, decimals = 2) |>
+  fmt_number(columns = c(single, duplicated, complete, n50_mb, runtime_hours), decimals = 2) |>
+  fmt_number(columns = c(contigs, total_length), decimals = 0) |>
   cols_label(
     method        = "Method",
     single        = "Single (%)",
     duplicated    = "Duplicated (%)",
     complete      = "Complete (%)",
+    n50_mb        = "Contig N50 (Mb)",
     contigs       = "Contigs",
     total_length  = "Total length (bp)",
-    n50           = "N50 (bp)",
     runtime_hours = "Runtime (h)"
   )
 ```
 
-```{r method-matrix-plot, echo=FALSE, fig.width=7.2, fig.height=8.8}
-n_rows <- n_distinct(method_benchmark$isolate_label)
-fig4_h_mm <- if (n_rows >= 5) 245 else 215
-method_matrix_plot <- plot_benchmark_panels(method_benchmark, facet_by_isolate = TRUE, x_angle = 28)
+```{r method-matrix-plot, echo=FALSE, fig.width=8.2, fig.height=8.4}
+method_matrix_plot <- plot_benchmark_panels(method_benchmark, facet_by_isolate = TRUE, x_angle = 30)
 
 out <- here("figures", "Figure_4")
 if ("4" %in% params$export_figures) {
   write_tsv(method_benchmark, here("data", "benchmark_qc", "figure4_data.tsv"), na = "NA")
-  ggsave(paste0(out, ".pdf"), method_matrix_plot, device = grDevices::pdf, width = 180, height = fig4_h_mm, units = "mm", family = "Helvetica", useDingbats = FALSE)
-  ggsave(paste0(out, ".png"), method_matrix_plot, device = ragg::agg_png, width = 180, height = fig4_h_mm, units = "mm", dpi = 600)
+  ggsave(paste0(out, ".pdf"), method_matrix_plot, device = grDevices::pdf, width = 185, height = 215, units = "mm", family = "Helvetica", useDingbats = FALSE)
+  ggsave(paste0(out, ".png"), method_matrix_plot, device = ragg::agg_png, width = 185, height = 215, units = "mm", dpi = 600)
 }
 method_matrix_plot
 ```
 
-## Downsampling Sensitivity (`P. cubensis` MSU-1 and `P. brassicae` Pb3A)
+## Downsampling Sensitivity Inside `targetasm`
 
 ```{r targetasm-sensitivity-summary, echo=FALSE}
 targetasm_sensitivity |>
-  select(isolate = isolate_label, method = method_compare, single, duplicated, complete, contigs, total_length, n50, runtime_hours) |>
+  select(isolate = isolate_label, method = method_compare, single, duplicated, complete, n50_mb, contigs, total_length, runtime_hours) |>
   arrange(isolate, method) |>
   gt(groupname_col = "isolate") |>
-  fmt_number(columns = c(single, duplicated, complete), decimals = 2) |>
-  fmt_number(columns = c(contigs, total_length, n50), decimals = 0) |>
-  fmt_number(columns = runtime_hours, decimals = 2) |>
+  fmt_number(columns = c(single, duplicated, complete, n50_mb, runtime_hours), decimals = 2) |>
+  fmt_number(columns = c(contigs, total_length), decimals = 0) |>
   cols_label(
     method        = "targetasm configuration",
     single        = "Single (%)",
     duplicated    = "Duplicated (%)",
     complete      = "Complete (%)",
+    n50_mb        = "Contig N50 (Mb)",
     contigs       = "Contigs",
     total_length  = "Total length (bp)",
-    n50           = "N50 (bp)",
     runtime_hours = "Runtime (h)"
   )
 ```
 
-```{r targetasm-sensitivity-plot, echo=FALSE, fig.width=7.2, fig.height=5.0}
+```{r targetasm-sensitivity-plot, echo=FALSE, fig.width=8.2, fig.height=6.2}
 n_sens_rows <- n_distinct(targetasm_sensitivity$isolate_label)
-fig5_h_mm <- if (n_sens_rows >= 2) 125 else 82
+fig5_h_mm <- if (n_sens_rows >= 3) 168 else if (n_sens_rows == 2) 125 else 85
 targetasm_sensitivity_plot <- plot_benchmark_panels(
   targetasm_sensitivity,
   facet_by_isolate = n_sens_rows >= 2,
@@ -267,8 +266,8 @@ targetasm_sensitivity_plot <- plot_benchmark_panels(
 
 out <- here("figures", "Figure_5")
 if ("5" %in% params$export_figures) {
-  ggsave(paste0(out, ".pdf"), targetasm_sensitivity_plot, device = grDevices::pdf, width = 180, height = fig5_h_mm, units = "mm", family = "Helvetica", useDingbats = FALSE)
-  ggsave(paste0(out, ".png"), targetasm_sensitivity_plot, device = ragg::agg_png, width = 180, height = fig5_h_mm, units = "mm", dpi = 600)
+  ggsave(paste0(out, ".pdf"), targetasm_sensitivity_plot, device = grDevices::pdf, width = 185, height = fig5_h_mm, units = "mm", family = "Helvetica", useDingbats = FALSE)
+  ggsave(paste0(out, ".png"), targetasm_sensitivity_plot, device = ragg::agg_png, width = 185, height = fig5_h_mm, units = "mm", dpi = 600)
 }
 targetasm_sensitivity_plot
 ```
