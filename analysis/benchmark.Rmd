@@ -271,3 +271,45 @@ if ("5" %in% params$export_figures) {
 }
 targetasm_sensitivity_plot
 ```
+
+## Cross-Phylum Validation (*Plasmodiophora brassicae* Pb3A)
+
+```{r pb3a-benchmark, echo=FALSE}
+pb3a_file <- here("data", "benchmark_qc", "pb3a_benchmark_summary.tsv")
+if (file.exists(pb3a_file)) {
+  pb3a_labels <- c(
+    "hifiasm"                 = "hifiasm",
+    "hifiasm_blastn"          = "hifiasm + BLASTN",
+    "hifiasm_fcsgx"           = "hifiasm + FCS-GX",
+    "metamdbg_fcsgx"          = "metaMDBG + FCS-GX",
+    "targetasm_no_downsample" = "targetasm (all recruited reads)",
+    "targetasm_downsample"    = "targetasm (~60x downsampling)",
+    "T2T_reference"           = "Published T2T reference (GCA_036867785.1)"
+  )
+  pb3a <- read_tsv(pb3a_file, show_col_types = FALSE) |>
+    transmute(
+      Method = recode(method_id, !!!pb3a_labels),
+      `Size (Mb)` = total_length / 1e6,
+      Contigs = contigs,
+      `N50 (Mb)` = n50 / 1e6,
+      `GC (%)` = gc_pct,
+      `Reference fraction (%)` = ref_genome_fraction_pct,
+      `Duplication ratio` = ref_duplication_ratio,
+      Misassemblies = ref_misassemblies,
+      `Compleasm C (%)` = S + D,
+      `Compleasm S (%)` = S,
+      `Compleasm D (%)` = D,
+      `BUSCO C (%)` = busco_C,
+      `BUSCO S (%)` = busco_S,
+      `BUSCO D (%)` = busco_D,
+      `Runtime (h)` = if_else(method_id == "T2T_reference", NA_real_, runtime_hours)
+    )
+  write_tsv(pb3a, here("data", "benchmark_qc", "table-s3.tsv"), na = "NA")
+  pb3a |>
+    gt() |>
+    fmt_number(columns = c(`Size (Mb)`, `N50 (Mb)`, `GC (%)`, `Reference fraction (%)`, `Compleasm C (%)`, `Compleasm S (%)`, `Compleasm D (%)`, `BUSCO C (%)`, `BUSCO S (%)`, `BUSCO D (%)`, `Runtime (h)`), decimals = 2) |>
+    fmt_number(columns = `Duplication ratio`, decimals = 3) |>
+    fmt_integer(columns = c(Contigs, Misassemblies)) |>
+    sub_missing(columns = `Runtime (h)`, missing_text = "—")
+}
+```

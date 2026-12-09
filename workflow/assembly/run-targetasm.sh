@@ -5,7 +5,7 @@ set -euo pipefail
 PROJECT_DATA="${PROJECT_DATA:-$HOME/project_data/downy}"
 DB_ROOT="${DB_ROOT:-$HOME/db}"
 SOFTWARE_ROOT="${SOFTWARE_ROOT:-$HOME/software}"
-CONTAINER_RUNTIME="${CONTAINER_RUNTIME:-$(command -v apptainer >/dev/null 2>&1 && echo apptainer || echo singularity)}"
+CONTAINER_RUNTIME="${CONTAINER_RUNTIME:-$(command -v singularity >/dev/null 2>&1 && echo singularity || echo apptainer)}"
 
 case "${1:-}" in
     MSU1) run=Quesada_SQIIe_MSU1; target_bases=5400000000 ;;
@@ -21,17 +21,18 @@ else
     reads="$PROJECT_DATA/results/read-filtering-screening/reads/focal/$run.fastq.gz"
 fi
 
-args=()
-if [[ -n "$target_bases" ]]; then
-    args=(--target_bases "$target_bases" --rasusa_seed 2025)
-fi
+outdir="$PROJECT_DATA/results/assembly/$run"
+mkdir -p "$outdir"
+samplesheet="$outdir/samplesheet.csv"
+printf 'sample,reads,target_bases\n%s,%s,%s\n' "$run" "$reads" "$target_bases" > "$samplesheet"
+
 nextflow run "${TARGET_ASM_DIR:-$SOFTWARE_ROOT/targetasm}/main.nf" \
     -profile "${NEXTFLOW_PROFILE:-slurm,$CONTAINER_RUNTIME}" \
-    --reads "$reads" \
-    --outdir "$PROJECT_DATA/results/assembly/$run" \
+    --input "$samplesheet" \
+    --outdir "$outdir" \
     --gx_db "$DB_ROOT/fcs-gx/all" \
     --tax_id 4762 \
-    "${args[@]}" \
+    --rasusa_seed 2025 \
     --hifiasm_option '-l 2' \
     --threads 32 \
     --quality_library "$DB_ROOT/compleasm" \

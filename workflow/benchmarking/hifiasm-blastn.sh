@@ -18,7 +18,8 @@ REPO_ROOT="${REPO_ROOT:-$PROJECT_DATA/downy-mildew-assemble}"
 NT_DB="${NT_DB:-/rsstu/users/b/bcallah/MIRA2/yyang55/blastDB/nt_July2023/nt}"
 LOCAL_NT="${LOCAL_NT:-/scratch/${USER}_${SLURM_JOB_ID:-0}_${SLURM_ARRAY_TASK_ID:-0}_nt}"
 IMAGES="$PROJECT_DATA/images"
-export APPTAINER_BIND="/share/callahanlabbio,${LOCAL_NT}"
+export SINGULARITY_BIND="/share/callahanlabbio,${LOCAL_NT}"
+CONTAINER_BIN="${CONTAINER_BIN:-$(command -v singularity >/dev/null 2>&1 && echo singularity || echo apptainer)}"
 THREADS="$SLURM_CPUS_PER_TASK"
 SAMPLES=(UA202013 MSU1 SC1982 OR502AA)
 SAMPLE="${SAMPLES[$SLURM_ARRAY_TASK_ID]}"
@@ -50,7 +51,7 @@ run_step "decompress" \
         "${OUTDIR}/${SAMPLE}_contigs.fasta"
 
 run_step "blastn_contigs" \
-    apptainer exec "${IMAGES}/quay.io-biocontainers-blast-2.14.1--pl5321h6f7f691_0.img" \
+    "${CONTAINER_BIN}" exec "${IMAGES}/quay.io-biocontainers-blast-2.14.1--pl5321h6f7f691_0.img" \
     blastn \
         -query "${OUTDIR}/${SAMPLE}_contigs.fasta" \
         -db "${LOCAL_NT}/$(basename "${NT_DB}")" \

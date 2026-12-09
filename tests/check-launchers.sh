@@ -19,9 +19,13 @@ for sample in MSU1 SC1982 OR502AA UA202013; do
         UA202013) run=UA202013; target= ;;
     esac
     output="$(cd / && bash "$repo/workflow/assembly/run-targetasm.sh" "$sample")"
-    [[ "$output" == *"$work/data/results/assembly/$run"* ]]
-    [[ "$sample" != UA202013 || "$output" == *"reads/UA202013/UA202013.fastq.gz"* ]]
-    if [[ -n "$target" ]]; then [[ "$output" == *"$target"* ]]; else [[ "$output" != *"--target_bases"* ]]; fi
+    samplesheet="$work/data/results/assembly/$run/samplesheet.csv"
+    [[ "$output" == *"--input"* && "$output" == *"$samplesheet"* ]]
+    [[ "$output" != *"--reads"* && "$output" != *"--target_bases"* ]]
+    [[ -f "$samplesheet" ]]
+    sheet_content="$(cat "$samplesheet")"
+    [[ "$sample" != UA202013 || "$sheet_content" == *"reads/UA202013/UA202013.fastq.gz"* ]]
+    if [[ -n "$target" ]]; then [[ "$sheet_content" == *",$target"* ]]; else [[ "$sheet_content" == *"$run,"*"," ]]; fi
 done
 
 for sample in MSU1 SC1982 OR502AA; do
@@ -32,8 +36,10 @@ done
 printf 'Launcher dispatch and script-relative paths: OK\n'
 
 # Benchmark: a filtered baseline waits for the hifiasm Total and adds its own steps to it.
-printf '#!/bin/sh\nwhile [ $# -gt 0 ]; do [ "$1" = --output ] && : > "$2"; shift; done\n' > "$work/bin/apptainer"
-chmod +x "$work/bin/apptainer"
+for runtime_bin in singularity apptainer; do
+    printf '#!/bin/sh\nwhile [ $# -gt 0 ]; do [ "$1" = --output ] && : > "$2"; shift; done\n' > "$work/bin/$runtime_bin"
+    chmod +x "$work/bin/$runtime_bin"
+done
 export PROJECT_DATA="$work/bench" REPO_ROOT="$work/repo" GX_DB="$work/db/all" LOCAL_DB="$work/local-db" SLURM_CPUS_PER_TASK=64 SLURM_ARRAY_TASK_ID=1
 arms="$PROJECT_DATA/results/benchmarking/MSU1"
 mkdir -p "$arms/hifiasm" "$work/db"

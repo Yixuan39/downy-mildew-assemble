@@ -13,7 +13,8 @@
 set -euo pipefail
 PROJECT_DATA="${PROJECT_DATA:-/share/callahanlabbio/yyang55/downy-benchmark}"
 IMAGES="$PROJECT_DATA/images"
-export APPTAINER_BIND=/share/callahanlabbio
+export SINGULARITY_BIND=/share/callahanlabbio
+CONTAINER_BIN="${CONTAINER_BIN:-$(command -v singularity >/dev/null 2>&1 && echo singularity || echo apptainer)}"
 THREADS="$SLURM_CPUS_PER_TASK"
 
 case "$SLURM_ARRAY_TASK_ID" in
@@ -38,14 +39,15 @@ run_step() {
 }
 
 run_step "assembly" \
-    apptainer exec "${IMAGES}/quay.io-biocontainers-hifiasm-0.25.0--h5ca1c30_0.img" \
+    "${CONTAINER_BIN}" exec "${IMAGES}/quay.io-biocontainers-hifiasm-0.25.0--h5ca1c30_0.img" \
     hifiasm -t "${THREADS}" -l 2 --primary -o "${OUTDIR}/${SAMPLE}" "${READS}"
 
 run_step "gfa_to_fasta" \
-    bash -o pipefail -c 'apptainer exec "$1" gfatools gfa2fa "$2" | gzip > "$3"' _ \
+    bash -o pipefail -c '"$4" exec "$1" gfatools gfa2fa "$2" | gzip > "$3"' _ \
         "${IMAGES}/quay.io-biocontainers-gfatools-0.5.5--h577a1d6_0.img" \
         "${OUTDIR}/${SAMPLE}.p_ctg.gfa" \
-        "${OUTDIR}/${SAMPLE}.fasta.gz"
+        "${OUTDIR}/${SAMPLE}.fasta.gz" \
+        "${CONTAINER_BIN}"
 
 awk -F'\t' 'NR > 1 {total += $2} END {print "Total\t" total}' "${TIMING}" >> "${TIMING}"
 echo "Done: ${OUTDIR}/${SAMPLE}.fasta.gz"

@@ -17,7 +17,8 @@ PROJECT_DATA="${PROJECT_DATA:-/share/callahanlabbio/yyang55/downy-benchmark}"
 GX_DB="${GX_DB:-/share/callahanlabbio/yyang55/downy-review-20261114/db/fcs-gx/all}"  # 2023-01-24, verified 2026-11-14
 LOCAL_DB="${LOCAL_DB:-/scratch/${USER}_${SLURM_JOB_ID:-0}_${SLURM_ARRAY_TASK_ID:-0}_gx}"  # node-local copy of GX_DB
 FCSGX="$PROJECT_DATA/images/quay.io-biocontainers-ncbi-fcs-gx-0.5.5--h9948957_0.img"
-export APPTAINER_BIND="/share/callahanlabbio,${LOCAL_DB}" GX_NUM_CORES="$SLURM_CPUS_PER_TASK"
+export SINGULARITY_BIND="/share/callahanlabbio,${LOCAL_DB}" GX_NUM_CORES="$SLURM_CPUS_PER_TASK"
+CONTAINER_BIN="${CONTAINER_BIN:-$(command -v singularity >/dev/null 2>&1 && echo singularity || echo apptainer)}"
 SAMPLES=(UA202013 MSU1 SC1982 OR502AA)
 SAMPLE="${SAMPLES[$SLURM_ARRAY_TASK_ID]}"
 ASSEMBLY="${PROJECT_DATA}/results/benchmarking/${SAMPLE}/hifiasm/${SAMPLE}.fasta.gz"
@@ -45,17 +46,17 @@ trap 'rm -rf "${LOCAL_DB}"' EXIT
 run_step "copy_gx_db" bash -c 'mkdir -p "$2" && cp "$1".* "$2"/' _ "${GX_DB}" "${LOCAL_DB}"
 
 run_step "screen" \
-    apptainer exec "${FCSGX}" run_gx.py \
+    "${CONTAINER_BIN}" exec "${FCSGX}" run_gx.py \
         --fasta "${ASSEMBLY}" --tax-id 4762 --gx-db "${LOCAL_DB}" \
         --out-dir "${OUTDIR}" --out-basename "${SAMPLE}"
 
 run_step "clean" \
     bash -o pipefail -c '
         gzip -dc "$2" > "$3/input.fasta"
-        apptainer exec "$1" gx clean-genome --input "$3/input.fasta" \
+        "$5" exec "$1" gx clean-genome --input "$3/input.fasta" \
             --action-report "$3/$4.fcs_gx_report.txt" --output "$3/output.fasta"
         gzip -c "$3/output.fasta" > "$3/$4.fasta.gz"
-    ' _ "${FCSGX}" "${ASSEMBLY}" "${OUTDIR}" "${SAMPLE}"
+    ' _ "${FCSGX}" "${ASSEMBLY}" "${OUTDIR}" "${SAMPLE}" "${CONTAINER_BIN}"
 
 awk -F'\t' 'NR > 1 {total += $2} END {print "Total\t" total}' "${TIMING}" >> "${TIMING}"
 echo "Done: ${OUTDIR}/${SAMPLE}.fasta.gz"

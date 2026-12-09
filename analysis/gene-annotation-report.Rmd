@@ -36,42 +36,59 @@ if (dir.exists(hardmask_dir)) {
     }
     total <- as.numeric(str_match(str_subset(lines, "^total length:")[1], "([0-9]+) bp")[, 2])
     masked <- bp_pct("^bases masked:")
+    ltr <- bp_pct("^   LTR elements:")
+    uncl <- bp_pct("^Unclassified:")
     tibble(
       assembly = assembly,
-      `Assembly length (Mb)`     = total / 1e6,
-      `Masked bases (Mb)`        = masked[["bp"]] / 1e6,
-      `Masked (%)`               = masked[["pct"]],
-      `LTR elements (%)`         = bp_pct("^   LTR elements:")[["pct"]],
-      `Unclassified repeats (%)` = bp_pct("^Unclassified:")[["pct"]]
+      total_bp = total,
+      masked_bp = masked[["bp"]],
+      masked_pct = masked[["pct"]],
+      ltr_bp = ltr[["bp"]],
+      ltr_pct = ltr[["pct"]],
+      unclassified_bp = uncl[["bp"]],
+      unclassified_pct = uncl[["pct"]]
     )
   }
-  repeat_summary <- map_dfr(isolates$assembly, read_repeatmasker_tbl)
+  all_repeat_assemblies <- c("Peronospora_effusa_UA202013_star", isolates$assembly)
+  present_repeat_assemblies <- keep(all_repeat_assemblies, \(a) file.exists(file.path(hardmask_dir, paste0(a, "_masked"), paste0(a, ".fasta.tbl"))))
+  repeat_raw <- map_dfr(present_repeat_assemblies, read_repeatmasker_tbl)
+  write_tsv(repeat_raw, here("data", "repeatmasker_summary.tsv"))
 } else {
-  repeat_summary <- read_tsv(here("data", "repeatmasker_summary.tsv"), show_col_types = FALSE) |>
-    filter(assembly %in% isolates$assembly) |>
-    transmute(
-      assembly,
-      `Assembly length (Mb)`     = total_bp / 1e6,
-      `Masked bases (Mb)`        = masked_bp / 1e6,
-      `Masked (%)`               = masked_pct,
-      `LTR elements (%)`         = ltr_pct,
-      `Unclassified repeats (%)` = unclassified_pct
-    )
+  repeat_raw <- read_tsv(here("data", "repeatmasker_summary.tsv"), show_col_types = FALSE)
 }
-repeat_summary <- repeat_summary |>
+repeat_summary <- repeat_raw |>
+  filter(assembly %in% isolates$assembly) |>
+  transmute(
+    assembly,
+    `Assembly length (Mb)`     = total_bp / 1e6,
+    `Masked bases (Mb)`        = masked_bp / 1e6,
+    `Masked (%)`               = masked_pct,
+    `LTR elements (%)`         = ltr_pct,
+    `Unclassified repeats (%)` = unclassified_pct
+  ) |>
   left_join(isolates, by = "assembly") |>
   select(label, `Assembly length (Mb)`:`Unclassified repeats (%)`)
 
 if (dir.exists(rnaseq_dir)) {
   read_star_mapping <- function(rnaseq) {
-    logs <- list.files(file.path(rnaseq_dir, rnaseq, "star_salmon", "log"), pattern = "\\.Log\\.final\\.out$", full.names = TRUE)
-    map_dbl(logs, \(f) {
+    logs <- sort(list.files(file.path(rnaseq_dir, rnaseq, "star_salmon", "log"), pattern = "\\.Log\\.final\\.out$", full.names = TRUE))
+    map_dfr(logs, \(f) {
       x <- readLines(f)
       pct <- \(key) parse_number(str_subset(x, fixed(key))[1])
-      pct("Uniquely mapped reads %") + pct("% of reads mapped to multiple loci")
+      u <- pct("Uniquely mapped reads %")
+      m <- pct("% of reads mapped to multiple loci")
+      tibble(
+        isolate = rnaseq,
+        library = sub("\\.Log\\.final\\.out$", "", basename(f)),
+        unique_pct = u,
+        multi_pct = m,
+        total_mapped_pct = round(u + m, 2)
+      )
     })
   }
-  mapping_range <- range(unlist(map(isolates$rnaseq, read_star_mapping)))
+  rnaseq_rates <- map_dfr(isolates$rnaseq, read_star_mapping)
+  write_tsv(rnaseq_rates, here("data", "rnaseq_mapping_rates.tsv"))
+  mapping_range <- range(rnaseq_rates$total_mapped_pct)
 } else {
   rnaseq_rates <- read_tsv(here("data", "rnaseq_mapping_rates.tsv"), show_col_types = FALSE)
   mapping_range <- range(rnaseq_rates$total_mapped_pct)
@@ -96,9 +113,16 @@ stopifnot(
   all(gene_level$rna_supported == (gene_level$max_tpm >= rna_support_threshold))
 )
 
-busco_prot <- read_tsv(here("data", "qc_final_assemblies", "busco_compleasm_summary.tsv"), show_col_types = FALSE) |>
-  filter(tool == "BUSCO_5.8.2", mode == "protein", sample %in% isolates$assembly) |>
-  left_join(select(isolates, sample = assembly, label), by = "sample") |>
+prot_qc <- read_tsv(here("data", "qc_final_assemblies", "busco_compleasm_summary.tsv"), show_col_types = FALSE) |>
+  filter(mode == "protein", sample %in% isolates$assembly) |>
+  left_join(select(isolates, sample = assembly, label), by = "sample")
+
+compleasm_prot <- prot_qc |>
+  filter(str_starts(tool, "compleasm")) |>
+  transmute(label, `Proteome Compleasm (%)` = sprintf("%.1f (S: %.1f, D: %.1f)", complete_pct, single_pct, duplicated_pct))
+
+busco_prot <- prot_qc |>
+  filter(tool == "BUSCO_5.8.2") |>
   transmute(label, `Proteome BUSCO (%)` = sprintf("%.1f (S: %.1f, D: %.1f)", complete_pct, single_pct, duplicated_pct))
 
 gene_summary <- gene_level |>
@@ -113,6 +137,7 @@ gene_summary <- gene_level |>
     `Hypothetical without RNA-seq support` = sum(!has_function & !rna_supported),
     .groups = "drop"
   ) |>
+  left_join(compleasm_prot, by = "label") |>
   left_join(busco_prot, by = "label")
 
 support_summary <- gene_level |>
@@ -208,11 +233,10 @@ support_summary |>
   )
 ```
 
-# Secretome and Canonical Oomycete Effector Classes
+# Secretome and EffectorP 3.0 Prediction Summary
 
 ```{r secretome-effectors}
 sec_counts <- read_tsv(here("data", "secretome_counts.tsv"), show_col_types = FALSE)
-motifs <- read_tsv(here("data", "secretome_motif_classes.tsv"), show_col_types = FALSE)
 
 eff_labels <- c(
   "Pseudoperonospora_cubensis_MSU1"   = "*P. cubensis* MSU-1",
@@ -221,39 +245,13 @@ eff_labels <- c(
   "Peronospora_effusa_UA202013_star"  = "*P. effusa* UA202013*"
 )
 
-motif_summary <- motifs |>
-  group_by(isolate) |>
-  summarise(
-    `RXLR (EffectorP)`      = sum(is_effectorp & rxlr),
-    `RXLR-dEER (EffectorP)` = sum(is_effectorp & rxlr_eer),
-    `QXLR (EffectorP)`      = sum(is_effectorp & qxlr & !rxlr),
-    .groups = "drop"
-  )
-
-family_summary <- read_tsv(here("data", "annotation_support.tsv"), show_col_types = FALSE) |>
-  group_by(isolate) |>
-  summarise(
-    `CRN family`      = sum(str_detect(Description, regex("crinkler|\\bCRN\\b", ignore_case = TRUE)), na.rm = TRUE),
-    `NLP family`      = sum(str_detect(Description, regex("necrosis.inducing|\\bNLP\\b|\\bNPP1\\b|nep1", ignore_case = TRUE)), na.rm = TRUE),
-    `Elicitin family` = sum(str_detect(Description, regex("elicitin", ignore_case = TRUE)), na.rm = TRUE),
-    .groups = "drop"
-  )
-
 sec_counts |>
-  left_join(motif_summary, by = "isolate") |>
-  left_join(family_summary, by = "isolate") |>
   mutate(Isolate = recode(isolate, !!!eff_labels)) |>
   select(
     Isolate,
     Proteins = proteins,
     `Soluble secretome` = soluble_secretome,
-    `EffectorP 3.0` = effectorp3_effectors,
-    `RXLR (EffectorP)`,
-    `RXLR-dEER (EffectorP)`,
-    `QXLR (EffectorP)`,
-    `CRN family`,
-    `NLP family`,
-    `Elicitin family`
+    `EffectorP 3.0` = effectorp3_effectors
   ) |>
   gt() |>
   fmt_markdown(columns = Isolate) |>
