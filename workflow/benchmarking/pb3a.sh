@@ -7,7 +7,7 @@
 #SBATCH --cpus-per-task=64
 #SBATCH --mem=512G
 #SBATCH --tmp=500G
-#SBATCH --time=2-00:00:00
+#SBATCH --time=08:00:00
 #SBATCH --output=benchmark_pb3a_%j.out
 # Cross-phylum obligate biotroph benchmark on Plasmodiophora brassicae Pb3A (Rhizaria, SRR28122731)
 # against its 20-chromosome T2T reference (GCA_036867785.1), writing data/benchmark_qc/pb3a_benchmark_summary.tsv.
@@ -18,12 +18,13 @@ REPO_ROOT="${REPO_ROOT:-$PROJECT_DATA/downy-mildew-assemble}"
 GX_DB="${GX_DB:-/share/callahanlabbio/yyang55/downy-review-20261114/db/fcs-gx/all}"
 NT_DB="${NT_DB:-/rsstu/users/b/bcallah/MIRA2/yyang55/blastDB/nt_July2023/nt}"
 COMPLEASM_DB="${COMPLEASM_DB:-/share/callahanlabbio/yyang55/downy-review-20261114/db/compleasm}"
-BUSCO_DB="${BUSCO_DB:-/share/callahanlabbio/yyang55/downy-review-20261114/db/busco_downloads}"
+BUSCO_DB="${BUSCO_DB:-$PROJECT_DATA/gb_revision/busco_downloads}"
 NXF_ENV="${NXF_ENV:-/share/callahanlabbio/yyang55/envs/nextflow25}"
 
 export PATH="$NXF_ENV/bin:$PATH" JAVA_HOME="$NXF_ENV/lib/jvm" NXF_OFFLINE=true
 IMAGES="$PROJECT_DATA/images"
 LOCAL_SCRATCH="/scratch/${USER}_${SLURM_JOB_ID:-0}_pb3a"
+export NXF_HOME="${LOCAL_SCRATCH}/nxf_home"
 LOCAL_GX="${LOCAL_SCRATCH}/gx"
 LOCAL_NT="${LOCAL_SCRATCH}/nt"
 export NXF_SINGULARITY_CACHEDIR="$IMAGES"
@@ -33,10 +34,21 @@ export SINGULARITY_BIND="/share/callahanlabbio,/rsstu,${LOCAL_SCRATCH}"
 CONTAINER_BIN="${CONTAINER_BIN:-$(command -v singularity >/dev/null 2>&1 && echo singularity || echo apptainer)}"
 THREADS="${SLURM_CPUS_PER_TASK:-64}"
 export GX_NUM_CORES="$THREADS"
+PIPELINE="${TARGET_ASM_MAIN:-$PROJECT_DATA/software/targetasm/main.nf}"
 
 PB3A_IN="$PROJECT_DATA/inputs/pb3a"
-READS="${PB3A_READS:-$PB3A_IN/SRR28122731.fastq.gz}"
-REF_FASTA="${PB3A_REF:-$PB3A_IN/GCA_036867785.1.fna.gz}"
+if [[ -s "$PB3A_IN/Pb3A.fastq.gz" ]]; then
+    DEFAULT_PB_READS="$PB3A_IN/Pb3A.fastq.gz"
+else
+    DEFAULT_PB_READS="$PB3A_IN/SRR28122731.fastq.gz"
+fi
+if [[ -s "$PB3A_IN/Pb3A_T2T.fna" ]]; then
+    DEFAULT_PB_REF="$PB3A_IN/Pb3A_T2T.fna"
+else
+    DEFAULT_PB_REF="$PB3A_IN/GCA_036867785.1.fna.gz"
+fi
+READS="${PB3A_READS:-$DEFAULT_PB_READS}"
+REF_FASTA="${PB3A_REF:-$DEFAULT_PB_REF}"
 [[ -s "$READS" ]] || { echo "Missing Pb3A HiFi reads: $READS" >&2; exit 1; }
 [[ -s "$REF_FASTA" ]] || { echo "Missing Pb3A T2T reference: $REF_FASTA" >&2; exit 1; }
 
@@ -133,18 +145,18 @@ if [[ ! -s "${MFCS_DIR}/Pb3A.fasta.gz" || ! -s "${MFCS_DIR}/timing.tsv" ]]; then
     awk -F'\t' 'NR > 1 {t += $2} END {print "Total\t" t}' "${MFCS_DIR}/timing.tsv" >> "${MFCS_DIR}/timing.tsv"
 fi
 
-# 5 & 6. Re-run targetasm 0.1.0 (without and with ~60x 1.5 Gbp downsampling) cleanly
+# 5 & 6. Re-run targetasm 0.1.0 (without and with ~60x downsampling using genome_size=25m) cleanly
 for arm in targetasm_no_downsample targetasm_downsample; do
     ARM_DIR="${PB3A_ROOT}/${arm}"
-    TB=""
-    [[ "$arm" == "targetasm_downsample" ]] && TB="1500000000"
+    COV="0"
+    [[ "$arm" == "targetasm_downsample" ]] && COV="60"
     rm -rf "${ARM_DIR}/work" "${ARM_DIR}/.nextflow"* "${ARM_DIR}/fcs_gx" "${ARM_DIR}/pipeline_info" "${ARM_DIR}/Pb3A.fasta.gz"
     mkdir -p "$ARM_DIR"
     cd "$ARM_DIR"
-    printf "sample,reads,target_bases\nPb3A,%s,%s\n" "$READS" "$TB" > "${ARM_DIR}/samplesheet.csv"
+    printf "sample,reads,genome_size,target_coverage\nPb3A,%s,25m,%s\n" "$READS" "$COV" > "${ARM_DIR}/samplesheet.csv"
     printf "step\tseconds\ncopy_gx_db\t%s\n" "$GX_COPY_SEC" > "${ARM_DIR}/timing.tsv"
     timed_step "${ARM_DIR}/timing.tsv" "targetasm" \
-        nextflow run Yixuan39/targetasm -r 0.1.0 \
+        nextflow run "$PIPELINE" \
         -profile singularity \
         --input "${ARM_DIR}/samplesheet.csv" \
         --outdir "$ARM_DIR" \
@@ -162,7 +174,11 @@ done
 EVAL_DIR="${LOCAL_SCRATCH}/eval"
 mkdir -p "$EVAL_DIR"
 cp -a "$COMPLEASM_DB" "${EVAL_DIR}/compleasm_db"
-gzip -dc "$REF_FASTA" > "${EVAL_DIR}/T2T_ref.fasta"
+if [[ "$REF_FASTA" == *.gz ]]; then
+    gzip -dc "$REF_FASTA" > "${EVAL_DIR}/T2T_ref.fasta"
+else
+    cp "$REF_FASTA" "${EVAL_DIR}/T2T_ref.fasta"
+fi
 
 OUT_TSV="${REPO_ROOT}/data/benchmark_qc/pb3a_benchmark_summary.tsv"
 printf "isolate\tmethod_id\tseconds\truntime_hours\tS\tD\tF\tM\tN\tbusco_C\tbusco_S\tbusco_D\tbusco_F\tbusco_M\tcontigs\ttotal_length\tlargest_contig\tgc_pct\tn50\tref_genome_fraction_pct\tref_duplication_ratio\tref_misassemblies\n" > "$OUT_TSV"
@@ -220,7 +236,7 @@ print("\t".join([
     "Pb3A", method, str(sec), hrs,
     str(float(comp["S"])), str(float(comp["D"])), str(float(comp["F"])), str(float(comp["M"])), comp["N"],
     bc, bs, bd, bf, bmis,
-    q["# contigs"], q["Total length"], q["Largest contig"], q["GC (%)"], q["N50"],
+    q.get("# contigs (>= 0 bp)", q["# contigs"]), q.get("Total length (>= 0 bp)", q["Total length"]), q["Largest contig"], q["GC (%)"], q["N50"],
     f"{float(q.get('Genome fraction (%)', 100.0)):.3f}",
     f"{float(q.get('Duplication ratio', 1.0)):.3f}",
     q.get("# misassemblies", "0"),

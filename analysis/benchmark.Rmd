@@ -99,15 +99,15 @@ method_benchmark <- benchmark |>
     )
   )
 
-# For Figure 5, compare Downsampled (60x) vs All recruited reads across all focal isolates that have both arms.
+# For Figure 5, compare All recruited reads (left) vs Downsampled (60x) (right) across all focal isolates.
 targetasm_sensitivity <- benchmark |>
   filter(isolate %in% has_ds, str_starts(method_id, "targetasm")) |>
   mutate(
     isolate_label = factor(isolate_label, levels = unname(isolate_labels[names(isolate_labels) %in% has_ds])),
     method_compare = factor(
       method_id,
-      levels = c("targetasm_downsample", "targetasm_no_downsample"),
-      labels = c("Downsampled\n(60x)", "All recruited\nreads")
+      levels = c("targetasm_no_downsample", "targetasm_downsample"),
+      labels = c("All recruited\nreads", "Downsampled\n(60x)")
     )
   )
 
@@ -121,16 +121,16 @@ plot_benchmark_panels <- function(df, facet_by_isolate = TRUE, x_angle = 30) {
     mutate(label = sprintf("S:%.1f%%\nD:%.1f%%", single, duplicated))
 
   x_theme <- theme(
-    axis.text.x = element_text(angle = x_angle, hjust = if (x_angle == 0) 0.5 else 1, size = 6.5),
+    axis.text.x = element_text(angle = x_angle, hjust = if (x_angle == 0) 0.5 else 1, size = 7),
     panel.grid.minor = element_blank()
   )
 
   p_busco <- ggplot(busco_long, aes(x = method_compare, y = pct, fill = status)) +
-    geom_col(width = 0.68) +
+    geom_col(width = 0.66) +
     geom_text(
       data = busco_labels,
       aes(x = method_compare, y = 108, label = label),
-      inherit.aes = FALSE, size = 1.85, lineheight = 0.86
+      inherit.aes = FALSE, size = 2.0, lineheight = 0.86
     ) +
     scale_y_continuous(
       limits = c(0, 119),
@@ -142,58 +142,45 @@ plot_benchmark_panels <- function(df, facet_by_isolate = TRUE, x_angle = 30) {
       values = c("Single-copy" = "#0072B2", "Duplicated" = "#E69F00"),
       breaks = c("Single-copy", "Duplicated")
     ) +
-    labs(x = NULL, y = NULL, title = "Completeness", fill = "Compleasm (stramenopiles_odb12)") +
+    labs(x = NULL, y = NULL, title = "Completeness", fill = NULL) +
     x_theme +
-    theme(plot.title = element_text(size = 8, hjust = 0.5, face = "bold"))
+    theme(plot.title = element_text(size = 8.5, hjust = 0.5, face = "bold"))
 
   p_n50 <- ggplot(df, aes(x = method_compare, y = n50_mb)) +
-    geom_col(width = 0.68, fill = "#009E73") +
-    geom_text(aes(label = sprintf("%.2f", n50_mb)), size = 2.0, vjust = -0.35, color = "grey20") +
+    geom_col(width = 0.66, fill = "grey35") +
+    geom_text(aes(label = sprintf("%.2f", n50_mb)), size = 2.1, vjust = -0.35, color = "grey15") +
     scale_y_continuous(
       labels = scales::label_number(suffix = " Mb"),
       expand = expansion(mult = c(0, 0.18))
     ) +
     labs(x = NULL, y = NULL, title = "Contig N50") +
     x_theme +
-    theme(plot.title = element_text(size = 8, hjust = 0.5, face = "bold"))
+    theme(plot.title = element_text(size = 8.5, hjust = 0.5, face = "bold"))
 
   p_contigs <- ggplot(df, aes(x = method_compare, y = contigs)) +
-    geom_col(width = 0.68, fill = "#56B4E9") +
-    geom_text(aes(label = scales::comma(contigs)), size = 1.95, vjust = -0.35, color = "grey20") +
+    geom_col(width = 0.66, fill = "grey35") +
+    geom_text(aes(label = scales::comma(contigs)), size = 2.05, vjust = -0.35, color = "grey15") +
     scale_y_continuous(
       labels = scales::label_comma(),
       expand = expansion(mult = c(0, 0.18))
     ) +
     labs(x = NULL, y = NULL, title = "Number of contigs") +
     x_theme +
-    theme(plot.title = element_text(size = 8, hjust = 0.5, face = "bold"))
-
-  p_runtime <- ggplot(df, aes(x = method_compare, y = runtime_hours)) +
-    geom_col(width = 0.68, fill = "#56B4E9") +
-    geom_text(aes(label = sprintf("%.2f", runtime_hours)), size = 2.0, vjust = -0.35, color = "grey20") +
-    scale_y_continuous(
-      labels = scales::label_number(suffix = " h"),
-      expand = expansion(mult = c(0, 0.18))
-    ) +
-    labs(x = NULL, y = NULL, title = "Runtime") +
-    x_theme +
-    theme(plot.title = element_text(size = 8, hjust = 0.5, face = "bold"))
+    theme(plot.title = element_text(size = 8.5, hjust = 0.5, face = "bold"))
 
   if (facet_by_isolate) {
     df_strip  <- labeller(isolate_label = as_labeller(isolate_strip_expr, label_parsed))
     p_busco   <- p_busco   + facet_grid(rows = vars(isolate_label), labeller = df_strip) + theme(strip.text.y = element_blank())
     p_n50     <- p_n50     + facet_grid(rows = vars(isolate_label), scales = "free_y", labeller = df_strip) + theme(strip.text.y = element_blank())
-    p_contigs <- p_contigs + facet_grid(rows = vars(isolate_label), scales = "free_y", labeller = df_strip) + theme(strip.text.y = element_blank())
-    p_runtime <- p_runtime + facet_grid(rows = vars(isolate_label), scales = "free_y", labeller = df_strip) + theme(strip.text.y = element_text(size = 7.2))
+    p_contigs <- p_contigs + facet_grid(rows = vars(isolate_label), scales = "free_y", labeller = df_strip) + theme(strip.text.y = element_text(size = 7.5))
   }
 
-  (p_busco | p_n50 | p_contigs | p_runtime) +
-    plot_layout(widths = c(1.18, 0.92, 0.95, 0.92), guides = "collect") &
+  (p_busco | p_n50 | p_contigs) +
+    plot_layout(widths = c(1.18, 0.96, 0.98), guides = "collect") &
     theme(
       legend.position = "top",
-      legend.title = element_text(size = 7.8),
-      legend.text = element_text(size = 7.8),
-      legend.key.size = grid::unit(3.5, "mm")
+      legend.text = element_text(size = 8),
+      legend.key.size = grid::unit(3.6, "mm")
     )
 }
 ```
@@ -222,14 +209,14 @@ method_benchmark |>
   )
 ```
 
-```{r method-matrix-plot, echo=FALSE, fig.width=8.2, fig.height=8.4}
+```{r method-matrix-plot, echo=FALSE, fig.width=6.69, fig.height=8.0}
 method_matrix_plot <- plot_benchmark_panels(method_benchmark, facet_by_isolate = TRUE, x_angle = 30)
 
 out <- here("figures", "Figure_4")
 if ("4" %in% params$export_figures) {
   write_tsv(method_benchmark, here("data", "benchmark_qc", "figure4_data.tsv"), na = "NA")
-  ggsave(paste0(out, ".pdf"), method_matrix_plot, device = grDevices::pdf, width = 185, height = 215, units = "mm", family = "Helvetica", useDingbats = FALSE)
-  ggsave(paste0(out, ".png"), method_matrix_plot, device = ragg::agg_png, width = 185, height = 215, units = "mm", dpi = 600)
+  ggsave(paste0(out, ".pdf"), method_matrix_plot, device = grDevices::pdf, width = 170, height = 205, units = "mm", family = "Helvetica", useDingbats = FALSE)
+  ggsave(paste0(out, ".png"), method_matrix_plot, device = ragg::agg_png, width = 170, height = 205, units = "mm", dpi = 600)
 }
 method_matrix_plot
 ```
@@ -255,9 +242,9 @@ targetasm_sensitivity |>
   )
 ```
 
-```{r targetasm-sensitivity-plot, echo=FALSE, fig.width=8.2, fig.height=6.2}
+```{r targetasm-sensitivity-plot, echo=FALSE, fig.width=6.69, fig.height=6.2}
 n_sens_rows <- n_distinct(targetasm_sensitivity$isolate_label)
-fig5_h_mm <- if (n_sens_rows >= 3) 168 else if (n_sens_rows == 2) 125 else 85
+fig5_h_mm <- if (n_sens_rows >= 3) 158 else if (n_sens_rows == 2) 120 else 85
 targetasm_sensitivity_plot <- plot_benchmark_panels(
   targetasm_sensitivity,
   facet_by_isolate = n_sens_rows >= 2,
@@ -266,8 +253,8 @@ targetasm_sensitivity_plot <- plot_benchmark_panels(
 
 out <- here("figures", "Figure_5")
 if ("5" %in% params$export_figures) {
-  ggsave(paste0(out, ".pdf"), targetasm_sensitivity_plot, device = grDevices::pdf, width = 185, height = fig5_h_mm, units = "mm", family = "Helvetica", useDingbats = FALSE)
-  ggsave(paste0(out, ".png"), targetasm_sensitivity_plot, device = ragg::agg_png, width = 185, height = fig5_h_mm, units = "mm", dpi = 600)
+  ggsave(paste0(out, ".pdf"), targetasm_sensitivity_plot, device = grDevices::pdf, width = 170, height = fig5_h_mm, units = "mm", family = "Helvetica", useDingbats = FALSE)
+  ggsave(paste0(out, ".png"), targetasm_sensitivity_plot, device = ragg::agg_png, width = 170, height = fig5_h_mm, units = "mm", dpi = 600)
 }
 targetasm_sensitivity_plot
 ```

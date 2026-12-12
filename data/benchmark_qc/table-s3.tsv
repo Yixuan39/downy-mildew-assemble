@@ -1,0 +1,8 @@
+Method	Size (Mb)	Contigs	N50 (Mb)	GC (%)	Reference fraction (%)	Duplication ratio	Misassemblies	Compleasm C (%)	Compleasm S (%)	Compleasm D (%)	BUSCO C (%)	BUSCO S (%)	BUSCO D (%)	Runtime (h)
+hifiasm	33.926989	473	1.206599	54.99	99.838	1.022	33	81.4	80.62	0.78	80.6	78.3	2.3	0.224
+hifiasm + BLASTN	29.724655	253	1.26083	54.67	99.838	1.02	22	81.4	81.4	0	79.8	79.8	0	0.819
+hifiasm + FCS-GX	29.776093	256	1.26083	54.67	99.838	1.022	33	81.4	81.4	0	79.8	79.8	0	0.536
+metaMDBG + FCS-GX	25.718718	88	1.268776	58.93	99.042	1.002	23	82.17	82.17	0	80.6	80.6	0	0.467
+targetasm (all recruited reads)	29.888473	261	1.26083	54.57	99.899	1.021	30	81.4	81.4	0	79.8	79.8	0	1.122
+targetasm (~60x downsampling)	25.583474	31	1.378677	59.12	99.856	1.003	10	82.17	82.17	0	81.4	81.4	0	0.908
+Published T2T reference (GCA_036867785.1)	25.283981	20	1.371253	59.37	100	1	0	81.4	81.4	0	79.8	79.8	0	NA

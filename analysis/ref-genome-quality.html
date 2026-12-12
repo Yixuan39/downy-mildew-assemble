@@ -353,22 +353,25 @@ display: none;
 </div>
 
 
-<p>Supplementary Table S1 uses the same QUAST/compleasm workflow as the
-focal assemblies. Generate its input with
+<p>Supplementary Table S1 uses the same QUAST, compleasm (v0.2.10), and
+BUSCO (v5.8.2) workflow as the focal assemblies. Generate its input with
 <code>workflow/assembly-qc/qc-published-genomes.sh</code>.</p>
 <table>
 <colgroup>
-<col width="22%" />
+<col width="19%" />
+<col width="5%" />
+<col width="4%" />
+<col width="5%" />
+<col width="2%" />
+<col width="5%" />
+<col width="2%" />
+<col width="4%" />
+<col width="9%" />
+<col width="9%" />
+<col width="9%" />
 <col width="7%" />
-<col width="5%" />
-<col width="6%" />
-<col width="2%" />
-<col width="6%" />
-<col width="2%" />
-<col width="5%" />
-<col width="13%" />
-<col width="12%" />
-<col width="15%" />
+<col width="7%" />
+<col width="7%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -380,9 +383,12 @@ focal assemblies. Generate its input with
 <th align="right">N90 (Mb)</th>
 <th align="right">L90</th>
 <th align="right">GC (%)</th>
-<th align="right">Complete BUSCO (%)</th>
-<th align="right">Single BUSCO (%)</th>
-<th align="right">Duplicated BUSCO (%)</th>
+<th align="right">Compleasm C (%)</th>
+<th align="right">Compleasm S (%)</th>
+<th align="right">Compleasm D (%)</th>
+<th align="right">BUSCO C (%)</th>
+<th align="right">BUSCO S (%)</th>
+<th align="right">BUSCO D (%)</th>
 </tr>
 </thead>
 <tbody>
@@ -398,6 +404,9 @@ focal assemblies. Generate its input with
 <td align="right">98.86</td>
 <td align="right">95.70</td>
 <td align="right">3.16</td>
+<td align="right">98.3</td>
+<td align="right">95.1</td>
+<td align="right">3.2</td>
 </tr>
 <tr class="even">
 <td align="left">Peronospora_destructor_Pd_K2019</td>
@@ -411,6 +420,9 @@ focal assemblies. Generate its input with
 <td align="right">99.43</td>
 <td align="right">97.85</td>
 <td align="right">1.58</td>
+<td align="right">98.4</td>
+<td align="right">96.7</td>
+<td align="right">1.7</td>
 </tr>
 <tr class="odd">
 <td align="left">Peronospora_effusa_UA202013</td>
@@ -424,6 +436,9 @@ focal assemblies. Generate its input with
 <td align="right">100.00</td>
 <td align="right">99.28</td>
 <td align="right">0.72</td>
+<td align="right">99.3</td>
+<td align="right">98.6</td>
+<td align="right">0.7</td>
 </tr>
 <tr class="even">
 <td align="left">Phytophthora_agathidicida_3770</td>
@@ -437,6 +452,9 @@ focal assemblies. Generate its input with
 <td align="right">99.86</td>
 <td align="right">99.00</td>
 <td align="right">0.86</td>
+<td align="right">98.9</td>
+<td align="right">97.8</td>
+<td align="right">1.1</td>
 </tr>
 <tr class="odd">
 <td align="left">Phytophthora_capsici_BYA5</td>
@@ -450,6 +468,9 @@ focal assemblies. Generate its input with
 <td align="right">99.43</td>
 <td align="right">96.13</td>
 <td align="right">3.30</td>
+<td align="right">99.0</td>
+<td align="right">95.7</td>
+<td align="right">3.3</td>
 </tr>
 <tr class="even">
 <td align="left">Phytophthora_infestans_1306</td>
@@ -463,6 +484,9 @@ focal assemblies. Generate its input with
 <td align="right">98.86</td>
 <td align="right">76.33</td>
 <td align="right">22.53</td>
+<td align="right">98.6</td>
+<td align="right">75.9</td>
+<td align="right">22.7</td>
 </tr>
 <tr class="odd">
 <td align="left">Phytophthora_plurivora_TJ71</td>
@@ -476,6 +500,9 @@ focal assemblies. Generate its input with
 <td align="right">99.85</td>
 <td align="right">98.42</td>
 <td align="right">1.43</td>
+<td align="right">99.2</td>
+<td align="right">97.8</td>
+<td align="right">1.4</td>
 </tr>
 <tr class="even">
 <td align="left">Phytophthora_ramorum_Pr_102</td>
@@ -489,6 +516,9 @@ focal assemblies. Generate its input with
 <td align="right">100.00</td>
 <td align="right">97.42</td>
 <td align="right">2.58</td>
+<td align="right">99.3</td>
+<td align="right">96.6</td>
+<td align="right">2.7</td>
 </tr>
 <tr class="odd">
 <td align="left">Phytophthora_sojae_JS2</td>
@@ -502,6 +532,9 @@ focal assemblies. Generate its input with
 <td align="right">100.00</td>
 <td align="right">98.57</td>
 <td align="right">1.43</td>
+<td align="right">99.0</td>
+<td align="right">97.4</td>
+<td align="right">1.6</td>
 </tr>
 <tr class="even">
 <td align="left">Plasmopara_halstedii_710</td>
@@ -515,6 +548,9 @@ focal assemblies. Generate its input with
 <td align="right">98.85</td>
 <td align="right">98.13</td>
 <td align="right">0.72</td>
+<td align="right">98.7</td>
+<td align="right">97.6</td>
+<td align="right">1.1</td>
 </tr>
 <tr class="odd">
 <td align="left">Pythium_oligandrum_P_O1</td>
@@ -528,6 +564,9 @@ focal assemblies. Generate its input with
 <td align="right">100.00</td>
 <td align="right">99.86</td>
 <td align="right">0.14</td>
+<td align="right">99.4</td>
+<td align="right">99.1</td>
+<td align="right">0.3</td>
 </tr>
 </tbody>
 </table>

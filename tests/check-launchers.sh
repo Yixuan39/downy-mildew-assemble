@@ -13,10 +13,10 @@ export PATH="$work/bin:$PATH" PROJECT_DATA="$work/data" DB_ROOT="$work/db"
 
 for sample in MSU1 SC1982 OR502AA UA202013; do
     case "$sample" in
-        MSU1) run=Quesada_SQIIe_MSU1; target=5400000000 ;;
-        SC1982) run=Quesada_SQIIe_SC1982; target=5400000000 ;;
-        OR502AA) run=Quesada_SQIIe_Phumuli; target=4800000000 ;;
-        UA202013) run=UA202013; target= ;;
+        MSU1) run=Quesada_SQIIe_MSU1; gsize=90m; cov=60 ;;
+        SC1982) run=Quesada_SQIIe_SC1982; gsize=90m; cov=60 ;;
+        OR502AA) run=Quesada_SQIIe_Phumuli; gsize=80m; cov=60 ;;
+        UA202013) run=UA202013; gsize=60m; cov=0 ;;
     esac
     output="$(cd / && bash "$repo/workflow/assembly/run-targetasm.sh" "$sample")"
     samplesheet="$work/data/results/assembly/$run/samplesheet.csv"
@@ -25,7 +25,7 @@ for sample in MSU1 SC1982 OR502AA UA202013; do
     [[ -f "$samplesheet" ]]
     sheet_content="$(cat "$samplesheet")"
     [[ "$sample" != UA202013 || "$sheet_content" == *"reads/UA202013/UA202013.fastq.gz"* ]]
-    if [[ -n "$target" ]]; then [[ "$sheet_content" == *",$target"* ]]; else [[ "$sheet_content" == *"$run,"*"," ]]; fi
+    [[ "$sheet_content" == *",$gsize,$cov"* ]]
 done
 
 for sample in MSU1 SC1982 OR502AA; do

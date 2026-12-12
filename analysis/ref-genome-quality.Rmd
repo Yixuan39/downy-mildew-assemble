@@ -3,7 +3,7 @@ title: "Comparison genome quality"
 output: html_document
 ---
 
-Supplementary Table S1 uses the same QUAST/compleasm workflow as the focal assemblies.
+Supplementary Table S1 uses the same QUAST, compleasm (v0.2.10), and BUSCO (v5.8.2) workflow as the focal assemblies.
 Generate its input with `workflow/assembly-qc/qc-published-genomes.sh`.
 
 ```{r setup, include=FALSE}
@@ -12,12 +12,29 @@ library(readr)
 library(dplyr)
 quality <- read_tsv(here("data", "qc_published_genomes", "quality_published_genomes.tsv"), show_col_types = FALSE)
 stopifnot(nrow(quality) == 11, !anyDuplicated(quality$file))
+busco_pub_file <- here("data", "qc_published_genomes", "busco_published_genomes.tsv")
+busco_pub <- if (file.exists(busco_pub_file)) {
+  read_tsv(busco_pub_file, show_col_types = FALSE) |>
+    transmute(
+      file,
+      busco_S = parse_number(S),
+      busco_D = parse_number(D),
+      busco_C = round(busco_S + busco_D, 1)
+    )
+} else {
+  tibble(file = character(), busco_C = numeric(), busco_S = numeric(), busco_D = numeric())
+}
+
 table_s1 <- quality |>
-  transmute(Assembly = file, `Size (Mb)` = `Total length` / 1e6,
+  left_join(busco_pub, by = "file") |>
+  transmute(
+    Assembly = file, `Size (Mb)` = `Total length` / 1e6,
     Contigs = `# contigs`, `N50 (Mb)` = N50 / 1e6, L50,
     `N90 (Mb)` = N90 / 1e6, L90, `GC (%)`,
-    `Complete BUSCO (%)` = parse_number(S) + parse_number(D),
-    `Single BUSCO (%)` = parse_number(S), `Duplicated BUSCO (%)` = parse_number(D))
+    `Compleasm C (%)` = parse_number(S) + parse_number(D),
+    `Compleasm S (%)` = parse_number(S), `Compleasm D (%)` = parse_number(D),
+    `BUSCO C (%)` = busco_C, `BUSCO S (%)` = busco_S, `BUSCO D (%)` = busco_D
+  )
 write_tsv(table_s1, here("data", "qc_published_genomes", "table-s1.tsv"))
 ```
 

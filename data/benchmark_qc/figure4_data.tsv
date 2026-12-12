@@ -15,7 +15,7 @@ UA202013	UA202013	hifiasm	UA202013_hifiasm_UA202013	0.10722222222222222	96.7	3.3
 UA202013	UA202013	hifiasm_blastn	UA202013_hifiasm_blastn_UA202013	6.216666666666667	97.27	2.73	100	114	67021489	3019910	3.01991	P. effusa (UA202013)	hifiasm_blastn	hifiasm + BLASTN
 UA202013	UA202013	hifiasm_fcsgx	UA202013_hifiasm_fcsgx_UA202013	0.2986111111111111	97.27	2.73	100	115	67053102	3019910	3.01991	P. effusa (UA202013)	hifiasm_fcsgx	hifiasm + FCS-GX
 UA202013	UA202013	metamdbg_fcsgx	UA202013_metamdbg_fcsgx_UA202013	0.5583333333333333	94.69	5.31	100	326	63559431	543268	0.543268	P. effusa (UA202013)	metamdbg_fcsgx	metaMDBG + FCS-GX
-UA202013	UA202013	targetasm_no_downsample	UA202013_targetasm_no_downsample_UA202013	0.7947222222222222	97.27	2.73	100	106	66789068	3019910	3.01991	P. effusa (UA202013)	targetasm	targetasm
-MSU1	Quesada_SQIIe_MSU1	targetasm_downsample	MSU1_targetasm_downsample_Quesada_SQIIe_MSU1	9.082222222222223	95.84	4.159999999999999	100	118	90950701	4221147	4.221147	P. cubensis (MSU-1)	targetasm	targetasm
-SC1982	Quesada_SQIIe_SC1982	targetasm_downsample	SC1982_targetasm_downsample_Quesada_SQIIe_SC1982	3.8494444444444444	93.97	5.74	99.71	514	103225336	2283658	2.283658	P. cubensis (SC1982)	targetasm	targetasm
-OR502AA	Quesada_SQIIe_Phumuli	targetasm_downsample	OR502AA_targetasm_downsample_Quesada_SQIIe_Phumuli	7.566111111111111	96.84	3.16	100	489	87074487	2070607	2.070607	P. humuli (OR502AA)	targetasm	targetasm
+UA202013	UA202013	targetasm_no_downsample	UA202013_targetasm_no_downsample_UA202013	0.9588888888888889	97.27	2.73	100	89	66909146	3019910	3.01991	P. effusa (UA202013)	targetasm	targetasm
+MSU1	Quesada_SQIIe_MSU1	targetasm_downsample	MSU1_targetasm_downsample_Quesada_SQIIe_MSU1	9.0125	96.41000000000001	3.59	100.00000000000001	137	91909796	3347813	3.347813	P. cubensis (MSU-1)	targetasm	targetasm
+SC1982	Quesada_SQIIe_SC1982	targetasm_downsample	SC1982_targetasm_downsample_Quesada_SQIIe_SC1982	3.736666666666667	93.4	6.17	99.57000000000001	477	102650187	2622378	2.622378	P. cubensis (SC1982)	targetasm	targetasm
+OR502AA	Quesada_SQIIe_Phumuli	targetasm_downsample	OR502AA_targetasm_downsample_Quesada_SQIIe_Phumuli	8.768333333333333	96.84	3.16	100	474	88636639	2081313	2.081313	P. humuli (OR502AA)	targetasm	targetasm
