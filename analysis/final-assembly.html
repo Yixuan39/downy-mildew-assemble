@@ -1611,11 +1611,11 @@ minimum-length threshold; the split validation above uses the all-contig
 columns. Compleasm and BUSCO use the Stramenopiles odb12 lineage
 (<code>n = 697</code>).</p>
 </div>
-<div id="partitioned-mitochondrial-contigs" class="section level1">
-<h1>Partitioned Mitochondrial Contigs</h1>
+<div id="partitioned-mitochondrial-contigs-seqkit" class="section level1">
+<h1>Partitioned Mitochondrial Contigs (SeqKit)</h1>
 <table>
-<caption>Length and GC-content distribution of the 479 partitioned
-mitochondrial contigs.</caption>
+<caption>SeqKit length and GC-content distribution of the 479
+partitioned mitochondrial contigs.</caption>
 <colgroup>
 <col width="26%" />
 <col width="15%" />
@@ -1676,12 +1676,13 @@ mitochondrial contigs.</caption>
 </tbody>
 </table>
 </div>
-<div id="reference-comparison-p.-effusa-ua202013-vs-published-t2t-ua202013" class="section level1">
+<div id="reference-comparison-p.-effusa-ua202013-vs-published-t2t-ua202013-quast-bedtools" class="section level1">
 <h1>Reference Comparison: <em>P. effusa</em> UA202013* vs Published T2T
-UA202013</h1>
+UA202013 (QUAST &amp; BEDTools)</h1>
 <table>
-<caption>Base-level comparison of automated nuclear P. effusa UA202013*
-against GCA_021491655.1.</caption>
+<caption>Base-level evaluation of automated nuclear P. effusa UA202013*
+against GCA_021491655.1 using reference-guided QUAST v5.3.0, SeqKit, and
+BEDTools v2.31.1.</caption>
 <colgroup>
 <col width="82%" />
 <col width="17%" />
@@ -1714,43 +1715,37 @@ against GCA_021491655.1.</caption>
 <td align="left">1.061</td>
 </tr>
 <tr class="even">
-<td align="left">minimap2 paired-base reference recovery (&gt;=95%
-identity, &gt;=1 kb, %)</td>
-<td align="left">97.75</td>
+<td align="left">QUAST aligned UA202013* bases (Mb / %)</td>
+<td align="left">61.07 / 91.74</td>
 </tr>
 <tr class="odd">
-<td align="left">UA202013* bases aligned directly to reference (Mb /
-%)</td>
-<td align="left">60.36 / 90.68</td>
+<td align="left">QUAST unaligned UA202013* bases (Mb)</td>
+<td align="left">5.50</td>
 </tr>
 <tr class="even">
-<td align="left">UA202013* unaligned bases (Mb)</td>
-<td align="left">6.21</td>
-</tr>
-<tr class="odd">
-<td align="left">RepeatMasker repeat fraction within unaligned bases
-(%)</td>
-<td align="left">86.92</td>
+<td align="left">RepeatMasker + BEDTools repeat fraction within
+unaligned bases (%)</td>
+<td align="left">90.17</td>
 </tr>
 </tbody>
 </table>
 </div>
-<div id="mitochondrial-genome-feature-and-trna-anticodon-verification" class="section level1">
-<h1>Mitochondrial Genome Feature and tRNA Anticodon Verification</h1>
+<div id="mitochondrial-genome-statistics-seqkit-and-organellar-trna-verification-trnascan-se-2.0" class="section level1">
+<h1>Mitochondrial Genome Statistics (SeqKit) and Organellar tRNA
+Verification (tRNAscan-SE 2.0)</h1>
 <table>
-<caption>Annotated feature and tRNA amino-acid summary across the 14
-compared oomycete mitochondrial genomes.</caption>
+<caption>SeqKit sequence statistics and tRNAscan-SE v2.0 (-O organellar
+mode) tRNA predictions across the 14 compared oomycete mitochondrial
+genomes.</caption>
 <colgroup>
-<col width="31%" />
-<col width="5%" />
-<col width="10%" />
-<col width="6%" />
-<col width="3%" />
+<col width="27%" />
 <col width="4%" />
-<col width="4%" />
-<col width="10%" />
-<col width="18%" />
+<col width="8%" />
 <col width="5%" />
+<col width="13%" />
+<col width="9%" />
+<col width="16%" />
+<col width="16%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -1758,12 +1753,10 @@ compared oomycete mitochondrial genomes.</caption>
 <th align="left">Focal</th>
 <th align="right">Length (bp)</th>
 <th align="right">GC (%)</th>
-<th align="right">CDS</th>
-<th align="right">rRNA</th>
-<th align="right">tRNA</th>
-<th align="right">Decoded AAs</th>
+<th align="right">tRNAscan-SE tRNAs</th>
+<th align="right">Standard AAs</th>
 <th align="left">Missing standard tRNA</th>
-<th align="left">rps10</th>
+<th align="right">Median Infernal score</th>
 </tr>
 </thead>
 <tbody>
@@ -1772,168 +1765,140 @@ compared oomycete mitochondrial genomes.</caption>
 <td align="left">FALSE</td>
 <td align="right">54989</td>
 <td align="right">22.59</td>
-<td align="right">59</td>
-<td align="right">4</td>
-<td align="right">40</td>
+<td align="right">41</td>
 <td align="right">19</td>
-<td align="left">tRNA-Thr</td>
-<td align="left">TRUE</td>
+<td align="left">Thr</td>
+<td align="right">66.00</td>
 </tr>
 <tr class="even">
 <td align="left">Plasmopara_halstedii_NC_063805</td>
 <td align="left">FALSE</td>
 <td align="right">38944</td>
 <td align="right">22.31</td>
-<td align="right">39</td>
-<td align="right">2</td>
 <td align="right">27</td>
 <td align="right">19</td>
-<td align="left">tRNA-Thr</td>
-<td align="left">TRUE</td>
+<td align="left">Thr</td>
+<td align="right">65.70</td>
 </tr>
 <tr class="odd">
 <td align="left">Plasmopara_viticola_NC_045922</td>
 <td align="left">FALSE</td>
 <td align="right">42644</td>
 <td align="right">23.71</td>
-<td align="right">44</td>
-<td align="right">2</td>
 <td align="right">27</td>
 <td align="right">19</td>
-<td align="left">tRNA-Thr</td>
-<td align="left">TRUE</td>
+<td align="left">Thr</td>
+<td align="right">65.40</td>
 </tr>
 <tr class="even">
 <td align="left">Bremia_lactucae_NC_040179</td>
 <td align="left">FALSE</td>
 <td align="right">39302</td>
 <td align="right">24.78</td>
-<td align="right">42</td>
-<td align="right">2</td>
 <td align="right">26</td>
 <td align="right">19</td>
-<td align="left">tRNA-Thr</td>
-<td align="left">TRUE</td>
+<td align="left">Thr</td>
+<td align="right">65.65</td>
 </tr>
 <tr class="odd">
 <td align="left">Peronosclerospora_sorghi_NC_070108</td>
 <td align="left">FALSE</td>
 <td align="right">38497</td>
 <td align="right">21.39</td>
-<td align="right">41</td>
-<td align="right">2</td>
 <td align="right">25</td>
 <td align="right">19</td>
-<td align="left">tRNA-Thr</td>
-<td align="left">TRUE</td>
+<td align="left">Thr</td>
+<td align="right">66.40</td>
 </tr>
 <tr class="even">
 <td align="left">Pseudoperonospora_humuli_OR502AA</td>
 <td align="left">TRUE</td>
 <td align="right">39087</td>
 <td align="right">22.23</td>
-<td align="right">40</td>
-<td align="right">2</td>
 <td align="right">25</td>
 <td align="right">19</td>
-<td align="left">tRNA-Thr</td>
-<td align="left">TRUE</td>
+<td align="left">Thr</td>
+<td align="right">66.40</td>
 </tr>
 <tr class="odd">
 <td align="left">Pseudoperonospora_humuli_NC_042478</td>
 <td align="left">FALSE</td>
 <td align="right">39087</td>
 <td align="right">22.23</td>
-<td align="right">40</td>
-<td align="right">2</td>
 <td align="right">25</td>
 <td align="right">19</td>
-<td align="left">tRNA-Thr</td>
-<td align="left">TRUE</td>
+<td align="left">Thr</td>
+<td align="right">66.40</td>
 </tr>
 <tr class="even">
 <td align="left">Pseudoperonospora_cubensis_SC1982</td>
 <td align="left">TRUE</td>
 <td align="right">38259</td>
 <td align="right">22.43</td>
-<td align="right">38</td>
-<td align="right">2</td>
 <td align="right">25</td>
 <td align="right">19</td>
-<td align="left">tRNA-Thr</td>
-<td align="left">TRUE</td>
+<td align="left">Thr</td>
+<td align="right">66.30</td>
 </tr>
 <tr class="odd">
 <td align="left">Pseudoperonospora_cubensis_MSU1</td>
 <td align="left">TRUE</td>
 <td align="right">38561</td>
 <td align="right">22.38</td>
-<td align="right">39</td>
-<td align="right">2</td>
 <td align="right">25</td>
 <td align="right">19</td>
-<td align="left">tRNA-Thr</td>
-<td align="left">TRUE</td>
+<td align="left">Thr</td>
+<td align="right">65.90</td>
 </tr>
 <tr class="even">
 <td align="left">Pseudoperonospora_cubensis_NC_027859</td>
 <td align="left">FALSE</td>
 <td align="right">38553</td>
 <td align="right">22.39</td>
-<td align="right">39</td>
-<td align="right">2</td>
 <td align="right">25</td>
 <td align="right">19</td>
-<td align="left">tRNA-Thr</td>
-<td align="left">TRUE</td>
+<td align="left">Thr</td>
+<td align="right">65.90</td>
 </tr>
 <tr class="odd">
 <td align="left">Peronospora_belbahrii_NC_063790</td>
 <td align="left">FALSE</td>
 <td align="right">40063</td>
 <td align="right">21.34</td>
-<td align="right">39</td>
-<td align="right">2</td>
 <td align="right">25</td>
 <td align="right">19</td>
-<td align="left">tRNA-Thr</td>
-<td align="left">TRUE</td>
+<td align="left">Thr</td>
+<td align="right">66.80</td>
 </tr>
 <tr class="even">
 <td align="left">Peronospora_tabacina_KT893455</td>
 <td align="left">FALSE</td>
 <td align="right">43225</td>
 <td align="right">22.38</td>
-<td align="right">47</td>
-<td align="right">2</td>
 <td align="right">25</td>
 <td align="right">19</td>
-<td align="left">tRNA-Thr</td>
-<td align="left">TRUE</td>
+<td align="left">Thr</td>
+<td align="right">64.70</td>
 </tr>
 <tr class="odd">
 <td align="left">Phytophthora_ramorum_NC_009384</td>
 <td align="left">FALSE</td>
 <td align="right">39314</td>
 <td align="right">21.98</td>
-<td align="right">43</td>
-<td align="right">2</td>
 <td align="right">26</td>
 <td align="right">19</td>
-<td align="left">tRNA-Thr</td>
-<td align="left">TRUE</td>
+<td align="left">Thr</td>
+<td align="right">64.85</td>
 </tr>
 <tr class="even">
 <td align="left">Phytophthora_infestans_AY898627</td>
 <td align="left">FALSE</td>
 <td align="right">39870</td>
 <td align="right">22.29</td>
-<td align="right">47</td>
-<td align="right">2</td>
 <td align="right">25</td>
 <td align="right">19</td>
-<td align="left">tRNA-Thr</td>
-<td align="left">TRUE</td>
+<td align="left">Thr</td>
+<td align="right">65.20</td>
 </tr>
 </tbody>
 </table>

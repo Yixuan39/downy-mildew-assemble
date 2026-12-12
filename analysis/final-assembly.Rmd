@@ -13,7 +13,7 @@ Run assembly QC first. Rendering this report does not modify assemblies.
 library(here)
 library(readr)
 library(dplyr)
-library(jsonlite)
+library(stringr)
 knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
 
 quality_file <- here("data", "qc_final_assemblies", "quality_final_assemblies.tsv")
@@ -53,7 +53,7 @@ knitr::kable(table1, digits = 2)
 QUAST's `# contigs` and `Total length` use its minimum-length threshold; the split
 validation above uses the all-contig columns. Compleasm and BUSCO use the Stramenopiles odb12 lineage (`n = 697`).
 
-# Partitioned Mitochondrial Contigs
+# Partitioned Mitochondrial Contigs (SeqKit)
 
 ```{r mito-contigs}
 mt_contigs <- read_tsv(here("data", "mitochondrial_contigs_detail.tsv"), show_col_types = FALSE)
@@ -70,20 +70,28 @@ mt_summary <- mt_contigs |>
     `Max GC (%)` = max(gc_pct),
     .groups = "drop"
   )
-knitr::kable(mt_summary, digits = 2, caption = "Length and GC-content distribution of the 479 partitioned mitochondrial contigs.")
+knitr::kable(mt_summary, digits = 2, caption = "SeqKit length and GC-content distribution of the 479 partitioned mitochondrial contigs.")
 ```
 
-# Reference Comparison: *P. effusa* UA202013* vs Published T2T UA202013
+# Reference Comparison: *P. effusa* UA202013* vs Published T2T UA202013 (QUAST & BEDTools)
 
 ```{r ua202013-comparison}
-quast_ref <- read_tsv(here("data", "ua202013_comparison", "quast_ref_report.tsv"), show_col_types = FALSE, col_names = c("metric", "value"), skip = 1)
+quast_ref <- read_tsv(here("data", "ua202013_comparison", "quast_ref_report.tsv"),
+                      show_col_types = FALSE, col_names = c("metric", "value"), skip = 1)
 quast_val <- function(k) as.numeric(quast_ref$value[quast_ref$metric == k])
 
-mm_sum <- fromJSON(here("data", "ua202013_comparison", "ua202013_summary.json"))
-rep_enr <- fromJSON(here("data", "ua202013_comparison", "ua202013_repeat_enrichment.json"))
+bed_rep <- read_tsv(here("data", "ua202013_comparison", "ua202013_unaligned_repeats.tsv"), show_col_types = FALSE)
+bp_val <- function(k) bed_rep$bp[bed_rep$metric == k]
+
 ua_contigs <- read_tsv(here("data", "nuclear_contig_lengths.tsv"), show_col_types = FALSE) |>
   filter(assembly == "Peronospora_effusa_UA202013_star")
 ua_ge1mb <- filter(ua_contigs, length_bp >= 1e6)
+
+ref_bp <- bp_val("reference_bp")
+qry_bp <- bp_val("query_bp")
+aln_bp <- bp_val("quast_aligned_query_bp")
+unaln_bp <- bp_val("quast_unaligned_query_bp")
+unaln_rep_bp <- bp_val("quast_unaligned_repeat_bp")
 
 ua_table <- tibble(
   Metric = c(
@@ -92,39 +100,61 @@ ua_table <- tibble(
     "UA202013* contigs >= 1 Mb (count / total Mb)",
     "QUAST reference genome fraction recovered (%)",
     "QUAST duplication ratio",
-    "minimap2 paired-base reference recovery (>=95% identity, >=1 kb, %)",
-    "UA202013* bases aligned directly to reference (Mb / %)",
-    "UA202013* unaligned bases (Mb)",
-    "RepeatMasker repeat fraction within unaligned bases (%)"
+    "QUAST aligned UA202013* bases (Mb / %)",
+    "QUAST unaligned UA202013* bases (Mb)",
+    "RepeatMasker + BEDTools repeat fraction within unaligned bases (%)"
   ),
   Value = c(
-    sprintf("%.2f", mm_sum$reference_bp / 1e6),
-    sprintf("%.2f", mm_sum$query_bp / 1e6),
+    sprintf("%.2f", ref_bp / 1e6),
+    sprintf("%.2f", qry_bp / 1e6),
     sprintf("%d / %.2f", nrow(ua_ge1mb), sum(ua_ge1mb$length_bp) / 1e6),
     sprintf("%.2f", quast_val("Genome fraction (%)")),
     sprintf("%.3f", quast_val("Duplication ratio")),
-    sprintf("%.2f", mm_sum$reference_recovered_pct),
-    sprintf("%.2f / %.2f", mm_sum$query_aligned_bp / 1e6, mm_sum$query_explained_pct),
-    sprintf("%.2f", mm_sum$query_unaligned_bp / 1e6),
-    sprintf("%.2f", rep_enr$unaligned_repeat_pct)
+    sprintf("%.2f / %.2f", aln_bp / 1e6, 100 * aln_bp / qry_bp),
+    sprintf("%.2f", unaln_bp / 1e6),
+    sprintf("%.2f", 100 * unaln_rep_bp / unaln_bp)
   )
 )
-knitr::kable(ua_table, caption = "Base-level comparison of automated nuclear P. effusa UA202013* against GCA_021491655.1.")
+knitr::kable(ua_table, caption = "Base-level evaluation of automated nuclear P. effusa UA202013* against GCA_021491655.1 using reference-guided QUAST v5.3.0, SeqKit, and BEDTools v2.31.1.")
 ```
 
-# Mitochondrial Genome Feature and tRNA Anticodon Verification
+# Mitochondrial Genome Statistics (SeqKit) and Organellar tRNA Verification (tRNAscan-SE 2.0)
 
 ```{r mitogenome-features}
-mt_feat <- read_tsv(here("data", "mt_linkage", "mitogenome_feature_summary.tsv"), show_col_types = FALSE)
-knitr::kable(
-  mt_feat |>
-    select(
-      Record = record, Focal = focal, `Length (bp)` = length_bp, `GC (%)` = gc_pct,
-      CDS = cds_count, rRNA = rrna_count, tRNA = trna_count,
-      `Decoded AAs` = unique_trna_amino_acids, `Missing standard tRNA` = missing_standard_trnas,
-      rps10 = has_rps10
-    ),
-  digits = 2,
-  caption = "Annotated feature and tRNA amino-acid summary across the 14 compared oomycete mitochondrial genomes."
+mt_stats <- read_tsv(here("data", "mt_linkage", "mitogenome_seqkit_stats.tsv"), show_col_types = FALSE)
+trna_raw <- read_tsv(
+  here("data", "mt_linkage", "mitogenome_trnascan_se.tsv"),
+  skip = 3,
+  col_names = c("record", "trna_num", "begin", "end", "trna_type", "anticodon", "intron_begin", "intron_end", "inf_score", "note"),
+  show_col_types = FALSE
+) |>
+  mutate(across(where(is.character), str_trim))
+
+standard_20 <- c("Ala", "Arg", "Asn", "Asp", "Cys", "Gln", "Glu", "Gly", "His", "Ile",
+                 "Leu", "Lys", "Met", "Phe", "Pro", "Ser", "Thr", "Trp", "Tyr", "Val")
+focal_records <- c("Pseudoperonospora_humuli_OR502AA", "Pseudoperonospora_cubensis_SC1982", "Pseudoperonospora_cubensis_MSU1")
+
+trna_summary <- trna_raw |>
+  group_by(record) |>
+  summarise(
+    `tRNAscan-SE tRNAs` = n(),
+    `Standard AAs` = n_distinct(intersect(trna_type, standard_20)),
+    `Missing standard tRNA` = paste(setdiff(standard_20, trna_type), collapse = ", "),
+    `Median Infernal score` = median(inf_score),
+    .groups = "drop"
+  )
+
+mt_table <- mt_stats |>
+  mutate(Focal = record %in% focal_records) |>
+  left_join(trna_summary, by = "record") |>
+  select(Record = record, Focal, `Length (bp)` = length_bp, `GC (%)` = gc_pct,
+         `tRNAscan-SE tRNAs`, `Standard AAs`, `Missing standard tRNA`, `Median Infernal score`)
+
+stopifnot(
+  all(filter(mt_table, Focal)[["tRNAscan-SE tRNAs"]] == 25),
+  all(filter(mt_table, Focal)[["Standard AAs"]] == 19),
+  all(filter(mt_table, Focal)[["Missing standard tRNA"]] == "Thr")
 )
+
+knitr::kable(mt_table, digits = 2, caption = "SeqKit sequence statistics and tRNAscan-SE v2.0 (-O organellar mode) tRNA predictions across the 14 compared oomycete mitochondrial genomes.")
 ```

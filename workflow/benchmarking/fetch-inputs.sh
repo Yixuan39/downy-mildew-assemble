@@ -96,7 +96,10 @@ for image in \
     quay.io/biocontainers/rasusa:2.2.2--hc1c3326_0 \
     quay.io/biocontainers/compleasm:0.2.10--pyhdfd78af_0 \
     quay.io/biocontainers/busco:5.8.2--pyhdfd78af_0 \
-    quay.io/biocontainers/quast:5.3.0--py313pl5321h5ca1c30_2; do
+    quay.io/biocontainers/quast:5.3.0--py313pl5321h5ca1c30_2 \
+    quay.io/biocontainers/bedtools:2.31.1--hf5e1c6e_2 \
+    quay.io/biocontainers/seqkit:2.10.0--h9ee0642_0 \
+    quay.io/biocontainers/trnascan-se:2.0.12--pl5321h7b50bb2_2; do
     file="$NXF_SINGULARITY_CACHEDIR/${image//[\/:]/-}.img"
     [[ -s "$file" ]] || singularity pull "$file" "docker://$image"
 done

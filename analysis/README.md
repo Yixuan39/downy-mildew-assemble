@@ -14,5 +14,4 @@ The R Markdown reports read cached tables in `data/` (or raw cluster outputs und
 Unit tests:
 - `analysis/test-read-kreport.R`: verifies the Kraken2 report parser used by `read-distribution.Rmd`.
 - `tests/test-summarize-functions.R`: verifies vectorized functional-annotation priority in `workflow/functional-annotation/summarize-functions.R`.
-- `tests/test_assembly_alignment.py`: verifies CIGAR paired-base reciprocal alignment coverage (`summarize-assembly-alignment.py`) and mitochondrial feature/tRNA anticodon verification (`summarize-mitogenomes.py`).
 - `tests/check-launchers.sh`: verifies launcher CLI dispatch and benchmark runtime/table aggregation.
