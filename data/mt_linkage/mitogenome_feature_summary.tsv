@@ -1,0 +1,15 @@
+order	record	focal	length_bp	gc_pct	cds_count	rrna_count	trna_count	unique_trna_amino_acids	missing_standard_trnas	has_rps10
+1	Pythium_insidiosum_NC_027966	False	54989	22.59	59	4	40	19	tRNA-Thr	True
+2	Plasmopara_halstedii_NC_063805	False	38944	22.31	39	2	27	19	tRNA-Thr	True
+3	Plasmopara_viticola_NC_045922	False	42644	23.71	44	2	27	19	tRNA-Thr	True
+4	Bremia_lactucae_NC_040179	False	39302	24.78	42	2	26	19	tRNA-Thr	True
+5	Peronosclerospora_sorghi_NC_070108	False	38497	21.39	41	2	25	19	tRNA-Thr	True
+6	Pseudoperonospora_humuli_OR502AA	True	39087	22.23	40	2	25	19	tRNA-Thr	True
+7	Pseudoperonospora_humuli_NC_042478	False	39087	22.23	40	2	25	19	tRNA-Thr	True
+8	Pseudoperonospora_cubensis_SC1982	True	38259	22.43	38	2	25	19	tRNA-Thr	True
+9	Pseudoperonospora_cubensis_MSU1	True	38561	22.38	39	2	25	19	tRNA-Thr	True
+10	Pseudoperonospora_cubensis_NC_027859	False	38553	22.39	39	2	25	19	tRNA-Thr	True
+11	Peronospora_belbahrii_NC_063790	False	40063	21.34	39	2	25	19	tRNA-Thr	True
+12	Peronospora_tabacina_KT893455	False	43225	22.38	47	2	25	19	tRNA-Thr	True
+13	Phytophthora_ramorum_NC_009384	False	39314	21.98	43	2	26	19	tRNA-Thr	True
+14	Phytophthora_infestans_AY898627	False	39870	22.29	47	2	25	19	tRNA-Thr	True

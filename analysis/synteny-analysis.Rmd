@@ -115,13 +115,27 @@ knitr::kable(pseudo_summary, format.args = list(big.mark = ","), caption = "Orth
 tr_support <- read.tree(tree_file)
 support_vals <- suppressWarnings(as.numeric(tr_support$node.label))
 support_vals <- support_vals[!is.na(support_vals)]
+node_stag <- function(tips) {
+  nd <- getMRCA(tr_support, tips)
+  as.numeric(tr_support$node.label[nd - Ntip(tr_support)])
+}
+
 tibble(
   `Internal branches scored` = length(support_vals),
   `Min STAG support`         = min(support_vals),
   `Median STAG support`      = median(support_vals),
   `Max STAG support`         = max(support_vals)
 ) |>
-  knitr::kable(digits = 3, caption = "OrthoFinder STAG support across internal species-tree branches.")
+  knitr::kable(digits = 3, caption = "OrthoFinder STAG support summary across internal species-tree branches.")
+
+tribble(
+  ~Clade, ~`STAG support`,
+  "Peronospora effusa (UA202013* + published UA202013)", node_stag(c("Peronospora_effusa_UA202013_star", "Peronospora_effusa_UA202013")),
+  "Peronospora (P. destructor + P. effusa)", node_stag(c("Peronospora_destructor_Pd_K2019", "Peronospora_effusa_UA202013")),
+  "Pseudoperonospora (MSU-1 + SC1982 + OR502AA)", node_stag(c("Pseudoperonospora_cubensis_MSU1", "Pseudoperonospora_cubensis_SC1982", "Pseudoperonospora_humuli_OR502AA")),
+  "Pseudoperonospora cubensis (MSU-1 + SC1982)", node_stag(c("Pseudoperonospora_cubensis_MSU1", "Pseudoperonospora_cubensis_SC1982"))
+) |>
+  knitr::kable(digits = 3, caption = "STAG support values at focal downy mildew nodes.")
 ```
 
 ```{r synteny-contigs-tree-riparian, fig.width=7.2, fig.height=6.7}

@@ -1,6 +1,9 @@
 ---
-title: "Final nuclear assembly quality"
-output: html_document
+title: "Final nuclear and mitochondrial assembly quality"
+output:
+  html_document:
+    toc: true
+    toc_float: true
 ---
 
 Table 1 uses the mitochondrial-filtered nuclear assemblies after the SC1982 gap split.
@@ -10,6 +13,9 @@ Run assembly QC first. Rendering this report does not modify assemblies.
 library(here)
 library(readr)
 library(dplyr)
+library(jsonlite)
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+
 quality_file <- here("data", "qc_final_assemblies", "quality_final_assemblies.tsv")
 if (!file.exists(quality_file)) stop("Run workflow/assembly-qc/qc-final-assemblies.sh first")
 quality <- read_tsv(quality_file, show_col_types = FALSE)
@@ -38,9 +44,87 @@ table1 <- bind_rows(quality, reference) |>
 write_tsv(table1, here("data", "qc_final_assemblies", "table1.tsv"))
 ```
 
-```{r table1, echo=FALSE}
+# Final Nuclear Assembly Summary (Table 1)
+
+```{r table1}
 knitr::kable(table1, digits = 2)
 ```
 
 QUAST's `# contigs` and `Total length` use its minimum-length threshold; the split
-validation above uses the all-contig columns. Compleasm uses the stramenopiles lineage.
+validation above uses the all-contig columns. Compleasm and BUSCO use the Stramenopiles odb12 lineage (`n = 697`).
+
+# Partitioned Mitochondrial Contigs
+
+```{r mito-contigs}
+mt_contigs <- read_tsv(here("data", "mitochondrial_contigs_detail.tsv"), show_col_types = FALSE)
+stopifnot(nrow(mt_contigs) == 479, max(mt_contigs$length_bp) < 70000)
+
+mt_summary <- mt_contigs |>
+  group_by(assembly) |>
+  summarise(
+    `Partitioned contigs` = n(),
+    `Total length (Mb)` = sum(length_bp) / 1e6,
+    `Min length (kb)` = min(length_bp) / 1e3,
+    `Max length (kb)` = max(length_bp) / 1e3,
+    `Min GC (%)` = min(gc_pct),
+    `Max GC (%)` = max(gc_pct),
+    .groups = "drop"
+  )
+knitr::kable(mt_summary, digits = 2, caption = "Length and GC-content distribution of the 479 partitioned mitochondrial contigs.")
+```
+
+# Reference Comparison: *P. effusa* UA202013* vs Published T2T UA202013
+
+```{r ua202013-comparison}
+quast_ref <- read_tsv(here("data", "ua202013_comparison", "quast_ref_report.tsv"), show_col_types = FALSE, col_names = c("metric", "value"), skip = 1)
+quast_val <- function(k) as.numeric(quast_ref$value[quast_ref$metric == k])
+
+mm_sum <- fromJSON(here("data", "ua202013_comparison", "ua202013_summary.json"))
+rep_enr <- fromJSON(here("data", "ua202013_comparison", "ua202013_repeat_enrichment.json"))
+ua_contigs <- read_tsv(here("data", "nuclear_contig_lengths.tsv"), show_col_types = FALSE) |>
+  filter(assembly == "Peronospora_effusa_UA202013_star")
+ua_ge1mb <- filter(ua_contigs, length_bp >= 1e6)
+
+ua_table <- tibble(
+  Metric = c(
+    "Published T2T reference size (17 chromosomes, Mb)",
+    "UA202013* nuclear assembly size (97 contigs, Mb)",
+    "UA202013* contigs >= 1 Mb (count / total Mb)",
+    "QUAST reference genome fraction recovered (%)",
+    "QUAST duplication ratio",
+    "minimap2 paired-base reference recovery (>=95% identity, >=1 kb, %)",
+    "UA202013* bases aligned directly to reference (Mb / %)",
+    "UA202013* unaligned bases (Mb)",
+    "RepeatMasker repeat fraction within unaligned bases (%)"
+  ),
+  Value = c(
+    sprintf("%.2f", mm_sum$reference_bp / 1e6),
+    sprintf("%.2f", mm_sum$query_bp / 1e6),
+    sprintf("%d / %.2f", nrow(ua_ge1mb), sum(ua_ge1mb$length_bp) / 1e6),
+    sprintf("%.2f", quast_val("Genome fraction (%)")),
+    sprintf("%.3f", quast_val("Duplication ratio")),
+    sprintf("%.2f", mm_sum$reference_recovered_pct),
+    sprintf("%.2f / %.2f", mm_sum$query_aligned_bp / 1e6, mm_sum$query_explained_pct),
+    sprintf("%.2f", mm_sum$query_unaligned_bp / 1e6),
+    sprintf("%.2f", rep_enr$unaligned_repeat_pct)
+  )
+)
+knitr::kable(ua_table, caption = "Base-level comparison of automated nuclear P. effusa UA202013* against GCA_021491655.1.")
+```
+
+# Mitochondrial Genome Feature and tRNA Anticodon Verification
+
+```{r mitogenome-features}
+mt_feat <- read_tsv(here("data", "mt_linkage", "mitogenome_feature_summary.tsv"), show_col_types = FALSE)
+knitr::kable(
+  mt_feat |>
+    select(
+      Record = record, Focal = focal, `Length (bp)` = length_bp, `GC (%)` = gc_pct,
+      CDS = cds_count, rRNA = rrna_count, tRNA = trna_count,
+      `Decoded AAs` = unique_trna_amino_acids, `Missing standard tRNA` = missing_standard_trnas,
+      rps10 = has_rps10
+    ),
+  digits = 2,
+  caption = "Annotated feature and tRNA amino-acid summary across the 14 compared oomycete mitochondrial genomes."
+)
+```
