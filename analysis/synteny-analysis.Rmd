@@ -1,0 +1,198 @@
+---
+title: "Synteny and Orthology"
+output: html_document
+---
+
+```{r setup, echo=FALSE, message=FALSE, warning=FALSE}
+library(ape)
+library(tidyverse)
+library(ggtree)
+library(patchwork)
+library(here)
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+
+wd <- file.path(Sys.getenv("PROJECT_DATA", file.path("/share/callahanlabbio", Sys.getenv("USER"), "downy")), "results/synteny-orthology")
+has_genespace_wd <- file.exists(file.path(wd, "results", "gsParams.rda"))
+
+if (has_genespace_wd) {
+  library(GENESPACE)
+  load(file.path(wd, "results", "gsParams.rda"))
+  orthofinder_dir <- list.dirs(file.path(wd, "orthofinder"), recursive = FALSE)
+  orthofinder_dir <- orthofinder_dir[grepl("/Results_", orthofinder_dir)]
+  stats_dir <- file.path(orthofinder_dir, "Comparative_Genomics_Statistics")
+  og_counts_file <- file.path(orthofinder_dir, "Orthogroups", "Orthogroups.GeneCount.tsv")
+  tree_file <- file.path(wd, "results", "SpeciesTree_rooted.txt")
+} else {
+  stats_dir <- here("data", "orthology")
+  og_counts_file <- here("data", "orthology", "Orthogroups.GeneCount.tsv")
+  tree_file <- here("data", "orthology", "SpeciesTree_rooted.txt")
+}
+
+focal_assemblies <- c(
+  "Peronospora_effusa_UA202013_star",
+  "Pseudoperonospora_cubensis_MSU1",
+  "Pseudoperonospora_cubensis_SC1982",
+  "Pseudoperonospora_humuli_OR502AA"
+)
+```
+
+# OrthoFinder Summary Across 15 Oomycete Genomes
+
+```{r orthogroup-summary}
+overall <- read_tsv(
+  file.path(stats_dir, "Statistics_Overall.tsv"),
+  col_names = c("Metric", "Value"), n_max = 18, show_col_types = FALSE
+)
+knitr::kable(
+  filter(overall, Metric %in% c(
+    "Number of species", "Number of genes", "Number of genes in orthogroups",
+    "Percentage of genes in orthogroups", "Number of orthogroups",
+    "Number of orthogroups with all species present", "Number of single-copy orthogroups"
+  )),
+  caption = "OrthoFinder summary across 15 oomycete genomes."
+)
+```
+
+```{r orthogroups-by-species}
+per_species <- read_tsv(file.path(stats_dir, "Statistics_PerSpecies.tsv"), n_max = 10, show_col_types = FALSE) |>
+  column_to_rownames("...1")
+knitr::kable(
+  tibble(
+    Genome = names(per_species),
+    Genes = as.integer(per_species["Number of genes", ]),
+    `Genes in orthogroups` = as.integer(per_species["Number of genes in orthogroups", ]),
+    `In orthogroups (%)` = as.numeric(per_species["Percentage of genes in orthogroups", ]),
+    `Unassigned genes` = as.integer(per_species["Number of unassigned genes", ]),
+    `Species-specific orthogroups` = as.integer(per_species["Number of species-specific orthogroups", ])
+  ),
+  caption = "Per-genome orthogroup assignment."
+)
+```
+
+# *Pseudoperonospora* Clade 1, Clade 2, and *P. humuli* Orthogroup Sharing
+
+```{r pseudoperonospora-orthogroups}
+og_counts <- read_tsv(og_counts_file, show_col_types = FALSE)
+m <- og_counts$Pseudoperonospora_cubensis_MSU1 > 0
+s <- og_counts$Pseudoperonospora_cubensis_SC1982 > 0
+h <- og_counts$Pseudoperonospora_humuli_OR502AA > 0
+others_cols <- setdiff(
+  names(og_counts),
+  c("Orthogroup", "Total", "Pseudoperonospora_cubensis_MSU1", "Pseudoperonospora_cubensis_SC1982", "Pseudoperonospora_humuli_OR502AA")
+)
+in_others <- rowSums(og_counts[others_cols] > 0) > 0
+
+pseudo_summary <- tribble(
+  ~Category, ~Orthogroups,
+  "Shared by all three Pseudoperonospora isolates (MSU-1, SC1982, OR502AA)", sum(m & s & h),
+  "Restricted to Pseudoperonospora (present in all three, absent in other 12 oomycetes)", sum(m & s & h & !in_others),
+  "Shared by P. cubensis Clade 1 (SC1982) & Clade 2 (MSU-1), absent in P. humuli OR502AA", sum(m & s & !h),
+  "Shared by P. cubensis MSU-1 & P. humuli OR502AA, absent in SC1982", sum(m & !s & h),
+  "Shared by P. cubensis SC1982 & P. humuli OR502AA, absent in MSU-1", sum(!m & s & h),
+  "Present in MSU-1 only (among the three Pseudoperonospora isolates)", sum(m & !s & !h),
+  "Present in SC1982 only (among the three Pseudoperonospora isolates)", sum(!m & s & !h),
+  "Present in OR502AA only (among the three Pseudoperonospora isolates)", sum(!m & !s & h)
+)
+knitr::kable(pseudo_summary, format.args = list(big.mark = ","), caption = "Orthogroup sharing across the three focal Pseudoperonospora assemblies.")
+```
+
+# Species Tree Support and Nuclear Synteny
+
+```{r tree-support}
+tr_support <- read.tree(tree_file)
+support_vals <- suppressWarnings(as.numeric(tr_support$node.label))
+support_vals <- support_vals[!is.na(support_vals)]
+node_stag <- function(tips) {
+  nd <- getMRCA(tr_support, tips)
+  as.numeric(tr_support$node.label[nd - Ntip(tr_support)])
+}
+
+tibble(
+  `Internal branches scored` = length(support_vals),
+  `Min STAG support`         = min(support_vals),
+  `Median STAG support`      = median(support_vals),
+  `Max STAG support`         = max(support_vals)
+) |>
+  knitr::kable(digits = 3, caption = "OrthoFinder STAG support summary across internal species-tree branches.")
+
+tribble(
+  ~Clade, ~`STAG support`,
+  "Peronospora effusa (UA202013* + published UA202013)", node_stag(c("Peronospora_effusa_UA202013_star", "Peronospora_effusa_UA202013")),
+  "Peronospora (P. destructor + P. effusa)", node_stag(c("Peronospora_destructor_Pd_K2019", "Peronospora_effusa_UA202013")),
+  "Pseudoperonospora (MSU-1 + SC1982 + OR502AA)", node_stag(c("Pseudoperonospora_cubensis_MSU1", "Pseudoperonospora_cubensis_SC1982", "Pseudoperonospora_humuli_OR502AA")),
+  "Pseudoperonospora cubensis (MSU-1 + SC1982)", node_stag(c("Pseudoperonospora_cubensis_MSU1", "Pseudoperonospora_cubensis_SC1982"))
+) |>
+  knitr::kable(digits = 3, caption = "STAG support values at focal downy mildew nodes.")
+```
+
+```{r synteny-contigs-tree-riparian, fig.width=7.2, fig.height=6.7}
+if (has_genespace_wd) {
+  species_order <- c(
+    "Phytophthora_plurivora_TJ71", "Phytophthora_capsici_BYA5", "Phytophthora_infestans_1306",
+    "Phytophthora_sojae_JS2", "Phytophthora_ramorum_Pr_102", "Phytophthora_agathidicida_3770",
+    "Peronospora_destructor_Pd_K2019", "Peronospora_effusa_UA202013_star", "Peronospora_effusa_UA202013",
+    "Pseudoperonospora_cubensis_MSU1", "Pseudoperonospora_cubensis_SC1982", "Pseudoperonospora_humuli_OR502AA",
+    "Bremia_lactucae_SF5", "Plasmopara_halstedii_710", "Pythium_oligandrum_P_O1"
+  )
+  tr <- read.tree(tree_file)
+  tr <- rotateConstr(root(tr, outgroup = "Pythium_oligandrum_P_O1", resolve.root = TRUE), rev(species_order))
+  tree <- ggtree(tr)
+  for (tips in list(
+    c("Peronospora_destructor_Pd_K2019", "Peronospora_effusa_UA202013"),
+    c("Peronospora_effusa_UA202013_star", "Peronospora_effusa_UA202013")
+  )) tree <- ggtree::rotate(tree, getMRCA(tr, tips))
+
+  tip_data <- tree$data[tree$data$isTip, ]
+  tip_ids <- tip_data$label[order(tip_data$y)]
+  y_limits <- c(-0.5, length(tip_ids) + 0.5)
+
+  tip_labels <- as.expression(lapply(tip_ids, function(id) {
+    parts <- strsplit(sub("_star$", "*", id), "_")[[1]]
+    species <- paste(parts[1:2], collapse = " ")
+    strain <- paste(parts[-(1:2)], collapse = "-")
+    strain <- sub("^MSU1$", "MSU-1", strain)
+    if (id %in% focal_assemblies) bquote(bolditalic(.(species)) ~ bold(.(strain))) else bquote(italic(.(species)) ~ .(strain))
+  }))
+
+  aligned_tree <- tree +
+    geom_treescale(x = max(tree$data$x) / 2 - 0.05, y = 0, width = 0.1, offset = -0.25, fontsize = 2, family = "Helvetica") +
+    scale_y_continuous(limits = y_limits, expand = c(0, 0)) +
+    theme(plot.margin = margin(t = 10, r = 0, b = 10, l = 10))
+
+  glasbey_colors <- readLines(here("data", "synteny-glasbey-palette.txt"))
+
+  riparian <- plot_riparian(
+    gsParam = gsParam,
+    genomeIDs = tip_ids,
+    refGenome = "Peronospora_effusa_UA202013",
+    chrLabFun = function(x) "",
+    chrBorderCol = "black",
+    braidAlpha = 0.8,
+    palette = function(n) glasbey_colors[seq_len(n)],
+    addThemes = theme(
+      panel.background = element_rect(fill = "white", colour = NA),
+      plot.background  = element_rect(fill = "white", colour = NA)
+    ),
+    useRegions = TRUE,
+    xlabel = "Contigs scaled by gene rank order"
+  )
+  rip <- riparian$plotData$ggplotObj
+  for (l in rip$layers[vapply(rip$layers, function(l) "line" %in% names(l$data), logical(1))]) {
+    l$data <- transform(subset(l$data, line == "mid"), y = 0, yend = 0)
+    if (inherits(l$geom, "GeomText")) l$aes_params[c("size", "family")] <- list(2, "Helvetica") else l$aes_params$linewidth <- 0.5
+  }
+  aligned_synteny <- rip +
+    scale_y_continuous(limits = y_limits, expand = c(0, 0), breaks = seq_along(tip_ids), labels = tip_labels) +
+    ylab(NULL) +
+    theme(plot.margin = margin(t = 10, r = 10, b = 10, l = 0), axis.text.y = element_text(color = "black"))
+
+  synteny_contigs_plot <- aligned_tree + aligned_synteny + plot_layout(widths = c(1, 4)) &
+    theme(text = element_text(family = "Helvetica"))
+  out <- here("figures", "Figure_7")
+  ggsave(paste0(out, ".pdf"), synteny_contigs_plot, device = grDevices::pdf, width = 180, height = 170, units = "mm", family = "Helvetica", useDingbats = FALSE)
+  ggsave(paste0(out, ".png"), synteny_contigs_plot, device = ragg::agg_png, width = 180, height = 170, units = "mm", dpi = 600)
+  synteny_contigs_plot
+} else {
+  knitr::include_graphics(here("figures", "Figure_7.png"))
+}
+```

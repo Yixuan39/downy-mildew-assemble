@@ -1,36 +1,38 @@
 ---
-title: "busco-analysis-refseq"
-author: "Yixuan Yang"
-date: "`r Sys.Date()`"
+title: "Comparison genome quality"
 output: html_document
 ---
 
+Supplementary Table S1 uses the same QUAST (v5.3.0), compleasm (v0.2.10), and BUSCO (v5.8.2) workflow against the Stramenopiles `odb12` lineage (`n = 697`) as the focal assemblies reported in Table 1. Together with the three newly assembled *Pseudoperonospora* genomes and *P. effusa* UA202013\* in Table 1, these 11 published genomes form the 15-assembly comparative synteny set. Generate its inputs with `workflow/assembly-qc/qc-assemblies.sh`.
+
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+library(here)
+library(readr)
+library(dplyr)
+
+quality <- read_tsv(here("data", "qc_published_genomes", "quality_published_genomes.tsv"), show_col_types = FALSE)
+sources <- read_tsv(here("data", "qc_published_genomes", "published_genome_sources.tsv"), show_col_types = FALSE)
+busco_raw <- read_tsv(here("data", "qc_published_genomes", "busco_published_genomes.tsv"), show_col_types = FALSE)
+
+busco_pub <- busco_raw |>
+  transmute(file, busco_C = parse_number(C), busco_S = parse_number(S), busco_D = parse_number(D))
+
+table_s1 <- quality |>
+  left_join(busco_pub, by = "file") |>
+  left_join(sources, by = "file") |>
+  transmute(
+    Assembly = file, `Size (Mb)` = `Total length` / 1e6, `Largest contig (Mb)` = `Largest contig` / 1e6,
+    Contigs = `# contigs`, `N50 (Mb)` = N50 / 1e6, L50, `N90 (Mb)` = N90 / 1e6, L90, `GC (%)`,
+    `compleasm C (%)` = round(parse_number(S) + parse_number(D), 2),
+    `compleasm S (%)` = parse_number(S), `compleasm D (%)` = parse_number(D),
+    `BUSCO C (%)` = busco_C, `BUSCO S (%)` = busco_S, `BUSCO D (%)` = busco_D,
+    `Assembly accession` = accession, Reference = reference
+  )
+write_tsv(table_s1, here("data", "qc_published_genomes", "table-s1.tsv"))
 ```
 
-```{r message=FALSE, echo=FALSE}
-library(tidyverse)
-library(gt)
-library(data.table)
+```{r table-s1, echo=FALSE}
+knitr::kable(table_s1, digits = 2)
 ```
 
-# COMPLEASM results
-
-```{r echo=FALSE}
-path <- '~/project_data/downy/oomycota-genome/compleasm/'
-read.tb <- function(path, method) {
-  files <- list.files(path, full.names = TRUE, pattern = 'stram.csv')
-  tb <- map_dfr(files, function(x) {data.frame(method = method,
-                                               sample = str_remove(basename(x), '_stram.csv'),
-                                               fread(x))})
-  return(tb)
-}
-```
-
-## stramenopiles_odb10
-
-```{r echo=FALSE}
-read.tb(path, '') %>% select(-method) %>% gt() %>% fmt_number()
-```
-
+BUSCO `C`, `S`, and `D` percentages are the official one-line summary values reported by BUSCO v5.8.2 (each rounded independently to one decimal place).

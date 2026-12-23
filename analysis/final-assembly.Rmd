@@ -1,0 +1,161 @@
+---
+title: "Final nuclear and mitochondrial assembly quality"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+---
+
+Table 1 uses the mitochondrial-filtered nuclear assemblies after the SC1982 gap split.
+Run assembly QC first. Rendering this report does not modify assemblies.
+
+```{r setup, include=FALSE}
+library(here)
+library(readr)
+library(dplyr)
+library(stringr)
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+
+quality <- read_tsv(here("data", "qc_final_assemblies", "quality_final_assemblies.tsv"), show_col_types = FALSE)
+reference <- read_tsv(here("data", "qc_published_genomes", "quality_published_genomes.tsv"), show_col_types = FALSE) |>
+  filter(file == "Peronospora_effusa_UA202013")
+busco_final <- read_tsv(here("data", "qc_final_assemblies", "busco_final_assemblies.tsv"), show_col_types = FALSE)
+busco_ref <- read_tsv(here("data", "qc_published_genomes", "busco_published_genomes.tsv"), show_col_types = FALSE) |>
+  filter(file == "Peronospora_effusa_UA202013")
+busco_genome <- bind_rows(busco_final, busco_ref) |>
+  transmute(file, busco_C = parse_number(C), busco_S = parse_number(S), busco_D = parse_number(D))
+
+table1 <- bind_rows(quality, reference) |>
+  left_join(busco_genome, by = "file") |>
+  transmute(
+    Assembly = file,
+    `Size (Mb)` = `Total length` / 1e6,
+    `Largest contig (Mb)` = `Largest contig` / 1e6,
+    Contigs = `# contigs`,
+    `N50 (Mb)` = N50 / 1e6,
+    L50,
+    `N90 (Mb)` = N90 / 1e6,
+    L90,
+    `GC (%)`,
+    `compleasm C (%)` = round(parse_number(S) + parse_number(D), 2),
+    `compleasm S (%)` = parse_number(S),
+    `compleasm D (%)` = parse_number(D),
+    `BUSCO C (%)` = busco_C,
+    `BUSCO S (%)` = busco_S,
+    `BUSCO D (%)` = busco_D
+  )
+write_tsv(table1, here("data", "qc_final_assemblies", "table1.tsv"))
+```
+
+# Final Nuclear Assembly Summary (Table 1)
+
+```{r table1}
+knitr::kable(table1, digits = 2)
+```
+
+QUAST's `# contigs` and `Total length` use its minimum-length threshold; the split
+validation above uses the all-contig columns. Both `compleasm` (v0.2.10) and `BUSCO` (v5.8.2) use the Stramenopiles `odb12` lineage (`n = 697`); BUSCO `C`, `S`, and `D` are the one-line summary values reported by BUSCO v5.8.2 rounded independently to one decimal place.
+
+# Partitioned Mitochondrial Contigs (SeqKit)
+
+```{r mito-contigs}
+mt_contigs <- read_tsv(here("data", "mitochondrial_contigs_detail.tsv"), show_col_types = FALSE)
+
+mt_summary <- mt_contigs |>
+  group_by(assembly) |>
+  summarise(
+    `Partitioned contigs` = n(),
+    `Total length (Mb)` = sum(length_bp) / 1e6,
+    `Min length (kb)` = min(length_bp) / 1e3,
+    `Max length (kb)` = max(length_bp) / 1e3,
+    `Min GC (%)` = min(gc_pct),
+    `Max GC (%)` = max(gc_pct),
+    .groups = "drop"
+  )
+knitr::kable(mt_summary, digits = 2, caption = "SeqKit length and GC-content distribution of the 479 partitioned mitochondrial contigs.")
+```
+
+# Reference Comparison: *P. effusa* UA202013* vs Published T2T UA202013 (QUAST & BEDTools)
+
+```{r ua202013-comparison}
+quast_ref <- read_tsv(here("data", "ua202013_comparison", "quast_ref_report.tsv"),
+                      show_col_types = FALSE, col_names = c("metric", "value"), skip = 1)
+quast_val <- function(k) as.numeric(quast_ref$value[quast_ref$metric == k])
+
+bed_rep <- read_tsv(here("data", "ua202013_comparison", "ua202013_unaligned_repeats.tsv"), show_col_types = FALSE)
+bp_val <- function(k) bed_rep$bp[bed_rep$metric == k]
+
+ua_contigs <- read_tsv(here("data", "nuclear_contig_lengths.tsv"), show_col_types = FALSE) |>
+  filter(assembly == "Peronospora_effusa_UA202013_star")
+ua_ge1mb <- filter(ua_contigs, length_bp >= 1e6)
+
+ref_bp <- bp_val("reference_bp")
+qry_bp <- bp_val("query_bp")
+aln_bp <- bp_val("quast_aligned_query_bp")
+unaln_bp <- bp_val("quast_unaligned_query_bp")
+unaln_rep_bp <- bp_val("quast_unaligned_repeat_bp")
+
+ua_table <- tibble(
+  Metric = c(
+    "Published T2T reference size (17 chromosomes, Mb)",
+    "UA202013* nuclear assembly size (97 contigs, Mb)",
+    "UA202013* contigs >= 1 Mb (count / total Mb)",
+    "QUAST reference genome fraction recovered (%)",
+    "QUAST duplication ratio",
+    "QUAST N50 / NA50 / NGA50 (Mb)",
+    "QUAST structural differences vs reference (misassemblies / contigs)",
+    "QUAST total aligned length (Mb / % of query)",
+    "UA202013* sequence outside unaligned intervals (Mb / % of query)",
+    "QUAST unaligned UA202013* bases (Mb)",
+    "RepeatMasker + BEDTools repeat fraction within unaligned bases (%)"
+  ),
+  Value = c(
+    sprintf("%.2f", ref_bp / 1e6),
+    sprintf("%.2f", qry_bp / 1e6),
+    sprintf("%d / %.2f", nrow(ua_ge1mb), sum(ua_ge1mb$length_bp) / 1e6),
+    sprintf("%.2f", quast_val("Genome fraction (%)")),
+    sprintf("%.3f", quast_val("Duplication ratio")),
+    sprintf("%.2f / %.2f / %.2f", quast_val("N50") / 1e6, quast_val("NA50") / 1e6, quast_val("NGA50") / 1e6),
+    sprintf("%d / %d", as.integer(quast_val("# misassemblies")), as.integer(quast_val("# misassembled contigs"))),
+    sprintf("%.2f / %.2f", quast_val("Total aligned length") / 1e6, 100 * quast_val("Total aligned length") / qry_bp),
+    sprintf("%.2f / %.2f", aln_bp / 1e6, 100 * aln_bp / qry_bp),
+    sprintf("%.2f", unaln_bp / 1e6),
+    sprintf("%.2f", 100 * unaln_rep_bp / unaln_bp)
+  )
+)
+knitr::kable(ua_table, caption = "Base-level evaluation of automated nuclear P. effusa UA202013* against GCA_021491655.1 using reference-guided QUAST v5.3.0, SeqKit, and BEDTools v2.31.1.")
+```
+
+# Mitochondrial Genome Statistics (SeqKit) and Organellar tRNA Verification (tRNAscan-SE 2.0)
+
+```{r mitogenome-features}
+mt_stats <- read_tsv(here("data", "mt_linkage", "mitogenome_seqkit_stats.tsv"), show_col_types = FALSE)
+trna_raw <- read_tsv(
+  here("data", "mt_linkage", "mitogenome_trnascan_se.tsv"),
+  skip = 3,
+  col_names = c("record", "trna_num", "begin", "end", "trna_type", "anticodon", "intron_begin", "intron_end", "inf_score", "note"),
+  show_col_types = FALSE
+) |>
+  mutate(across(where(is.character), str_trim))
+
+standard_20 <- unname(Biostrings::AMINO_ACID_CODE[Biostrings::AA_STANDARD])
+focal_records <- c("Pseudoperonospora_humuli_OR502AA", "Pseudoperonospora_cubensis_SC1982", "Pseudoperonospora_cubensis_MSU1")
+
+trna_summary <- trna_raw |>
+  group_by(record) |>
+  summarise(
+    `tRNAscan-SE tRNAs` = n(),
+    `Standard AAs` = n_distinct(intersect(trna_type, standard_20)),
+    `Missing standard tRNA` = paste(setdiff(standard_20, trna_type), collapse = ", "),
+    `Median Infernal score` = median(inf_score),
+    .groups = "drop"
+  )
+
+mt_table <- mt_stats |>
+  mutate(Focal = record %in% focal_records) |>
+  left_join(trna_summary, by = "record") |>
+  select(Record = record, Focal, `Length (bp)` = length_bp, `GC (%)` = gc_pct,
+         `tRNAscan-SE tRNAs`, `Standard AAs`, `Missing standard tRNA`, `Median Infernal score`)
+
+knitr::kable(mt_table, digits = 2, caption = "SeqKit sequence statistics and tRNAscan-SE v2.0 (-O organellar mode) tRNA predictions across the 14 compared oomycete mitochondrial genomes.")
+```

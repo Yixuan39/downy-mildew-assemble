@@ -2,8 +2,6 @@
 
 Code, derived data, and figures for *Not Simply Contaminated: Metagenome-Guided Assembly Enables High-Quality Downy Mildew Genomes*. Assemblies were generated with [targetasm](https://github.com/Yixuan39/targetasm) (`1.0.0`).
 
-Browse the [six analysis reports online](https://yixuan39.github.io/downy-mildew-assemble/).
-
 | Isolate | Species |
 |---|---|
 | MSU-1 (`MSU1` in file/contig prefixes) | *Pseudoperonospora cubensis* (Clade 2) |
@@ -13,6 +11,12 @@ Browse the [six analysis reports online](https://yixuan39.github.io/downy-mildew
 
 - [workflow/](workflow/README.md): scripts from read processing through assembly, annotation, and comparison
 - [analysis/](analysis/README.md): manuscript analyses and rendered HTML reports
+  - [Read distribution and taxonomy](https://yixuan39.github.io/downy-mildew-assemble/analysis/read-distribution.html)
+  - [Assembly benchmarking](https://yixuan39.github.io/downy-mildew-assemble/analysis/benchmark.html)
+  - [Final assembly quality](https://yixuan39.github.io/downy-mildew-assemble/analysis/final-assembly.html)
+  - [Gene annotation, RNA-seq support, and effectors](https://yixuan39.github.io/downy-mildew-assemble/analysis/gene-annotation-report.html)
+  - [Reference genome quality](https://yixuan39.github.io/downy-mildew-assemble/analysis/ref-genome-quality.html)
+  - [Synteny and orthology](https://yixuan39.github.io/downy-mildew-assemble/analysis/synteny-analysis.html)
 - [data/](data/): derived tables and evidence
 - [figures/](figures/README.md): manuscript figures by Figure number
 - [env/](env/): Conda/Mamba tool environment specifications
