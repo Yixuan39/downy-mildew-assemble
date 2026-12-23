@@ -10,6 +10,7 @@
 #SBATCH --array=0-6
 
 set -euo pipefail
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DATA="${PROJECT_DATA:-/share/callahanlabbio/$USER/downy}"
 DB_ROOT="${DB_ROOT:-/share/callahanlabbio/$USER/db}"
 LOCAL_DB="/scratch/${USER}_${SLURM_JOB_ID}_${SLURM_ARRAY_TASK_ID}_gx"
@@ -42,9 +43,9 @@ run_step() {
 }
 
 run_step "copy_gx_db" cp "$DB_ROOT/fcs-gx/all".* "$LOCAL_DB/"
-run_step "targetasm" nextflow run "$PROJECT_DATA/software/targetasm/main.nf" -profile singularity \
-    --input samplesheet.csv --outdir "$OUTDIR" --gx_db "$LOCAL_DB" --tax_id 4762 \
-    --hifiasm_option "-l 2" --threads "$SLURM_CPUS_PER_TASK" --fcs_gx_memory "500 GB" --rasusa_seed 2025
+run_step "targetasm" nextflow run "$PROJECT_DATA/software/targetasm/main.nf" \
+    -c "$SCRIPT_DIR/benchmark.config" -profile singularity \
+    --input samplesheet.csv --outdir "$OUTDIR" --gx_db "$LOCAL_DB" --tax_id 4762
 
 awk -F'\t' 'NR > 1 {total += $2} END {print "Total\t" total}' "$TIMING" >> "$TIMING"
 [[ "${RUN_ID}.fasta.gz" == "$SAMPLE.fasta.gz" ]] || ln -sfn "${RUN_ID}.fasta.gz" "$SAMPLE.fasta.gz"

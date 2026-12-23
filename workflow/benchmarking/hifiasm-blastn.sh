@@ -4,7 +4,7 @@
 #SBATCH --qos=p_brc
 #SBATCH --constraint=turin&epyc9655
 #SBATCH --cpus-per-task=64
-#SBATCH --mem=500G
+#SBATCH --mem=512G
 #SBATCH --tmp=500G
 #SBATCH --time=10-00:00:00
 #SBATCH --array=0-3

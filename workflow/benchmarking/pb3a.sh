@@ -9,7 +9,8 @@
 #SBATCH --time=08:00:00
 
 set -euo pipefail
-REPO_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd -- "$SCRIPT_DIR/../.." && pwd)"
 PROJECT_DATA="${PROJECT_DATA:-/share/callahanlabbio/$USER/downy}"
 DB_ROOT="${DB_ROOT:-/share/callahanlabbio/$USER/db}"
 LOCAL_SCRATCH="/scratch/${USER}_${SLURM_JOB_ID}_pb3a"
@@ -46,9 +47,9 @@ cd "$ARM_DIR"
 printf "sample,reads,genome_size,target_coverage\nPb3A,%s,25m,60\n" "$READS" > samplesheet.csv
 printf "step\tseconds\n" > timing.tsv
 timed_step timing.tsv "copy_gx_db" cp "$DB_ROOT/fcs-gx/all".* "$LOCAL_SCRATCH/gx/"
-timed_step timing.tsv "targetasm" nextflow run "$PIPELINE" -profile singularity \
-    --input samplesheet.csv --outdir "$ARM_DIR" --gx_db "$LOCAL_SCRATCH/gx" --tax_id 37360 \
-    --hifiasm_option "-l 2" --threads "$SLURM_CPUS_PER_TASK" --fcs_gx_memory "500 GB" --rasusa_seed 2025
+timed_step timing.tsv "targetasm" nextflow run "$PIPELINE" \
+    -c "$SCRIPT_DIR/benchmark.config" -profile singularity \
+    --input samplesheet.csv --outdir "$ARM_DIR" --gx_db "$LOCAL_SCRATCH/gx" --tax_id 37360
 awk -F'\t' 'NR > 1 {t += $2} END {print "Total\t" t}' timing.tsv >> timing.tsv
 
 ln -sfn "$HIFI_DIR/Pb3A.fasta.gz" "$EVAL_DIR/inputs/hifiasm.fasta.gz"
