@@ -1,0 +1,21 @@
+isolate	reads	method_id	qc_id	runtime_hours	single	duplicated	complete	contigs	total_length	n50	n50_mb	isolate_label	method_key	method_compare
+MSU1	Quesada_SQIIe_MSU1	hifiasm	MSU1_hifiasm_MSU1	1.995	51.790000000000006	48.21	100	3667	424768690	1082078	1.082078	P. cubensis (MSU-1)	hifiasm	hifiasm
+MSU1	Quesada_SQIIe_MSU1	hifiasm_blastn	MSU1_hifiasm_blastn_MSU1	4.156944444444444	81.35	16.5	97.85	872	124772095	1715626	1.715626	P. cubensis (MSU-1)	hifiasm_blastn	hifiasm + BLASTN
+MSU1	Quesada_SQIIe_MSU1	hifiasm_fcsgx	MSU1_hifiasm_fcsgx_MSU1	2.193888888888889	52.8	47.06	99.86	2178	176697429	786635	0.786635	P. cubensis (MSU-1)	hifiasm_fcsgx	hifiasm + FCS-GX
+MSU1	Quesada_SQIIe_MSU1	metamdbg_fcsgx	MSU1_metamdbg_fcsgx_MSU1	6.189166666666667	96.13	3.8699999999999997	100	409	74774553	546884	0.546884	P. cubensis (MSU-1)	metamdbg_fcsgx	metaMDBG + FCS-GX
+OR502AA	Quesada_SQIIe_Phumuli	hifiasm	OR502AA_hifiasm_OR502AA	1.3444444444444446	88.66999999999999	11.33	99.99999999999999	4657	274692697	77207	0.077207	P. humuli (OR502AA)	hifiasm	hifiasm
+OR502AA	Quesada_SQIIe_Phumuli	hifiasm_blastn	OR502AA_hifiasm_blastn_OR502AA	2.9544444444444444	94.55	4.59	99.14	2327	154046476	86468	0.086468	P. humuli (OR502AA)	hifiasm_blastn	hifiasm + BLASTN
+OR502AA	Quesada_SQIIe_Phumuli	hifiasm_fcsgx	OR502AA_hifiasm_fcsgx_OR502AA	1.541111111111111	89.53	10.47	100	2601	164092703	83463	0.083463	P. humuli (OR502AA)	hifiasm_fcsgx	hifiasm + FCS-GX
+OR502AA	Quesada_SQIIe_Phumuli	metamdbg_fcsgx	OR502AA_metamdbg_fcsgx_OR502AA	5.500277777777778	96.84	3.01	99.85000000000001	796	65463463	464532	0.464532	P. humuli (OR502AA)	metamdbg_fcsgx	metaMDBG + FCS-GX
+SC1982	Quesada_SQIIe_SC1982	hifiasm	SC1982_hifiasm_SC1982	1.0716666666666668	54.230000000000004	45.77	100	5765	631340272	786472	0.786472	P. cubensis (SC1982)	hifiasm	hifiasm
+SC1982	Quesada_SQIIe_SC1982	hifiasm_blastn	SC1982_hifiasm_blastn_SC1982	4.315833333333333	69.14999999999999	26.69	95.83999999999999	382	108462424	1334382	1.334382	P. cubensis (SC1982)	hifiasm_blastn	hifiasm + BLASTN
+SC1982	Quesada_SQIIe_SC1982	hifiasm_fcsgx	SC1982_hifiasm_fcsgx_SC1982	1.2825	54.379999999999995	45.620000000000005	100	1309	169745578	721859	0.721859	P. cubensis (SC1982)	hifiasm_fcsgx	hifiasm + FCS-GX
+SC1982	Quesada_SQIIe_SC1982	metamdbg_fcsgx	SC1982_metamdbg_fcsgx_SC1982	2.3644444444444446	92.54	7.03	99.57000000000001	1789	111545185	161761	0.161761	P. cubensis (SC1982)	metamdbg_fcsgx	metaMDBG + FCS-GX
+UA202013	UA202013	hifiasm	UA202013_hifiasm_UA202013	0.10722222222222222	96.7	3.3	100	1085	130383957	1448117	1.448117	P. effusa (UA202013)	hifiasm	hifiasm
+UA202013	UA202013	hifiasm_blastn	UA202013_hifiasm_blastn_UA202013	6.216666666666667	97.27	2.73	100	114	67021489	3019910	3.01991	P. effusa (UA202013)	hifiasm_blastn	hifiasm + BLASTN
+UA202013	UA202013	hifiasm_fcsgx	UA202013_hifiasm_fcsgx_UA202013	0.2986111111111111	97.27	2.73	100	115	67053102	3019910	3.01991	P. effusa (UA202013)	hifiasm_fcsgx	hifiasm + FCS-GX
+UA202013	UA202013	metamdbg_fcsgx	UA202013_metamdbg_fcsgx_UA202013	0.5583333333333333	94.69	5.31	100	326	63559431	543268	0.543268	P. effusa (UA202013)	metamdbg_fcsgx	metaMDBG + FCS-GX
+UA202013	UA202013	targetasm_no_downsample	UA202013_targetasm_no_downsample_UA202013	0.9588888888888889	97.27	2.73	100	89	66909146	3019910	3.01991	P. effusa (UA202013)	targetasm	targetasm
+MSU1	Quesada_SQIIe_MSU1	targetasm_downsample	MSU1_targetasm_downsample_Quesada_SQIIe_MSU1	9.0125	96.41000000000001	3.59	100.00000000000001	137	91909796	3347813	3.347813	P. cubensis (MSU-1)	targetasm	targetasm
+SC1982	Quesada_SQIIe_SC1982	targetasm_downsample	SC1982_targetasm_downsample_Quesada_SQIIe_SC1982	3.736666666666667	93.4	6.17	99.57000000000001	477	102650187	2622378	2.622378	P. cubensis (SC1982)	targetasm	targetasm
+OR502AA	Quesada_SQIIe_Phumuli	targetasm_downsample	OR502AA_targetasm_downsample_Quesada_SQIIe_Phumuli	8.768333333333333	96.84	3.16	100	474	88636639	2081313	2.081313	P. humuli (OR502AA)	targetasm	targetasm

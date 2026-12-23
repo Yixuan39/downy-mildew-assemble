@@ -1,0 +1,4 @@
+Method	Size (Mb)	Contigs	N50 (Mb)	GC (%)	Reference fraction (%)	Duplication ratio	Misassemblies	compleasm C (%)	compleasm S (%)	compleasm D (%)	BUSCO C (%)	BUSCO S (%)	BUSCO D (%)	Runtime (h)
+hifiasm	33.926989	473	1.206599	54.99	99.838	1.022	33	81.4	80.62	0.78	80.6	78.3	2.3	0.224
+targetasm (~60x downsampling)	25.583474	31	1.378677	59.12	99.856	1.003	10	82.17	82.17	0	81.4	81.4	0	0.908
+Published T2T reference (GCA_036867785.1)	25.283981	20	1.371253	59.37	100	1	0	81.4	81.4	0	79.8	79.8	0	NA

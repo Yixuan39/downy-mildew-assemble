@@ -1,0 +1,7 @@
+metric	bp
+reference_bp	58578433
+query_bp	66563099
+quast_aligned_query_bp	61067648
+quast_unaligned_query_bp	5495451
+query_repeatmasker_bp	39572766
+quast_unaligned_repeat_bp	4955423

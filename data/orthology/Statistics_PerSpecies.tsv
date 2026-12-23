@@ -1,0 +1,100 @@
+	Bremia_lactucae_SF5	Peronospora_destructor_Pd_K2019	Peronospora_effusa_UA202013	Peronospora_effusa_UA202013_star	Phytophthora_agathidicida_3770	Phytophthora_capsici_BYA5	Phytophthora_infestans_1306	Phytophthora_plurivora_TJ71	Phytophthora_ramorum_Pr_102	Phytophthora_sojae_JS2	Plasmopara_halstedii_710	Pseudoperonospora_cubensis_MSU1	Pseudoperonospora_cubensis_SC1982	Pseudoperonospora_humuli_OR502AA	Pythium_oligandrum_P_O1
+Number of genes	8887	8631	9699	9918	16522	20984	26520	17286	17909	23515	10464	12626	17773	12950	15672
+Number of genes in orthogroups	8515	8251	9519	9638	15784	20248	25122	16654	17005	21941	10088	12450	14502	12716	14494
+Number of unassigned genes	372	380	180	280	738	736	1398	632	904	1574	376	176	3271	234	1178
+Percentage of genes in orthogroups	95.8	95.6	98.1	97.2	95.5	96.5	94.7	96.3	95.0	93.3	96.4	98.6	81.6	98.2	92.5
+Percentage of unassigned genes	4.2	4.4	1.9	2.8	4.5	3.5	5.3	3.7	5.0	6.7	3.6	1.4	18.4	1.8	7.5
+Number of orthogroups containing species	6969	7223	7892	7896	11585	12181	12273	11963	11845	12720	8442	9582	9979	9603	9888
+Percentage of orthogroups containing species	38.2	39.6	43.2	43.3	63.5	66.7	67.2	65.5	64.9	69.7	46.2	52.5	54.7	52.6	54.2
+Number of species-specific orthogroups	102	35	48	39	135	283	711	107	184	488	104	26	302	59	396
+Number of genes in species-specific orthogroups	384	113	379	302	481	1716	3560	361	686	2737	479	111	1563	413	2597
+Percentage of genes in species-specific orthogroups	4.3	1.3	3.9	3.0	2.9	8.2	13.4	2.1	3.8	11.6	4.6	0.9	8.8	3.2	16.6
+
+
+Number of genes per-species in orthogroup	Number of orthogroups	Number of orthogroups	Number of orthogroups	Number of orthogroups	Number of orthogroups	Number of orthogroups	Number of orthogroups	Number of orthogroups	Number of orthogroups	Number of orthogroups	Number of orthogroups	Number of orthogroups	Number of orthogroups	Number of orthogroups	Number of orthogroups
+'0	11284	11030	10361	10357	6668	6072	5980	6290	6408	5533	9811	8671	8274	8650	8365
+'1	6187	6632	7286	7191	9828	9761	7640	10177	9735	10068	7751	8305	8216	8268	8521
+'2	538	423	371	478	1025	1218	2695	946	1258	1315	430	856	1214	904	668
+'3	112	89	97	88	300	393	765	335	318	442	104	172	214	175	234
+'4	44	28	49	44	152	218	368	157	174	229	53	84	102	75	124
+'5	28	18	15	16	78	135	190	102	87	156	26	45	47	51	78
+'6	18	7	17	16	46	104	128	67	66	92	18	29	42	28	55
+'7	7	3	14	18	37	75	74	41	53	87	11	16	33	19	44
+'8	8	6	3	9	24	42	69	34	44	67	6	13	15	17	30
+'9	3	6	6	6	21	48	54	26	22	54	9	8	13	8	20
+'10	5	3	3	9	14	29	52	14	20	40	4	12	20	10	17
+11-15	12	6	19	8	42	78	125	39	41	84	19	21	24	21	54
+16-20	6	2	5	5	10	40	56	7	12	42	7	11	13	12	19
+21-50	1	0	6	5	8	34	50	18	15	36	4	9	20	15	21
+51-100	0	0	1	2	0	5	5	0	0	6	0	1	5	0	3
+101-150	0	0	0	1	0	1	2	0	0	1	0	0	0	0	0
+151-200	0	0	0	0	0	0	0	0	0	1	0	0	1	0	0
+201-500	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+501-1000	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+'1001+	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+
+Number of genes per-species in orthogroup	Percentage of orthogroups	Percentage of orthogroups	Percentage of orthogroups	Percentage of orthogroups	Percentage of orthogroups	Percentage of orthogroups	Percentage of orthogroups	Percentage of orthogroups	Percentage of orthogroups	Percentage of orthogroups	Percentage of orthogroups	Percentage of orthogroups	Percentage of orthogroups	Percentage of orthogroups	Percentage of orthogroups
+'0	61.8	60.4	56.8	56.7	36.5	33.3	32.8	34.5	35.1	30.3	53.8	47.5	45.3	47.4	45.8
+'1	33.9	36.3	39.9	39.4	53.8	53.5	41.9	55.8	53.3	55.2	42.5	45.5	45.0	45.3	46.7
+'2	2.9	2.3	2.0	2.6	5.6	6.7	14.8	5.2	6.9	7.2	2.4	4.7	6.7	5.0	3.7
+'3	0.6	0.5	0.5	0.5	1.6	2.2	4.2	1.8	1.7	2.4	0.6	0.9	1.2	1.0	1.3
+'4	0.2	0.2	0.3	0.2	0.8	1.2	2.0	0.9	1.0	1.3	0.3	0.5	0.6	0.4	0.7
+'5	0.2	0.1	0.1	0.1	0.4	0.7	1.0	0.6	0.5	0.9	0.1	0.2	0.3	0.3	0.4
+'6	0.1	0.0	0.1	0.1	0.3	0.6	0.7	0.4	0.4	0.5	0.1	0.2	0.2	0.2	0.3
+'7	0.0	0.0	0.1	0.1	0.2	0.4	0.4	0.2	0.3	0.5	0.1	0.1	0.2	0.1	0.2
+'8	0.0	0.0	0.0	0.0	0.1	0.2	0.4	0.2	0.2	0.4	0.0	0.1	0.1	0.1	0.2
+'9	0.0	0.0	0.0	0.0	0.1	0.3	0.3	0.1	0.1	0.3	0.0	0.0	0.1	0.0	0.1
+'10	0.0	0.0	0.0	0.0	0.1	0.2	0.3	0.1	0.1	0.2	0.0	0.1	0.1	0.1	0.1
+11-15	0.1	0.0	0.1	0.0	0.2	0.4	0.7	0.2	0.2	0.5	0.1	0.1	0.1	0.1	0.3
+16-20	0.0	0.0	0.0	0.0	0.1	0.2	0.3	0.0	0.1	0.2	0.0	0.1	0.1	0.1	0.1
+21-50	0.0	0.0	0.0	0.0	0.0	0.2	0.3	0.1	0.1	0.2	0.0	0.0	0.1	0.1	0.1
+51-100	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+101-150	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+151-200	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+201-500	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+501-1000	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+'1001+	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+
+Number of genes per-species in orthogroup	Number of genes	Number of genes	Number of genes	Number of genes	Number of genes	Number of genes	Number of genes	Number of genes	Number of genes	Number of genes	Number of genes	Number of genes	Number of genes	Number of genes	Number of genes
+'0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+'1	6187	6632	7286	7191	9828	9761	7640	10177	9735	10068	7751	8305	8216	8268	8521
+'2	1076	846	742	956	2050	2436	5390	1892	2516	2630	860	1712	2428	1808	1336
+'3	336	267	291	264	900	1179	2295	1005	954	1326	312	516	642	525	702
+'4	176	112	196	176	608	872	1472	628	696	916	212	336	408	300	496
+'5	140	90	75	80	390	675	950	510	435	780	130	225	235	255	390
+'6	108	42	102	96	276	624	768	402	396	552	108	174	252	168	330
+'7	49	21	98	126	259	525	518	287	371	609	77	112	231	133	308
+'8	64	48	24	72	192	336	552	272	352	536	48	104	120	136	240
+'9	27	54	54	54	189	432	486	234	198	486	81	72	117	72	180
+'10	50	30	30	90	140	290	520	140	200	400	40	120	200	100	170
+11-15	158	73	243	103	541	1021	1570	481	522	1064	236	257	297	267	677
+16-20	101	36	94	90	180	715	1002	119	216	739	126	203	237	216	328
+21-50	43	0	201	120	231	948	1372	507	414	1074	107	253	586	468	637
+51-100	0	0	83	119	0	304	370	0	0	450	0	61	362	0	179
+101-150	0	0	0	101	0	130	217	0	0	115	0	0	0	0	0
+151-200	0	0	0	0	0	0	0	0	0	196	0	0	171	0	0
+201-500	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+501-1000	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+'1001+	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+
+Number of genes per-species in orthogroup	Percentage of genes	Percentage of genes	Percentage of genes	Percentage of genes	Percentage of genes	Percentage of genes	Percentage of genes	Percentage of genes	Percentage of genes	Percentage of genes	Percentage of genes	Percentage of genes	Percentage of genes	Percentage of genes	Percentage of genes
+'0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+'1	69.6	76.8	75.1	72.5	59.5	46.5	28.8	58.9	54.4	42.8	74.1	65.8	46.2	63.8	54.4
+'2	12.1	9.8	7.7	9.6	12.4	11.6	20.3	10.9	14.0	11.2	8.2	13.6	13.7	14.0	8.5
+'3	3.8	3.1	3.0	2.7	5.4	5.6	8.7	5.8	5.3	5.6	3.0	4.1	3.6	4.1	4.5
+'4	2.0	1.3	2.0	1.8	3.7	4.2	5.6	3.6	3.9	3.9	2.0	2.7	2.3	2.3	3.2
+'5	1.6	1.0	0.8	0.8	2.4	3.2	3.6	3.0	2.4	3.3	1.2	1.8	1.3	2.0	2.5
+'6	1.2	0.5	1.1	1.0	1.7	3.0	2.9	2.3	2.2	2.3	1.0	1.4	1.4	1.3	2.1
+'7	0.6	0.2	1.0	1.3	1.6	2.5	2.0	1.7	2.1	2.6	0.7	0.9	1.3	1.0	2.0
+'8	0.7	0.6	0.2	0.7	1.2	1.6	2.1	1.6	2.0	2.3	0.5	0.8	0.7	1.1	1.5
+'9	0.3	0.6	0.6	0.5	1.1	2.1	1.8	1.4	1.1	2.1	0.8	0.6	0.7	0.6	1.1
+'10	0.6	0.3	0.3	0.9	0.8	1.4	2.0	0.8	1.1	1.7	0.4	1.0	1.1	0.8	1.1
+11-15	1.8	0.8	2.5	1.0	3.3	4.9	5.9	2.8	2.9	4.5	2.3	2.0	1.7	2.1	4.3
+16-20	1.1	0.4	1.0	0.9	1.1	3.4	3.8	0.7	1.2	3.1	1.2	1.6	1.3	1.7	2.1
+21-50	0.5	0.0	2.1	1.2	1.4	4.5	5.2	2.9	2.3	4.6	1.0	2.0	3.3	3.6	4.1
+51-100	0.0	0.0	0.9	1.2	0.0	1.4	1.4	0.0	0.0	1.9	0.0	0.5	2.0	0.0	1.1
+101-150	0.0	0.0	0.0	1.0	0.0	0.6	0.8	0.0	0.0	0.5	0.0	0.0	0.0	0.0	0.0
+151-200	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.8	0.0	0.0	1.0	0.0	0.0
+201-500	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+501-1000	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+'1001+	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
