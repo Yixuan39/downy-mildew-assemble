@@ -55,7 +55,6 @@ rsconnect/
 .idea/
 *.DS_Store
 *.out
-.gitattributes
 
 # large input files
 *.fastq
@@ -70,5 +69,29 @@ rsconnect/
 # for this new repo
 
 *log
+.positai
+*manuscript/*
+manuscript-backups/
+*sources/*
 
+# large regenerable intermediates (raw alignments / whole-genome copies used only
+# to produce the small result tables and figures that ARE tracked under data/)
+*.bam
+*.bam.bai
+data/tidk_telomeres/*/*.fa
 
+__pycache__/
+*.pyc
+data/benchmark_qc/fasta_inputs_all/
+
+# Local gene-model investigation
+/.gene-model-evidence/
+/.local-figures/
+
+# Figure exports: retain PDF and PNG
+/figures/**/*.svg
+/figures/**/*.tif
+/figures/**/*.tiff
+
+# Standalone journal submission supplementary bundle
+/supplementary_files/

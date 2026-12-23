@@ -1,0 +1,9 @@
+name: orthofinder
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - gffread=0.12.7
+  - emboss=6.6.0
+  - orthofinder=2.5.5

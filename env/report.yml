@@ -1,0 +1,32 @@
+name: downy-report
+# R Markdown reports, GENESPACE, pavian, and gggenomes. Post-create R packages:
+#   Rscript -e 'install.packages("gggenomes", repos = "https://cloud.r-project.org"); remotes::install_github(c("fbreitwieser/pavian", "jtlovell/GENESPACE@7561036be821e333c1dfb52461ccec7222e95582"), upgrade = "never")'
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - r-base=4.4
+  - r-tidyverse
+  - r-rmarkdown
+  - r-knitr
+  - r-here
+  - r-gt
+  - r-writexl
+  - r-ggh4x
+  - r-ggnewscale
+  - r-ggrepel
+  - r-patchwork
+  - r-data.table=1.16.4  # >=1.17 errors on empty fread(cmd=) output, which GENESPACE's MCScanX parser relies on
+  - r-scales
+  - r-ragg
+  - r-ggrastr
+  - r-ape
+  - r-dbscan
+  - r-r.utils
+  - r-igraph
+  - r-remotes
+  - bioconductor-ggtree
+  - bioconductor-rtracklayer
+  - bioconductor-biostrings
+  - mcscanx=1.0.0
+  - pandoc
