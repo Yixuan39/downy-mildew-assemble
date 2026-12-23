@@ -27,7 +27,7 @@ nextflow run "$PROJECT_DATA/software/targetasm/main.nf" \
     -w "$outdir/work" \
     --input "$outdir/samplesheet.csv" \
     --outdir "$outdir" \
-    --gx_db "$DB_ROOT/fcs-gx/all" \
+    --gx_db "$DB_ROOT/fcs-gx" \
     --tax_id 4762 \
     --rasusa_seed 2025 \
     --hifiasm_option '-l 2' \
