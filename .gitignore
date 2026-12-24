@@ -95,3 +95,4 @@ data/benchmark_qc/fasta_inputs_all/
 
 # Standalone journal submission supplementary bundle
 /supplementary_files/
+/.licenses/
