@@ -22,6 +22,6 @@ Code, derived data, and figures for *Not Simply Contaminated: Metagenome-Guided 
 - [env/](env/): Conda/Mamba tool environment specifications
 - [ncbi-response/](ncbi-response/README.md): NCBI submission contamination and genome-size review
 
-Cluster inputs and full intermediate outputs use `$PROJECT_DATA` (default `/share/callahanlabbio/$USER/downy` on NC State Hazel); manuscript tables and figures are archived under `data/` and `figures/`. Sequence accessions and Zenodo archive DOIs are listed in the manuscript.
+Cluster inputs and full intermediate outputs use `$PROJECT_DATA`; manuscript tables and figures are archived under `data/` and `figures/`. Sequence accessions and Zenodo archive DOIs are listed in the manuscript.
 
 Photographs in `figures/Figure_1.*` are courtesy of Matthew Bertone (NC State University Plant Disease and Insect Clinic).
