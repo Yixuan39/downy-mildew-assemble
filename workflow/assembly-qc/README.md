@@ -8,4 +8,4 @@
 - `qc-busco-compleasm.sh`: Helixer proteomes → `BUSCO` and `compleasm` tables in `data/qc_final_assemblies/`.
 - `compare-ua202013.sh`: `UA202013*` vs published T2T `UA202013` (`QUAST -r`, `SeqKit`, `BEDTools`) → `data/ua202013_comparison/`.
 - `mt-linkage-plot.R` and `verify-mitogenome-trnas.sh`: 14 mitogenomes → `figures/Figure_6.{pdf,png}` and `SeqKit` / `tRNAscan-SE` tables in `data/mt_linkage/`.
-- `export-additional-files.R`: exports *Genome Biology* `Additional_file_{1..4}` into `supplementary_files/`.
+- `export-additional-files.R`: exports `Figure_S1.pdf` and `Table_S{1..3}.xlsx` into `supplementary_files/`.
