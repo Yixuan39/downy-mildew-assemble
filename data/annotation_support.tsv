@@ -7908,7 +7908,7 @@ Peff-26_012_000089.1	Peronospora_effusa_UA202013_star	Peff-26_012_000089	eggnog	
 Peff-26_012_000090.1	Peronospora_effusa_UA202013_star	Peff-26_012_000090	eggnog	CAP_GLY	NA	FALSE
 Peff-26_012_000149.1	Peronospora_effusa_UA202013_star	Peff-26_012_000149	eggnog	NADH-ubiquinone reductase complex 1 MLRQ subunit	NA	FALSE
 Peff-26_012_000091.1	Peronospora_effusa_UA202013_star	Peff-26_012_000091	eggnog	NADH-ubiquinone reductase complex 1 MLRQ subunit	NA	FALSE
-Peff-26_012_000148.1	Peronospora_effusa_UA202013_star	Peff-26_012_000148	interproscan	c(""RXLR phytopathogen effector protein"", "" Avirulence activity"") (PF16810)	NA	FALSE
+Peff-26_012_000148.1	Peronospora_effusa_UA202013_star	Peff-26_012_000148	interproscan	RXLR phytopathogen effector protein"","" Avirulence activity"" (PF16810)	NA	FALSE
 Peff-26_012_000147.1	Peronospora_effusa_UA202013_star	Peff-26_012_000147	blastp	Homology to Peronospora effusa predicted protein RMX68466.1	NA	FALSE
 Peff-26_012_000146.1	Peronospora_effusa_UA202013_star	Peff-26_012_000146	blastp	Homology to Peronospora effusa predicted protein RMX68465.1	NA	FALSE
 Peff-26_012_000145.1	Peronospora_effusa_UA202013_star	Peff-26_012_000145	eggnog	Haloacid dehalogenase-like hydrolase	NA	FALSE
@@ -13674,7 +13674,7 @@ Pcub-MSU1_004_000610.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_004_000610	eggn
 Pcub-MSU1_004_000611.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_004_000611	eggnog	negative regulation of TOR signaling	6.472406	TRUE
 Pcub-MSU1_004_000612.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_004_000612	blastp	Homology to Phytophthora fragariae predicted protein KAE8891172.1	1365.64084	TRUE
 Pcub-MSU1_004_000613.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_004_000613	eggnog	Protein present in Fab1, YOTB, Vac1, and EEA1	44.729353	TRUE
-Pcub-MSU1_004_000614.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_004_000614	interproscan	c(""TB2/DP1"", "" HVA22 family"") (PF03134)	18.109657	TRUE
+Pcub-MSU1_004_000614.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_004_000614	interproscan	TB2/DP1"","" HVA22 family"" (PF03134)	18.109657	TRUE
 Pcub-MSU1_004_000658.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_004_000658	eggnog	AAA domain (Cdc48 subfamily)	215.505871	TRUE
 Pcub-MSU1_004_000657.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_004_000657	eggnog	Tetraspanin family	0	FALSE
 Pcub-MSU1_004_000615.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_004_000615	blastp	Homology to Phytophthora cactorum predicted protein KAG3196597.1	0.880088	FALSE
@@ -17088,8 +17088,8 @@ Pcub-MSU1_010_000327.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_010_000327	eggn
 Pcub-MSU1_010_000326.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_010_000326	eggnog	FYVE zinc finger	1.500772	FALSE
 Pcub-MSU1_010_000010.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_010_000010	eggnog	CAP_GLY	13.069176	TRUE
 Pcub-MSU1_010_000325.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_010_000325	eggnog	NADH-ubiquinone reductase complex 1 MLRQ subunit	2.078867	TRUE
-Pcub-MSU1_010_000324.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_010_000324	interproscan	c(""RXLR phytopathogen effector protein"", "" Avirulence activity"") (PF16810)	20.717274	TRUE
-Pcub-MSU1_010_000011.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_010_000011	interproscan	c(""RXLR phytopathogen effector protein"", "" Avirulence activity"") (PF16810)	15.747594	TRUE
+Pcub-MSU1_010_000324.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_010_000324	interproscan	RXLR phytopathogen effector protein"","" Avirulence activity"" (PF16810)	20.717274	TRUE
+Pcub-MSU1_010_000011.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_010_000011	interproscan	RXLR phytopathogen effector protein"","" Avirulence activity"" (PF16810)	15.747594	TRUE
 Pcub-MSU1_010_000012.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_010_000012	eggnog	NADH-ubiquinone reductase complex 1 MLRQ subunit	0	FALSE
 Pcub-MSU1_010_000323.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_010_000323	eggnog	CAP_GLY	5.29003	TRUE
 Pcub-MSU1_010_000322.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_010_000322	eggnog	NADH-ubiquinone reductase complex 1 MLRQ subunit	2.951897	TRUE
@@ -18116,9 +18116,9 @@ Pcub-MSU1_012_000466.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_012_000466	blas
 Pcub-MSU1_012_000465.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_012_000465	eggnog	Protein tyrosine kinase	16.655098	TRUE
 Pcub-MSU1_012_000069.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_012_000069	eggnog	Autophagy protein Apg6	45.194764	TRUE
 Pcub-MSU1_012_000464.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_012_000464	eggnog	domain-containing protein	48.67006	TRUE
-Pcub-MSU1_012_000463.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_012_000463	interproscan	c(""RXLR phytopathogen effector protein"", "" Avirulence activity"") (PF16810)	14.298527	TRUE
+Pcub-MSU1_012_000463.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_012_000463	interproscan	RXLR phytopathogen effector protein"","" Avirulence activity"" (PF16810)	14.298527	TRUE
 Pcub-MSU1_012_000462.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_012_000462	unannotated	Hypothetical protein of unknown function	439.384414	TRUE
-Pcub-MSU1_012_000070.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_012_000070	interproscan	c(""RXLR phytopathogen effector protein"", "" Avirulence activity"") (PF16810)	360.437173	TRUE
+Pcub-MSU1_012_000070.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_012_000070	interproscan	RXLR phytopathogen effector protein"","" Avirulence activity"" (PF16810)	360.437173	TRUE
 Pcub-MSU1_012_000071.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_012_000071	unannotated	Hypothetical protein of unknown function	24.435622	TRUE
 Pcub-MSU1_012_000072.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_012_000072	eggnog	Pyridoxal-phosphate dependent enzyme	48.291305	TRUE
 Pcub-MSU1_012_000461.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_012_000461	interproscan	PTHR31142 domain-containing protein	74.75795	TRUE
@@ -21042,7 +21042,7 @@ Pcub-MSU1_018_000168.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_018_000168	inte
 Pcub-MSU1_018_000242.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_018_000242	unannotated	Hypothetical protein of unknown function	14.579879	TRUE
 Pcub-MSU1_018_000241.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_018_000241	eggnog	LEM3 (ligand-effect modulator 3) family / CDC50 family	2.633227	TRUE
 Pcub-MSU1_018_000240.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_018_000240	eggnog	Hypoxia induced protein conserved region	59.446451	TRUE
-Pcub-MSU1_018_000239.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_018_000239	interproscan	c(""Pol polyprotein"", "" beta-barrel domain"") (PF22936)	0.388168	FALSE
+Pcub-MSU1_018_000239.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_018_000239	interproscan	Pol polyprotein"","" beta-barrel domain"" (PF22936)	0.388168	FALSE
 Pcub-MSU1_018_000169.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_018_000169	interproscan	PTHR30509 domain-containing protein	2.348365	TRUE
 Pcub-MSU1_018_000238.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_018_000238	unannotated	Hypothetical protein of unknown function	21.905044	TRUE
 Pcub-MSU1_018_000237.1	Pseudoperonospora_cubensis_MSU1	Pcub-MSU1_018_000237	eggnog	RxLR effector	8.315851	TRUE
@@ -22650,7 +22650,7 @@ Phum-OR502AA_001_000046.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_001_0000
 Phum-OR502AA_001_000872.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_001_000872	blastp	Homology to Phytophthora nicotianae predicted protein XP_008911344.1	22.022263	TRUE
 Phum-OR502AA_001_000047.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_001_000047	eggnog	Diacylglycerol acyltransferase	40.145098	TRUE
 Phum-OR502AA_001_000871.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_001_000871	eggnog	domain-containing protein	16.471667	TRUE
-Phum-OR502AA_001_000870.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_001_000870	interproscan	c(""Pol polyprotein"", "" beta-barrel domain"") (PF22936)	1.252976	FALSE
+Phum-OR502AA_001_000870.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_001_000870	interproscan	Pol polyprotein"","" beta-barrel domain"" (PF22936)	1.252976	FALSE
 Phum-OR502AA_001_000869.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_001_000869	unannotated	Hypothetical protein of unknown function	1.168541	FALSE
 Phum-OR502AA_001_000868.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_001_000868	eggnog	RNA recognition motif 2	14.299831	TRUE
 Phum-OR502AA_001_000048.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_001_000048	eggnog	domain-containing protein	1.64854	FALSE
@@ -25084,7 +25084,7 @@ Phum-OR502AA_003_000410.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_003_0004
 Phum-OR502AA_003_000411.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_003_000411	eggnog	negative regulation of TOR signaling	8.618582	TRUE
 Phum-OR502AA_003_000412.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_003_000412	blastp	Homology to Phytophthora fragariae predicted protein KAE8891172.1	737.267174	TRUE
 Phum-OR502AA_003_000413.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_003_000413	eggnog	Protein present in Fab1, YOTB, Vac1, and EEA1	15.374579	TRUE
-Phum-OR502AA_003_000414.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_003_000414	interproscan	c(""TB2/DP1"", "" HVA22 family"") (PF03134)	20.694702	TRUE
+Phum-OR502AA_003_000414.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_003_000414	interproscan	TB2/DP1"","" HVA22 family"" (PF03134)	20.694702	TRUE
 Phum-OR502AA_003_000461.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_003_000461	eggnog	AAA domain (Cdc48 subfamily)	345.617246	TRUE
 Phum-OR502AA_003_000460.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_003_000460	eggnog	Tetraspanin family	1.404809	FALSE
 Phum-OR502AA_003_000415.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_003_000415	blastp	Homology to Phytophthora cactorum predicted protein KAG3196597.1	2.874721	TRUE
@@ -27827,7 +27827,7 @@ Phum-OR502AA_008_000448.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_008_0004
 Phum-OR502AA_008_000253.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_008_000253	blastp	Homology to Peronospora belbahrii predicted protein CAH0515815.1	12.661541	TRUE
 Phum-OR502AA_008_000254.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_008_000254	eggnog	Leucine rich repeat	42.221122	TRUE
 Phum-OR502AA_008_000447.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_008_000447	eggnog	response to arachidonic acid	17.555007	TRUE
-Phum-OR502AA_008_000255.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_008_000255	interproscan	c(""Pol polyprotein"", "" beta-barrel domain"") (PF22936)	2.32206	TRUE
+Phum-OR502AA_008_000255.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_008_000255	interproscan	Pol polyprotein"","" beta-barrel domain"" (PF22936)	2.32206	TRUE
 Phum-OR502AA_008_000256.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_008_000256	blastp	Homology to Phytophthora capsici predicted protein KAG1701635.1	103.329797	TRUE
 Phum-OR502AA_008_000446.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_008_000446	eggnog	Bifunctional DNA N-glycosylase with associated apurinic apyrimidinic (AP) lyase function that catalyzes the first step in base excision repair (BER), the primary repair pathway for the repair of oxidative DNA damage	3.737047	TRUE
 Phum-OR502AA_008_000445.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_008_000445	eggnog	Dcp1-like decapping family	75.749577	TRUE
@@ -28046,10 +28046,10 @@ Phum-OR502AA_009_000016.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_009_0000
 Phum-OR502AA_009_000017.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_009_000017	eggnog	arachidonic acid secretion	98.813036	TRUE
 Phum-OR502AA_009_000500.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_009_000500	eggnog	FYVE zinc finger	7.115459	TRUE
 Phum-OR502AA_009_000018.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_009_000018	eggnog	CAP_GLY	31.45785	TRUE
-Phum-OR502AA_009_000499.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_009_000499	interproscan	c(""RXLR phytopathogen effector protein"", "" Avirulence activity"") (PF16810)	2.430094	TRUE
-Phum-OR502AA_009_000019.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_009_000019	interproscan	c(""RXLR phytopathogen effector protein"", "" Avirulence activity"") (PF16810)	5.597665	TRUE
+Phum-OR502AA_009_000499.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_009_000499	interproscan	RXLR phytopathogen effector protein"","" Avirulence activity"" (PF16810)	2.430094	TRUE
+Phum-OR502AA_009_000019.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_009_000019	interproscan	RXLR phytopathogen effector protein"","" Avirulence activity"" (PF16810)	5.597665	TRUE
 Phum-OR502AA_009_000498.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_009_000498	eggnog	CAP_GLY	35.07382	TRUE
-Phum-OR502AA_009_000020.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_009_000020	interproscan	c(""RXLR phytopathogen effector protein"", "" Avirulence activity"") (PF16810)	6.272794	TRUE
+Phum-OR502AA_009_000020.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_009_000020	interproscan	RXLR phytopathogen effector protein"","" Avirulence activity"" (PF16810)	6.272794	TRUE
 Phum-OR502AA_009_000497.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_009_000497	blastp	Homology to Phytophthora aleatoria predicted protein KAG6944929.1	27.970036	TRUE
 Phum-OR502AA_009_000496.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_009_000496	eggnog	PPR repeat	17.386861	TRUE
 Phum-OR502AA_009_000495.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_009_000495	unannotated	Hypothetical protein of unknown function	5.024656	TRUE
@@ -29267,7 +29267,7 @@ Phum-OR502AA_011_000307.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_011_0003
 Phum-OR502AA_011_000306.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_011_000306	interproscan	PTHR31585 domain-containing protein	3.603551	TRUE
 Phum-OR502AA_011_000145.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_011_000145	eggnog	TFIIE alpha subunit	27.93653	TRUE
 Phum-OR502AA_011_000305.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_011_000305	blastp	Homology to Peronospora belbahrii predicted protein CAH0474196.1	24.629407	TRUE
-Phum-OR502AA_011_000146.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_011_000146	interproscan	c(""RXLR phytopathogen effector protein"", "" Avirulence activity"") (PF16810)	23.425389	TRUE
+Phum-OR502AA_011_000146.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_011_000146	interproscan	RXLR phytopathogen effector protein"","" Avirulence activity"" (PF16810)	23.425389	TRUE
 Phum-OR502AA_011_000147.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_011_000147	eggnog	zinc finger	17.716208	TRUE
 Phum-OR502AA_011_000304.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_011_000304	eggnog	Armadillo/beta-catenin-like repeats	4.952197	TRUE
 Phum-OR502AA_011_000148.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_011_000148	blastp	Homology to Phytophthora idaei predicted protein KAG3093777.1	16.468038	TRUE
@@ -30315,9 +30315,9 @@ Phum-OR502AA_013_000182.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_013_0001
 Phum-OR502AA_013_000342.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_013_000342	eggnog	Adaptor complexes medium subunit family	62.655993	TRUE
 Phum-OR502AA_013_000183.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_013_000183	interproscan	PTHR31142 domain-containing protein	54.6248	TRUE
 Phum-OR502AA_013_000341.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_013_000341	eggnog	Pyridoxal-phosphate dependent enzyme	111.931964	TRUE
-Phum-OR502AA_013_000340.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_013_000340	interproscan	c(""RXLR phytopathogen effector protein"", "" Avirulence activity"") (PF16810)	1415.694495	TRUE
+Phum-OR502AA_013_000340.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_013_000340	interproscan	RXLR phytopathogen effector protein"","" Avirulence activity"" (PF16810)	1415.694495	TRUE
 Phum-OR502AA_013_000184.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_013_000184	unannotated	Hypothetical protein of unknown function	2209.170924	TRUE
-Phum-OR502AA_013_000185.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_013_000185	interproscan	c(""RXLR phytopathogen effector protein"", "" Avirulence activity"") (PF16810)	13.747503	TRUE
+Phum-OR502AA_013_000185.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_013_000185	interproscan	RXLR phytopathogen effector protein"","" Avirulence activity"" (PF16810)	13.747503	TRUE
 Phum-OR502AA_013_000186.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_013_000186	eggnog	domain-containing protein	10.605893	TRUE
 Phum-OR502AA_013_000339.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_013_000339	eggnog	Autophagy protein Apg6	40.86314	TRUE
 Phum-OR502AA_013_000187.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_013_000187	eggnog	Protein tyrosine kinase	21.543083	TRUE
@@ -30512,16 +30512,16 @@ Phum-OR502AA_014_000016.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_014_0000
 Phum-OR502AA_014_000017.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_014_000017	blastp	Homology to Phytophthora rubi predicted protein KAE8987517.1	0	FALSE
 Phum-OR502AA_014_000018.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_014_000018	unannotated	Hypothetical protein of unknown function	0	FALSE
 Phum-OR502AA_014_000019.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_014_000019	unannotated	Hypothetical protein of unknown function	0.629617	FALSE
-Phum-OR502AA_014_000020.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_014_000020	interproscan	c(""RXLR phytopathogen effector protein"", "" Avirulence activity"") (PF16810)	0.51617	FALSE
+Phum-OR502AA_014_000020.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_014_000020	interproscan	RXLR phytopathogen effector protein"","" Avirulence activity"" (PF16810)	0.51617	FALSE
 Phum-OR502AA_014_000021.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_014_000021	unannotated	Hypothetical protein of unknown function	0	FALSE
 Phum-OR502AA_014_000022.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_014_000022	unannotated	Hypothetical protein of unknown function	0	FALSE
 Phum-OR502AA_014_000023.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_014_000023	blastp	Homology to Phytophthora rubi predicted protein KAE8987517.1	1.803132	FALSE
 Phum-OR502AA_014_000024.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_014_000024	unannotated	Hypothetical protein of unknown function	0	FALSE
 Phum-OR502AA_014_000025.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_014_000025	unannotated	Hypothetical protein of unknown function	0	FALSE
-Phum-OR502AA_014_000026.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_014_000026	interproscan	c(""RXLR phytopathogen effector protein"", "" Avirulence activity"") (PF16810)	0	FALSE
+Phum-OR502AA_014_000026.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_014_000026	interproscan	RXLR phytopathogen effector protein"","" Avirulence activity"" (PF16810)	0	FALSE
 Phum-OR502AA_014_000027.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_014_000027	unannotated	Hypothetical protein of unknown function	0	FALSE
 Phum-OR502AA_014_000028.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_014_000028	unannotated	Hypothetical protein of unknown function	0	FALSE
-Phum-OR502AA_014_000029.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_014_000029	interproscan	c(""RXLR phytopathogen effector protein"", "" Avirulence activity"") (PF16810)	0	FALSE
+Phum-OR502AA_014_000029.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_014_000029	interproscan	RXLR phytopathogen effector protein"","" Avirulence activity"" (PF16810)	0	FALSE
 Phum-OR502AA_014_000030.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_014_000030	unannotated	Hypothetical protein of unknown function	0	FALSE
 Phum-OR502AA_014_000031.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_014_000031	unannotated	Hypothetical protein of unknown function	0	FALSE
 Phum-OR502AA_014_000335.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_014_000335	eggnog	domain-containing protein	0	FALSE
@@ -31245,7 +31245,7 @@ Phum-OR502AA_015_000231.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_015_0002
 Phum-OR502AA_015_000191.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_015_000191	eggnog	X-Pro dipeptidyl-peptidase (S15 family)	38.302851	TRUE
 Phum-OR502AA_015_000192.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_015_000192	unannotated	Hypothetical protein of unknown function	26.904546	TRUE
 Phum-OR502AA_015_000193.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_015_000193	blastp	Homology to Phytophthora megakarya predicted protein OWZ13356.1	7.753283	TRUE
-Phum-OR502AA_015_000230.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_015_000230	interproscan	c(""Pol polyprotein"", "" beta-barrel domain"") (PF22936)	1.391099	FALSE
+Phum-OR502AA_015_000230.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_015_000230	interproscan	Pol polyprotein"","" beta-barrel domain"" (PF22936)	1.391099	FALSE
 Phum-OR502AA_015_000229.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_015_000229	unannotated	Hypothetical protein of unknown function	0	FALSE
 Phum-OR502AA_015_000228.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_015_000228	blastp	Homology to Phytophthora megakarya predicted protein OWZ13356.1	39.210703	TRUE
 Phum-OR502AA_015_000194.1	Pseudoperonospora_humuli_OR502AA	Phum-OR502AA_015_000194	blastp	Homology to Phytophthora ramorum predicted protein KAH7472518.1	6.495072	TRUE
@@ -40730,7 +40730,7 @@ Pcub-SC1982_008_000322.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_008_00032
 Pcub-SC1982_008_000247.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_008_000247	eggnog	X-Pro dipeptidyl-peptidase (S15 family)	47.402322	TRUE
 Pcub-SC1982_008_000248.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_008_000248	unannotated	Hypothetical protein of unknown function	18.476984	TRUE
 Pcub-SC1982_008_000249.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_008_000249	blastp	Homology to Phytophthora megakarya predicted protein OWZ13356.1	8.889081	TRUE
-Pcub-SC1982_008_000321.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_008_000321	interproscan	c(""Pol polyprotein"", "" beta-barrel domain"") (PF22936)	0	FALSE
+Pcub-SC1982_008_000321.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_008_000321	interproscan	Pol polyprotein"","" beta-barrel domain"" (PF22936)	0	FALSE
 Pcub-SC1982_008_000320.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_008_000320	unannotated	Hypothetical protein of unknown function	0	FALSE
 Pcub-SC1982_008_000319.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_008_000319	blastp	Homology to Phytophthora megakarya predicted protein OWZ13356.1	27.514556	TRUE
 Pcub-SC1982_008_000250.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_008_000250	blastp	Homology to Phytophthora pseudosyringae predicted protein KAG7383441.1	5.677919	TRUE
@@ -42062,7 +42062,7 @@ Pcub-SC1982_011_000101.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_011_00010
 Pcub-SC1982_011_000072.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_011_000072	eggnog	RNA recognition motif 2	2.308537	TRUE
 Pcub-SC1982_011_000100.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_011_000100	eggnog	domain-containing protein	2.667064	TRUE
 Pcub-SC1982_011_000073.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_011_000073	eggnog	RNA recognition motif 2	1.014983	FALSE
-Pcub-SC1982_011_000074.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_011_000074	interproscan	c(""Pol polyprotein"", "" beta-barrel domain"") (PF22936)	0	FALSE
+Pcub-SC1982_011_000074.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_011_000074	interproscan	Pol polyprotein"","" beta-barrel domain"" (PF22936)	0	FALSE
 Pcub-SC1982_011_000075.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_011_000075	eggnog	domain-containing protein	26.613529	TRUE
 Pcub-SC1982_011_000099.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_011_000099	eggnog	Diacylglycerol acyltransferase	26.484363	TRUE
 Pcub-SC1982_011_000076.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_011_000076	blastp	Homology to Phytophthora nicotianae predicted protein XP_008911344.1	37.161518	TRUE
@@ -44885,10 +44885,10 @@ Pcub-SC1982_018_000044.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_018_00004
 Pcub-SC1982_018_000211.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_018_000211	eggnog	Pyridoxal-phosphate dependent enzyme	82.369893	TRUE
 Pcub-SC1982_018_000210.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_018_000210	unannotated	Hypothetical protein of unknown function	0	FALSE
 Pcub-SC1982_018_000209.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_018_000209	unannotated	Hypothetical protein of unknown function	0	FALSE
-Pcub-SC1982_018_000208.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_018_000208	interproscan	c(""RXLR phytopathogen effector protein"", "" Avirulence activity"") (PF16810)	1257.001897	TRUE
+Pcub-SC1982_018_000208.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_018_000208	interproscan	RXLR phytopathogen effector protein"","" Avirulence activity"" (PF16810)	1257.001897	TRUE
 Pcub-SC1982_018_000045.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_018_000045	unannotated	Hypothetical protein of unknown function	1037.446557	TRUE
 Pcub-SC1982_018_000046.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_018_000046	unannotated	Hypothetical protein of unknown function	19.330354	TRUE
-Pcub-SC1982_018_000047.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_018_000047	interproscan	c(""RXLR phytopathogen effector protein"", "" Avirulence activity"") (PF16810)	16.558072	TRUE
+Pcub-SC1982_018_000047.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_018_000047	interproscan	RXLR phytopathogen effector protein"","" Avirulence activity"" (PF16810)	16.558072	TRUE
 Pcub-SC1982_018_000048.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_018_000048	eggnog	domain-containing protein	22.079836	TRUE
 Pcub-SC1982_018_000207.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_018_000207	eggnog	Autophagy protein Apg6	57.465801	TRUE
 Pcub-SC1982_018_000049.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_018_000049	eggnog	Protein tyrosine kinase	27.489085	TRUE
@@ -45295,8 +45295,8 @@ Pcub-SC1982_021_000259.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_021_00025
 Pcub-SC1982_021_000258.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_021_000258	eggnog	FYVE zinc finger	7.018105	TRUE
 Pcub-SC1982_021_000008.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_021_000008	eggnog	CAP_GLY	22.40419	TRUE
 Pcub-SC1982_021_000257.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_021_000257	eggnog	NADH-ubiquinone reductase complex 1 MLRQ subunit	0	FALSE
-Pcub-SC1982_021_000256.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_021_000256	interproscan	c(""RXLR phytopathogen effector protein"", "" Avirulence activity"") (PF16810)	4.780798	TRUE
-Pcub-SC1982_021_000009.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_021_000009	interproscan	c(""RXLR phytopathogen effector protein"", "" Avirulence activity"") (PF16810)	33.428465	TRUE
+Pcub-SC1982_021_000256.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_021_000256	interproscan	RXLR phytopathogen effector protein"","" Avirulence activity"" (PF16810)	4.780798	TRUE
+Pcub-SC1982_021_000009.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_021_000009	interproscan	RXLR phytopathogen effector protein"","" Avirulence activity"" (PF16810)	33.428465	TRUE
 Pcub-SC1982_021_000010.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_021_000010	eggnog	NADH-ubiquinone reductase complex 1 MLRQ subunit	2.915704	TRUE
 Pcub-SC1982_021_000255.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_021_000255	eggnog	CAP_GLY	52.394188	TRUE
 Pcub-SC1982_021_000254.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_021_000254	eggnog	NADH-ubiquinone reductase complex 1 MLRQ subunit	0	FALSE
@@ -45424,7 +45424,7 @@ Pcub-SC1982_021_000185.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_021_00018
 Pcub-SC1982_021_000184.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_021_000184	eggnog	Beta-eliminating lyase	168.150982	TRUE
 Pcub-SC1982_021_000183.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_021_000183	eggnog	Alpha/beta hydrolase of unknown function (DUF915)	13.136336	TRUE
 Pcub-SC1982_021_000182.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_021_000182	eggnog	Domain present in phytochromes and cGMP-specific phosphodiesterases	42.52441	TRUE
-Pcub-SC1982_021_000181.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_021_000181	interproscan	c(""Pol polyprotein"", "" beta-barrel domain"") (PF22936)	0	FALSE
+Pcub-SC1982_021_000181.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_021_000181	interproscan	Pol polyprotein"","" beta-barrel domain"" (PF22936)	0	FALSE
 Pcub-SC1982_021_000063.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_021_000063	eggnog	Alpha/beta hydrolase of unknown function (DUF915)	9.017199	TRUE
 Pcub-SC1982_021_000064.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_021_000064	unannotated	Hypothetical protein of unknown function	16.747406	TRUE
 Pcub-SC1982_021_000065.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_021_000065	eggnog	Alpha/beta hydrolase of unknown function (DUF915)	12.200538	TRUE
@@ -46223,7 +46223,7 @@ Pcub-SC1982_023_000160.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_023_00016
 Pcub-SC1982_023_000199.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_023_000199	unannotated	Hypothetical protein of unknown function	45.099179	TRUE
 Pcub-SC1982_023_000198.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_023_000198	eggnog	LEM3 (ligand-effect modulator 3) family / CDC50 family	1.979227	FALSE
 Pcub-SC1982_023_000197.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_023_000197	eggnog	Hypoxia induced protein conserved region	67.60471	TRUE
-Pcub-SC1982_023_000196.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_023_000196	interproscan	c(""Pol polyprotein"", "" beta-barrel domain"") (PF22936)	0.538117	FALSE
+Pcub-SC1982_023_000196.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_023_000196	interproscan	Pol polyprotein"","" beta-barrel domain"" (PF22936)	0.538117	FALSE
 Pcub-SC1982_023_000161.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_023_000161	interproscan	PTHR30509 domain-containing protein	4.090223	TRUE
 Pcub-SC1982_023_000162.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_023_000162	eggnog	domain-containing protein	27.278535	TRUE
 Pcub-SC1982_023_000163.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_023_000163	eggnog	Protein phosphatase 2A regulatory B subunit (B56 family)	86.291086	TRUE
@@ -49081,7 +49081,7 @@ Pcub-SC1982_092_000013.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_092_00001
 Pcub-SC1982_092_000012.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_092_000012	interproscan	G3DSA:3.90.950.10 domain-containing protein	0	FALSE
 Pcub-SC1982_092_000011.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_092_000011	interproscan	Phosphate transporter family (PF01384)	0	FALSE
 Pcub-SC1982_093_000030.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_093_000030	blastp	Homology to Rhizobium sp. MHM7A predicted protein WP_138392062.1	0	FALSE
-Pcub-SC1982_093_000001.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_093_000001	interproscan	c(""Type IV secretory system"", "" conjugal DNA-protein transfer"") (PF16932)	0	FALSE
+Pcub-SC1982_093_000001.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_093_000001	interproscan	Type IV secretory system"","" conjugal DNA-protein transfer"" (PF16932)	0	FALSE
 Pcub-SC1982_093_000002.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_093_000002	interproscan	ASKHA_NBD_ParM_R1-like (cd24022)	0	FALSE
 Pcub-SC1982_093_000003.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_093_000003	blastp	Homology to Rhizobium sp. MHM7A predicted protein WP_138392056.1	0	FALSE
 Pcub-SC1982_093_000004.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_093_000004	blastp	Homology to Rhizobium sp. MHM7A predicted protein WP_138392055.1	0	FALSE
@@ -49279,7 +49279,7 @@ Pcub-SC1982_100_000044.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_100_00004
 Pcub-SC1982_100_000043.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_100_000043	unannotated	Hypothetical protein of unknown function	0	FALSE
 Pcub-SC1982_100_000042.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_100_000042	blastp	Homology to Rhizobium leguminosarum predicted protein WSH77160.1	0	FALSE
 Pcub-SC1982_100_000041.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_100_000041	interproscan	Cobalamin biosynthesis protein CobT VWA domain (PF11775)	0	FALSE
-Pcub-SC1982_100_000007.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_100_000007	interproscan	c(""GmrSD restriction endonuclease"", "" N-terminal domain"") (PF03235)	0	FALSE
+Pcub-SC1982_100_000007.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_100_000007	interproscan	GmrSD restriction endonuclease"","" N-terminal domain"" (PF03235)	0	FALSE
 Pcub-SC1982_100_000008.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_100_000008	blastp	Homology to Rhizobium sp. MHM7A predicted protein WP_138391935.1	0	FALSE
 Pcub-SC1982_100_000009.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_100_000009	blastp	Homology to Rhizobium sp. BK176 predicted protein WP_259184433.1	0	FALSE
 Pcub-SC1982_100_000040.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_100_000040	blastp	Homology to Rhizobium sp. MHM7A predicted protein WP_138391936.1	0	FALSE
@@ -49310,7 +49310,7 @@ Pcub-SC1982_100_000022.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_100_00002
 Pcub-SC1982_100_000023.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_100_000023	blastp	Homology to Rhizobium sp. MHM7A predicted protein WP_138391966.1	0	FALSE
 Pcub-SC1982_100_000024.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_100_000024	interproscan	G3DSA:1.10.3210.10 domain-containing protein	0	FALSE
 Pcub-SC1982_100_000025.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_100_000025	blastp	Homology to Rhizobium sp. MHM7A predicted protein WP_138391969.1	0	FALSE
-Pcub-SC1982_100_000026.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_100_000026	interproscan	c(""GmrSD restriction endonuclease"", "" N-terminal domain"") (PF03235)	0	FALSE
+Pcub-SC1982_100_000026.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_100_000026	interproscan	GmrSD restriction endonuclease"","" N-terminal domain"" (PF03235)	0	FALSE
 Pcub-SC1982_100_000027.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_100_000027	blastp	Homology to Rhizobium sp. MHM7A predicted protein WP_138391973.1	0	FALSE
 Pcub-SC1982_100_000028.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_100_000028	blastp	Homology to Rhizobium sp. MHM7A predicted protein WP_138391974.1	0	FALSE
 Pcub-SC1982_101_000001.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_101_000001	eggnog	Ring finger protein 213 (RNF213)	0	FALSE
@@ -50533,7 +50533,7 @@ Pcub-SC1982_168_000001.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_168_00000
 Pcub-SC1982_168_000004.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_168_000004	unannotated	Hypothetical protein of unknown function	0	FALSE
 Pcub-SC1982_168_000003.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_168_000003	unannotated	Hypothetical protein of unknown function	0	FALSE
 Pcub-SC1982_168_000002.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_168_000002	unannotated	Hypothetical protein of unknown function	0	FALSE
-Pcub-SC1982_169_000001.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_169_000001	interproscan	c(""Putative beta-barrel porin-2"", "" OmpL-like. bbp2"") (PF07642)	0	FALSE
+Pcub-SC1982_169_000001.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_169_000001	interproscan	Putative beta-barrel porin-2"","" OmpL-like. bbp2"" (PF07642)	0	FALSE
 Pcub-SC1982_169_000002.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_169_000002	interproscan	OSB_MenE-like (cd17630)	0	FALSE
 Pcub-SC1982_169_000003.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_169_000003	blastp	Homology to predicted protein MBF2052110.1	0	FALSE
 Pcub-SC1982_169_000004.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_169_000004	interproscan	PRX_Typ2cys (cd03015)	0	FALSE
@@ -50897,7 +50897,7 @@ Pcub-SC1982_206_000001.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_206_00000
 Pcub-SC1982_206_000012.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_206_000012	eggnog	dolichyl-phosphate-glucose-glycolipid alpha-glucosyltransferase activity (ALG10)	0	FALSE
 Pcub-SC1982_206_000011.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_206_000011	eggnog	domain-containing protein	0	FALSE
 Pcub-SC1982_206_000002.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_206_000002	eggnog	protein tyrosine/serine/threonine phosphatase activity	0	FALSE
-Pcub-SC1982_206_000010.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_206_000010	interproscan	c(""Peroxisome biogenesis protein 22"", "" Haloacid dehydrogenase-like domain"") (PF22978)	0	FALSE
+Pcub-SC1982_206_000010.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_206_000010	interproscan	Peroxisome biogenesis protein 22"","" Haloacid dehydrogenase-like domain"" (PF22978)	0	FALSE
 Pcub-SC1982_206_000003.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_206_000003	eggnog	Large subunit GTPase 1 (LSG1)	0	FALSE
 Pcub-SC1982_206_000009.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_206_000009	eggnog	protein farnesylation (FNTB)	0	FALSE
 Pcub-SC1982_206_000004.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_206_000004	eggnog	Rab geranylgeranyltransferase activity (RABGGTA)	0	FALSE
@@ -51688,7 +51688,7 @@ Pcub-SC1982_281_000013.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_281_00001
 Pcub-SC1982_281_000012.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_281_000012	unannotated	Hypothetical protein of unknown function	0	FALSE
 Pcub-SC1982_281_000011.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_281_000011	unannotated	Hypothetical protein of unknown function	0	FALSE
 Pcub-SC1982_281_000010.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_281_000010	blastp	Homology to Bdellovibrio sp. HCB-162 predicted protein WP_295902652.1	0	FALSE
-Pcub-SC1982_281_000008.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_281_000008	interproscan	c(""DnaJ homologue"", "" subfamily C"", "" member 28"", "" conserved domain"") (PF09350)	0	FALSE
+Pcub-SC1982_281_000008.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_281_000008	interproscan	DnaJ homologue"","" subfamily C"","" member 28"","" conserved domain"" (PF09350)	0	FALSE
 Pcub-SC1982_281_000009.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_281_000009	unannotated	Hypothetical protein of unknown function	0	FALSE
 Pcub-SC1982_282_000015.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_282_000015	unannotated	Hypothetical protein of unknown function	0	FALSE
 Pcub-SC1982_282_000014.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_282_000014	interproscan	PTHR24033 domain-containing protein	0	FALSE
@@ -51712,7 +51712,7 @@ Pcub-SC1982_283_000013.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_283_00001
 Pcub-SC1982_283_000004.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_283_000004	eggnog	Nodulin-like	0	FALSE
 Pcub-SC1982_283_000005.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_283_000005	interproscan	SSF48452 domain-containing protein	0	FALSE
 Pcub-SC1982_283_000012.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_283_000012	interproscan	PTHR45339 domain-containing protein	0	FALSE
-Pcub-SC1982_283_000006.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_283_000006	interproscan	c(""Endo-beta-1"", ""2-glucanase SGL"") (PF26157)	0	FALSE
+Pcub-SC1982_283_000006.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_283_000006	interproscan	Endo-beta-1"",""2-glucanase SGL"" (PF26157)	0	FALSE
 Pcub-SC1982_283_000011.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_283_000011	eggnog	DNA-directed RNA polymerases	0	FALSE
 Pcub-SC1982_283_000010.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_283_000010	unannotated	Hypothetical protein of unknown function	0	FALSE
 Pcub-SC1982_283_000009.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_283_000009	interproscan	SSF101898 domain-containing protein	0	FALSE
@@ -51899,7 +51899,7 @@ Pcub-SC1982_302_000002.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_302_00000
 Pcub-SC1982_302_000003.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_302_000003	interproscan	SSF161084 domain-containing protein	0	FALSE
 Pcub-SC1982_302_000004.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_302_000004	unannotated	Hypothetical protein of unknown function	0	FALSE
 Pcub-SC1982_302_000005.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_302_000005	interproscan	Protein of unknown function (DUF3626) (PF12294)	0	FALSE
-Pcub-SC1982_302_000012.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_302_000012	interproscan	c(""HigB_toxin"", "" RelE-like toxic component of a toxin-antitoxin system"") (PF09907)	0	FALSE
+Pcub-SC1982_302_000012.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_302_000012	interproscan	HigB_toxin"","" RelE-like toxic component of a toxin-antitoxin system"" (PF09907)	0	FALSE
 Pcub-SC1982_302_000006.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_302_000006	unannotated	Hypothetical protein of unknown function	0	FALSE
 Pcub-SC1982_302_000007.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_302_000007	unannotated	Hypothetical protein of unknown function	0	FALSE
 Pcub-SC1982_302_000011.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_302_000011	interproscan	G3DSA:3.90.70.10 domain-containing protein	0	FALSE
@@ -51916,7 +51916,7 @@ Pcub-SC1982_303_000002.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_303_00000
 Pcub-SC1982_303_000003.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_303_000003	unannotated	Hypothetical protein of unknown function	0	FALSE
 Pcub-SC1982_303_000004.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_303_000004	eggnog	Propionyl-CoA carboxylase beta chain, mitochondrial	0	FALSE
 Pcub-SC1982_304_000001.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_304_000001	blastp	Homology to Rhizobium sp. MHM7A predicted protein WP_138391802.1	0	FALSE
-Pcub-SC1982_304_000021.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_304_000021	interproscan	c(""ATP-grasp domain"", "" R2K clade family 3"") (PF14243)	0	FALSE
+Pcub-SC1982_304_000021.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_304_000021	interproscan	ATP-grasp domain"","" R2K clade family 3"" (PF14243)	0	FALSE
 Pcub-SC1982_304_000002.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_304_000002	blastp	Homology to Rhizobium sp. MHM7A predicted protein TLX16237.1	0	FALSE
 Pcub-SC1982_304_000020.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_304_000020	interproscan	PTHR37946 domain-containing protein	0	FALSE
 Pcub-SC1982_304_000003.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_304_000003	blastp	Homology to Rhizobium sp. MHM7A predicted protein WP_138392744.1	0	FALSE
@@ -52061,7 +52061,7 @@ Pcub-SC1982_314_000003.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_314_00000
 Pcub-SC1982_314_000004.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_314_000004	blastp	Homology to Rhizobium sp. MHM7A predicted protein WP_138391375.1	0	FALSE
 Pcub-SC1982_314_000005.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_314_000005	eggnog	Pyridine nucleotide-disulphide oxidoreductase	0	FALSE
 Pcub-SC1982_314_000006.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_314_000006	unannotated	Hypothetical protein of unknown function	0	FALSE
-Pcub-SC1982_316_000001.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_316_000001	interproscan	c(""HPP"", "" transmembrane region"") (PF04982)	0	FALSE
+Pcub-SC1982_316_000001.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_316_000001	interproscan	HPP"","" transmembrane region"" (PF04982)	0	FALSE
 Pcub-SC1982_316_000002.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_316_000002	interproscan	SSF51206 domain-containing protein	0	FALSE
 Pcub-SC1982_316_000003.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_316_000003	interproscan	PTHR33546 domain-containing protein	0	FALSE
 Pcub-SC1982_316_000019.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_316_000019	interproscan	G3DSA:3.10.310.50 domain-containing protein	0	FALSE
@@ -52829,7 +52829,7 @@ Pcub-SC1982_395_000003.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_395_00000
 Pcub-SC1982_395_000002.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_395_000002	unannotated	Hypothetical protein of unknown function	0	FALSE
 Pcub-SC1982_395_000001.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_395_000001	unannotated	Hypothetical protein of unknown function	0	FALSE
 Pcub-SC1982_396_000011.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_396_000011	unannotated	Hypothetical protein of unknown function	0	FALSE
-Pcub-SC1982_396_000001.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_396_000001	interproscan	c(""SbcC/RAD50-like"", "" Walker B motif"") (PF13558)	0	FALSE
+Pcub-SC1982_396_000001.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_396_000001	interproscan	SbcC/RAD50-like"","" Walker B motif"" (PF13558)	0	FALSE
 Pcub-SC1982_396_000010.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_396_000010	blastp	Homology to Rhizobium sp. MHM7A predicted protein WP_138392145.1	0	FALSE
 Pcub-SC1982_396_000002.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_396_000002	blastp	Homology to Rhizobium sp. MHM7A predicted protein WP_138392148.1	0	FALSE
 Pcub-SC1982_396_000009.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_396_000009	unannotated	Hypothetical protein of unknown function	0	FALSE
@@ -52885,7 +52885,7 @@ Pcub-SC1982_401_000011.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_401_00001
 Pcub-SC1982_401_000010.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_401_000010	unannotated	Hypothetical protein of unknown function	0	FALSE
 Pcub-SC1982_401_000005.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_401_000005	blastp	Homology to Rhizobium sp. MHM7A predicted protein WP_138392798.1	0	FALSE
 Pcub-SC1982_401_000009.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_401_000009	unannotated	Hypothetical protein of unknown function	0	FALSE
-Pcub-SC1982_401_000008.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_401_000008	interproscan	c(""ATP-grasp domain"", "" R2K clade family 3"") (PF14243)	0	FALSE
+Pcub-SC1982_401_000008.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_401_000008	interproscan	ATP-grasp domain"","" R2K clade family 3"" (PF14243)	0	FALSE
 Pcub-SC1982_401_000007.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_401_000007	interproscan	PTHR32294 domain-containing protein	0	FALSE
 Pcub-SC1982_401_000006.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_401_000006	interproscan	PTHR11070 domain-containing protein	0	FALSE
 Pcub-SC1982_403_000014.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_403_000014	blastp	Homology to Rhizobium sp. MHM7A predicted protein WP_138392192.1	0	FALSE
@@ -53141,7 +53141,7 @@ Pcub-SC1982_453_000005.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_453_00000
 Pcub-SC1982_454_000003.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_454_000003	blastp	Homology to Herbiconiux sp. VKM Ac-2851 predicted protein WP_173181278.1	0	FALSE
 Pcub-SC1982_454_000002.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_454_000002	blastp	Homology to Cellulosimicrobium arenosum predicted protein WP_191827261.1	0	FALSE
 Pcub-SC1982_454_000001.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_454_000001	blastp	Homology to Georgenia sp. H159 predicted protein WP_324650996.1	0	FALSE
-Pcub-SC1982_457_000004.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_457_000004	interproscan	c(""methionine aminopeptidase"", "" type I"") (TIGR00500)	0	FALSE
+Pcub-SC1982_457_000004.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_457_000004	interproscan	methionine aminopeptidase"","" type I"" (TIGR00500)	0	FALSE
 Pcub-SC1982_457_000001.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_457_000001	interproscan	PTHR30624 domain-containing protein	0	FALSE
 Pcub-SC1982_457_000002.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_457_000002	interproscan	PTHR32294 domain-containing protein	0	FALSE
 Pcub-SC1982_457_000003.1	Pseudoperonospora_cubensis_SC1982	Pcub-SC1982_457_000003	interproscan	PTHR32294 domain-containing protein	0	FALSE

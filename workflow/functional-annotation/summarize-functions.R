@@ -137,7 +137,7 @@ annotation_support <- map_dfr(samples, function(sample) {
       seqid = as.character(seqid),
       score = as.numeric(score),
       Name = na_if(as.character(Name), "character(0)"),
-      signature_desc = na_if(as.character(signature_desc), "character(0)")
+      signature_desc = na_if(unstrsplit(CharacterList(signature_desc), ","), "")
     )
   blastp_df <- read_tsv(file.path(base_dir, "blastp", paste0(sample, ".tsv")), show_col_types = FALSE)
 
