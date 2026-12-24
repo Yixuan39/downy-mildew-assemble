@@ -12,7 +12,7 @@
 set -euo pipefail
 PROJECT_DATA="${PROJECT_DATA:-/share/callahanlabbio/$USER/downy}"
 DB_ROOT="${DB_ROOT:-/share/callahanlabbio/$USER/db}"
-LOCAL_DB="/scratch/${USER}_${SLURM_JOB_ID}_${SLURM_ARRAY_TASK_ID}_gx"
+LOCAL_DB="/scratch/${USER}_fcsgx_db"
 FCSGX="$PROJECT_DATA/images/quay.io-biocontainers-ncbi-fcs-gx-0.5.5--h9948957_0.img"
 export SINGULARITY_BIND="/share/callahanlabbio,$LOCAL_DB" GX_NUM_CORES="$SLURM_CPUS_PER_TASK"
 
@@ -23,8 +23,7 @@ OUTDIR="$PROJECT_DATA/results/benchmarking/$SAMPLE/hifiasm_fcsgx"
 TIMING="$OUTDIR/timing.tsv"
 
 hifiasm_seconds="$(awk -F'\t' '$1 == "Total" {print $2}' "$(dirname "$ASSEMBLY")/timing.tsv")"
-mkdir -p "$OUTDIR" "$LOCAL_DB"
-trap 'rm -rf "$LOCAL_DB"' EXIT
+mkdir -p "$OUTDIR"
 printf "step\tseconds\nhifiasm\t%s\n" "$hifiasm_seconds" > "$TIMING"
 
 run_step() {
@@ -33,7 +32,9 @@ run_step() {
     printf "%s\t%s\n" "$step" "$(( $(date +%s) - start ))" >> "$TIMING"
 }
 
-run_step "copy_gx_db" cp "$DB_ROOT/fcs-gx/all".* "$LOCAL_DB/"
+run_step "copy_gx_db" flock "/scratch/${USER}_fcsgx.lock" bash -c '
+    [[ -f "$1/.ready" ]] || { rm -rf "$1" && mkdir -p "$1" && cp "$2/fcs-gx/all".* "$1/" && touch "$1/.ready"; }
+' _ "$LOCAL_DB" "$DB_ROOT"
 run_step "screen" singularity exec "$FCSGX" run_gx.py --fasta "$ASSEMBLY" --tax-id 4762 --gx-db "$LOCAL_DB" --out-dir "$OUTDIR" --out-basename "$SAMPLE"
 run_step "clean" bash -o pipefail -c '
     gzip -dc "$2" > "$3/input.fasta"

@@ -13,7 +13,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DATA="${PROJECT_DATA:-/share/callahanlabbio/$USER/downy}"
 DB_ROOT="${DB_ROOT:-/share/callahanlabbio/$USER/db}"
-LOCAL_DB="/scratch/${USER}_${SLURM_JOB_ID}_${SLURM_ARRAY_TASK_ID}_gx"
+LOCAL_DB="/scratch/${USER}_fcsgx_db"
 export SINGULARITY_CACHEDIR="$PROJECT_DATA/.singularity_cache" SINGULARITY_TMPDIR="/scratch/${USER}_${SLURM_JOB_ID}_${SLURM_ARRAY_TASK_ID}_stmp" NXF_SINGULARITY_CACHEDIR="$PROJECT_DATA/images" SINGULARITY_BIND="/share/callahanlabbio,$LOCAL_DB"
 READ_DIR="$PROJECT_DATA/results/read-filtering-screening/reads"
 
@@ -29,8 +29,8 @@ esac
 RUN_ID="$(basename "$READS" .fastq.gz)"
 OUTDIR="$PROJECT_DATA/results/benchmarking/$SAMPLE/$METHOD"
 TIMING="$OUTDIR/timing.tsv"
-mkdir -p "$OUTDIR" "$LOCAL_DB" "$SINGULARITY_CACHEDIR" "$SINGULARITY_TMPDIR"
-trap 'rm -rf "$LOCAL_DB" "$SINGULARITY_TMPDIR"' EXIT
+mkdir -p "$OUTDIR" "$SINGULARITY_CACHEDIR" "$SINGULARITY_TMPDIR"
+trap 'rm -rf "$SINGULARITY_TMPDIR"' EXIT
 cd "$OUTDIR"
 
 printf "sample,reads,genome_size,target_coverage\n%s,%s,%s,%s\n" "$RUN_ID" "$READS" "$SIZE" "$COV" > samplesheet.csv
@@ -42,7 +42,9 @@ run_step() {
     printf "%s\t%s\n" "$step" "$(( $(date +%s) - start ))" >> "$TIMING"
 }
 
-run_step "copy_gx_db" cp "$DB_ROOT/fcs-gx/all".* "$LOCAL_DB/"
+run_step "copy_gx_db" flock "/scratch/${USER}_fcsgx.lock" bash -c '
+    [[ -f "$1/.ready" ]] || { rm -rf "$1" && mkdir -p "$1" && cp "$2/fcs-gx/all".* "$1/" && touch "$1/.ready"; }
+' _ "$LOCAL_DB" "$DB_ROOT"
 run_step "targetasm" nextflow run "$PROJECT_DATA/software/targetasm/main.nf" \
     -c "$SCRIPT_DIR/benchmark.config" -profile singularity \
     --input samplesheet.csv --outdir "$OUTDIR" --gx_db "$LOCAL_DB" --tax_id 4762
