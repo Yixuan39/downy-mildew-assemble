@@ -14,7 +14,7 @@ renamed <- file.path(root, "renamed")
 mito <- file.path(root, "mitochondrial")
 clean <- file.path(root, "nuclear-presplit")
 reference <- file.path(project_root, "inputs/reference-mitochondria/KT072718.1.fna")
-inputs <- file.path(project_root, "results/assembly", samples$run, paste0(samples$run, ".fasta.gz"))
+inputs <- file.path(project_root, "results/assembly", paste0(samples$run, ".fasta.gz"))
 for (dir in c(renamed, mito, clean)) dir.create(dir, recursive = TRUE, showWarnings = FALSE)
 
 partition_assembly <- function(i) {

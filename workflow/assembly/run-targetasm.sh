@@ -9,24 +9,25 @@
 set -euo pipefail
 PROJECT_DATA="${PROJECT_DATA:-/share/callahanlabbio/$USER/downy}"
 DB_ROOT="${DB_ROOT:-/share/callahanlabbio/$USER/db}"
+READ_DIR="$PROJECT_DATA/results/read-filtering-screening/reads"
+OUTDIR="$PROJECT_DATA/results/assembly"
 export SINGULARITY_CACHEDIR="$PROJECT_DATA/.singularity_cache" SINGULARITY_TMPDIR="$PROJECT_DATA/.singularity_tmp" NXF_SINGULARITY_CACHEDIR="$PROJECT_DATA/images"
+mkdir -p "$OUTDIR" "$SINGULARITY_CACHEDIR" "$SINGULARITY_TMPDIR"
 
-case "$1" in
-    MSU1) run=Quesada_SQIIe_MSU1; reads="$PROJECT_DATA/results/read-filtering-screening/reads/focal/$run.fastq.gz"; size=90m; cov=60 ;;
-    SC1982) run=Quesada_SQIIe_SC1982; reads="$PROJECT_DATA/results/read-filtering-screening/reads/focal/$run.fastq.gz"; size=90m; cov=60 ;;
-    OR502AA) run=Quesada_SQIIe_Phumuli; reads="$PROJECT_DATA/results/read-filtering-screening/reads/focal/$run.fastq.gz"; size=80m; cov=60 ;;
-    UA202013) run=UA202013; reads="$PROJECT_DATA/results/read-filtering-screening/reads/UA202013/UA202013.fastq.gz"; size=60m; cov=0 ;;
-esac
+cat <<EOF > "$OUTDIR/samplesheet.csv"
+sample,reads,genome_size,target_coverage
+Quesada_SQIIe_MSU1,$READ_DIR/focal/Quesada_SQIIe_MSU1.fastq.gz,90m,60
+Quesada_SQIIe_SC1982,$READ_DIR/focal/Quesada_SQIIe_SC1982.fastq.gz,90m,60
+Quesada_SQIIe_Phumuli,$READ_DIR/focal/Quesada_SQIIe_Phumuli.fastq.gz,80m,60
+UA202013,$READ_DIR/UA202013/UA202013.fastq.gz,60m,0
+EOF
 
-outdir="$PROJECT_DATA/results/assembly/$run"
-mkdir -p "$outdir" "$SINGULARITY_CACHEDIR" "$SINGULARITY_TMPDIR"
-printf 'sample,reads,genome_size,target_coverage\n%s,%s,%s,%s\n' "$run" "$reads" "$size" "$cov" > "$outdir/samplesheet.csv"
-
+unset SLURM_JOB_ID SLURM_MEM_PER_NODE SLURM_MEM_PER_CPU SLURM_CPUS_PER_TASK SLURM_NTASKS
 nextflow run "$PROJECT_DATA/software/targetasm/main.nf" \
     -profile slurm,singularity \
-    -w "$outdir/work" \
-    --input "$outdir/samplesheet.csv" \
-    --outdir "$outdir" \
+    -w "$OUTDIR/work" \
+    --input "$OUTDIR/samplesheet.csv" \
+    --outdir "$OUTDIR" \
     --gx_db "$DB_ROOT/fcs-gx" \
     --tax_id 4762 \
     --rasusa_seed 2025 \
